@@ -1,4 +1,6 @@
+import argparse
 import os
+import sys
 import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
@@ -29,10 +31,15 @@ METRIC_DEFINITIONS = {
 }
 
 
-def init_postgres_db():
+def init_postgres_db(reset: bool = False):
     """
-    Initialize PostgreSQL relational schema for clinical metrics and enable
-    the pgvector extension with HNSW indexing for vector fact-checking.
+    Build the 'medical_metrics' and 'factcheck_vectors' schemas (extensions,
+    columns, and vector / full-text / trigram indexes) and load the clinical metrics.
+
+    'medical_metrics.embedding' is left NULL here; run scripts/populate_embeddings.py next.
+
+    If 'medical_metrics' already exists, nothing is changed unless reset=True, which
+    drops and rebuilds it. 'factcheck_vectors' is never dropped.
     """
     print("1. Connecting to PostgreSQL database...")
     conn_params = {
@@ -48,6 +55,18 @@ def init_postgres_db():
         cursor = conn.cursor()
         print("Database connection established successfully.")
         
+        cursor.execute("SELECT to_regclass('medical_metrics') IS NOT NULL;")
+        if cursor.fetchone()[0] and not reset:
+            sys.exit(
+                f"Aborted: 'medical_metrics' already exists in database '{conn_params['dbname']}'. "
+                "Nothing was changed. Pass --reset to drop and rebuild it (its embeddings will be lost)."
+            )
+
+        # Extensions must exist before the tables: vector -> embedding columns,
+        # pg_trgm -> trigram index on metric_label
+        cursor.execute("CREATE EXTENSION IF NOT EXISTS vector;")
+        cursor.execute("CREATE EXTENSION IF NOT EXISTS pg_trgm;")
+
         print("2. Creating 'medical_metrics' schema...")
         cursor.execute("DROP TABLE IF EXISTS medical_metrics CASCADE;")
         cursor.execute("""
@@ -60,8 +79,24 @@ def init_postgres_db():
                 ref_range_lower FLOAT,
                 ref_range_upper FLOAT,
                 valueuom VARCHAR(30),
-                metric_definition TEXT
+                metric_definition TEXT,
+                embedding vector(384),
+                search_vector tsvector GENERATED ALWAYS AS (
+                    to_tsvector('english', COALESCE(metric_label, '') || ' ' || COALESCE(metric_definition, ''))
+                ) STORED
             );
+        """)
+        cursor.execute("""
+            CREATE INDEX idx_medical_metrics_embedding
+                ON medical_metrics USING hnsw (embedding vector_cosine_ops);
+            CREATE INDEX idx_medical_metrics_search_vector
+                ON medical_metrics USING gin (search_vector);
+            CREATE INDEX idx_metrics_embedding
+                ON medical_metrics USING hnsw (embedding vector_cosine_ops);
+            CREATE INDEX idx_metrics_fts
+                ON medical_metrics USING gin (search_vector);
+            CREATE INDEX idx_metrics_label_trgm
+                ON medical_metrics USING gin (metric_label gin_trgm_ops);
         """)
         
         print("3. Loading cleaned CSV dataset and mapping MedlinePlus clinical definitions...")
@@ -103,16 +138,14 @@ def init_postgres_db():
             print(f"  Definition: {row[4]}")
 
         # ====================================================================
-        # 2. Enable pgvector and create fact-checking vector schema with HNSW index
+        # 2. Create fact-checking vector schema with IVFFlat index
         # ====================================================================
-        print("\n5. Enabling 'vector' extension and setting up 'factcheck_vectors' schema...")
-        cursor.execute("CREATE EXTENSION IF NOT EXISTS vector;")
-
+        print("\n5. Setting up 'factcheck_vectors' schema...")
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS factcheck_vectors (
                 id SERIAL PRIMARY KEY,
-                claim TEXT NOT NULL,
-                explanation TEXT NOT NULL,
+                claim TEXT,
+                explanation TEXT,
                 label VARCHAR(50),
                 claim_url TEXT,
                 main_text TEXT,
@@ -121,10 +154,11 @@ def init_postgres_db():
             );
         """)
 
-        # Create HNSW index for sub-10ms cosine similarity retrieval
+        # IVFFlat derives its cluster centers from the rows present at build time, so
+        # import_factcheck.py rebuilds this index after loading data
         cursor.execute("""
-            CREATE INDEX IF NOT EXISTS factcheck_vector_hnsw_idx 
-            ON factcheck_vectors USING hnsw (embedding vector_cosine_ops);
+            CREATE INDEX IF NOT EXISTS idx_factcheck_vectors_embedding
+            ON factcheck_vectors USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
         """)
         
         conn.commit()
@@ -132,6 +166,7 @@ def init_postgres_db():
 
     except Exception as e:
         print(f"Database initialization error: {e}")
+        raise
     finally:
         if 'cursor' in locals():
             cursor.close()
@@ -140,4 +175,10 @@ def init_postgres_db():
 
 
 if __name__ == "__main__":
-    init_postgres_db()
+    parser = argparse.ArgumentParser(description="Initialize the MedPulse AI service database.")
+    parser.add_argument(
+        "--reset",
+        action="store_true",
+        help="drop and rebuild 'medical_metrics' if it already exists",
+    )
+    init_postgres_db(reset=parser.parse_args().reset)

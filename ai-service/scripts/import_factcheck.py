@@ -47,6 +47,8 @@ VALUES %s;
 
 print(f"Beginning batch ingestion of {len(records)} records into PostgreSQL...")
 execute_values(cursor, insert_query, records, page_size=1000)
+# IVFFlat cluster centers are fixed at build time; rebuild now that the data is loaded
+cursor.execute("REINDEX INDEX idx_factcheck_vectors_embedding;")
 conn.commit()
 
 cursor.close()
