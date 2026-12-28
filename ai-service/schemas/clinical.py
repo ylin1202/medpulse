@@ -15,6 +15,7 @@ class MetricReference(BaseModel):
     definition: Optional[str] = None
     match_type: Optional[str] = None
     rrf_score: Optional[float] = None
+    cosine_similarity: Optional[float] = None
 
 
 # Analysis response payload schema (including Dual-RAG generated clinical synthesis)

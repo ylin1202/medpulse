@@ -1,0 +1,1520 @@
+[
+ {
+  "query": "phosphorus",
+  "expected": "Phosphate",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "WBC count",
+  "expected": "White Blood Cells",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "RDW-CV",
+  "expected": "RDW",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "Cr",
+  "expected": "Creatinine",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "sugar level",
+  "expected": "Glucose",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "PCV",
+  "expected": "Hematocrit",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "fasting blood sugar",
+  "expected": "Glucose",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "white blood cell count",
+  "expected": "White Blood Cells",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "oxygen-carrying protein in blood",
+  "expected": "Hemoglobin",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "Cl",
+  "expected": "Chloride",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "plasma potassium",
+  "expected": "Potassium",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "white cell count",
+  "expected": "White Blood Cells",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "bicarb",
+  "expected": "Bicarbonate",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "serum magnesium",
+  "expected": "Magnesium",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "red cell size variation",
+  "expected": "RDW",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "fasting glucose",
+  "expected": "Glucose",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "serum phosphorus",
+  "expected": "Phosphate",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "mean cell hemoglobin",
+  "expected": "MCH",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "blood sugar",
+  "expected": "Glucose",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "SCr",
+  "expected": "Creatinine",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "AG",
+  "expected": "Anion Gap",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "K",
+  "expected": "Potassium",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "chloride level",
+  "expected": "Chloride",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "mean cell volume",
+  "expected": "MCV",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "thrombocytes",
+  "expected": "Platelet Count",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "blood platelets",
+  "expected": "Platelet Count",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "mean corpuscular volume",
+  "expected": "MCV",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "leukocytes",
+  "expected": "White Blood Cells",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "thrombocyte count",
+  "expected": "Platelet Count",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "serum calcium",
+  "expected": "Calcium, Total",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "number of red cells",
+  "expected": "Red Blood Cells",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "Mg2+",
+  "expected": "Magnesium",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "white count",
+  "expected": "White Blood Cells",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "red blood cell count",
+  "expected": "Red Blood Cells",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "clotting cells count",
+  "expected": "Platelet Count",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "creatinine level",
+  "expected": "Creatinine",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "percentage of red blood cells in blood",
+  "expected": "Hematocrit",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "erythrocyte count",
+  "expected": "Red Blood Cells",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "Na+",
+  "expected": "Sodium",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "blood phosphorus",
+  "expected": "Phosphate",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "serum phosphate",
+  "expected": "Phosphate",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "phosphate level",
+  "expected": "Phosphate",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "serum sodium",
+  "expected": "Sodium",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "PO4",
+  "expected": "Phosphate",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "calcium",
+  "expected": "Calcium, Total",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "blood bicarb",
+  "expected": "Bicarbonate",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "red cell count",
+  "expected": "Red Blood Cells",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "serum urea",
+  "expected": "Urea Nitrogen",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "mean corpuscular hemoglobin",
+  "expected": "MCH",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "Ca2+",
+  "expected": "Calcium, Total",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "calcium level",
+  "expected": "Calcium, Total",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "haemoglobin",
+  "expected": "Hemoglobin",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "hemoglobin concentration in red cells",
+  "expected": "MCHC",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "erythrocytes",
+  "expected": "Red Blood Cells",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "Cl-",
+  "expected": "Chloride",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "WBC",
+  "expected": "White Blood Cells",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "BUN",
+  "expected": "Urea Nitrogen",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "magnesium level",
+  "expected": "Magnesium",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "potassium level",
+  "expected": "Potassium",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "erythrocyte distribution width",
+  "expected": "RDW",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "serum creatinine",
+  "expected": "Creatinine",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "Hgb",
+  "expected": "Hemoglobin",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "total calcium",
+  "expected": "Calcium, Total",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "K+",
+  "expected": "Potassium",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "serum potassium",
+  "expected": "Potassium",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "HCT",
+  "expected": "Hematocrit",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "serum anion gap",
+  "expected": "Anion Gap",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "blood urea",
+  "expected": "Urea Nitrogen",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "anion gap calculation",
+  "expected": "Anion Gap",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "average hemoglobin concentration per red cell",
+  "expected": "MCHC",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "blood magnesium",
+  "expected": "Magnesium",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "platelets",
+  "expected": "Platelet Count",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "bicarbonate level",
+  "expected": "Bicarbonate",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "Na",
+  "expected": "Sodium",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "blood potassium",
+  "expected": "Potassium",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "PLT",
+  "expected": "Platelet Count",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "red cell distribution width",
+  "expected": "RDW",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "glucose level",
+  "expected": "Glucose",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "sodium level",
+  "expected": "Sodium",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "GLU",
+  "expected": "Glucose",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "blood creatinine",
+  "expected": "Creatinine",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "creat",
+  "expected": "Creatinine",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "blood salt level",
+  "expected": "Sodium",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "average hemoglobin per red cell",
+  "expected": "MCH",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "serum chloride",
+  "expected": "Chloride",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "infection-fighting cells",
+  "expected": "White Blood Cells",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "urea level",
+  "expected": "Urea Nitrogen",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "blood iron protein level",
+  "expected": "Hemoglobin",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "variation in red blood cell size",
+  "expected": "RDW",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "total CO2",
+  "expected": "Bicarbonate",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "HCO3-",
+  "expected": "Bicarbonate",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "blood sodium",
+  "expected": "Sodium",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "random glucose",
+  "expected": "Glucose",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "RBC count",
+  "expected": "Red Blood Cells",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "blood glucose",
+  "expected": "Glucose",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "red cell volume fraction",
+  "expected": "Hematocrit",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "mean corpuscular hemoglobin concentration",
+  "expected": "MCHC",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "leukocyte count",
+  "expected": "White Blood Cells",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "electrolyte gap",
+  "expected": "Anion Gap",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "blood chloride",
+  "expected": "Chloride",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "crit",
+  "expected": "Hematocrit",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "blood sugar level",
+  "expected": "Glucose",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "Hb",
+  "expected": "Hemoglobin",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "serum bicarbonate",
+  "expected": "Bicarbonate",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "Mg",
+  "expected": "Magnesium",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "blood urea nitrogen",
+  "expected": "Urea Nitrogen",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "blood calcium",
+  "expected": "Calcium, Total",
+  "source": "handwritten",
+  "split": "calibration"
+ },
+ {
+  "query": "RBC",
+  "expected": "Red Blood Cells",
+  "source": "project_synonym",
+  "split": "holdout"
+ },
+ {
+  "query": "packed cell volume",
+  "expected": "Hematocrit",
+  "source": "project_synonym",
+  "split": "calibration"
+ },
+ {
+  "query": "average red blood cell size",
+  "expected": "MCV",
+  "source": "handwritten",
+  "split": "holdout"
+ },
+ {
+  "query": "Uric Acid",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "pO2",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Ferritin",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Reticulocyte Count, Automated",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Cholesterol, Total",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Alanine Aminotransferase (ALT)",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Iron",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Hypochromia",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "% Hemoglobin A1c",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Protein, Total",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Echinocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "tacroFK",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Salicylate",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Absolute Lymphocyte Count",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Troponin T",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Hepatitis B Surface Antibody",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Bilirubin, Total",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Teardrop Cells",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "pCO2",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Bands",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "PT",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Immunoglobulin G",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Absolute Monocyte Count",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Creatine Kinase, MB Isoenzyme",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Bilirubin, Direct",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Oxygen Saturation",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Free Calcium",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Poikilocytosis",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Cholesterol, HDL",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Schistocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Asparate Aminotransferase (AST)",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Amylase",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Osmolality, Measured",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Sedimentation Rate",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "CK-MB Index",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "25-OH Vitamin D",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Promyelocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Triglycerides",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Absolute Eosinophil Count",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Basophils",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Lymphocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Immature Granulocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Vancomycin",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Fibrinogen, Functional",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Acetaminophen",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Immunoglobulin A",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "C-Reactive Protein",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Hepatitis B Surface Antigen",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Elliptocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Cortisol",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Transferrin",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Lactate",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Nucleated Red Cells",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Benzodiazepine Screen",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "PTT",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Microcytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Monocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Hepatitis B Virus Core Antibody",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Alveolar-arterial Gradient",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "pH",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Absolute Basophil Count",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Creatine Kinase (CK)",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Vitamin B12",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Myelocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Digoxin",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "INR(PT)",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Atypical Lymphocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Haptoglobin",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Oxygen",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Lipase",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Neutrophils",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Thyroxine (T4), Free",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Absolute Neutrophil Count",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Albumin",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Base Excess",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Alkaline Phosphatase",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Eosinophils",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Hepatitis C Virus Antibody",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Iron Binding Capacity, Total",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Folate",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Polychromasia",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Globulin",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "eAG",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Basophilic Stippling",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Blasts",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Tricyclic Antidepressant Screen",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Immunoglobulin M",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Cholesterol, LDL, Calculated",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Bilirubin, Indirect",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Macrocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Estimated GFR (MDRD equation)",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Metamyelocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Lactate Dehydrogenase (LD)",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "NTproBNP",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Barbiturate Screen",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Thyroid Stimulating Hormone",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Cholesterol Ratio (Total/HDL)",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Spherocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "O2 Flow",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Ovalocytes",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Reticulocyte Count, Absolute",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "Ethanol",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "Anisocytosis",
+  "expected": null,
+  "source": "mimic_other_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "kidney ultrasound",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "coffee order",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "acetaminophen dose",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "physical therapy",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "stock price",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "electrocardiogram",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "parking permit",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "MRI brain",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "CT abdomen",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "heart rate",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "printer ink level",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "room temperature",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "pain score",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "surgical consent form",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "pregnancy test",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "headache",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "body mass index",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "chest x-ray",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "blood donation",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "dry cough",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "visual acuity",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "blood type",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "oxygen mask",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "seasonal allergy",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "engine oil level",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "car engine battery voltage",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "throat swab",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "insurance card",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "urine culture",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "respiratory rate",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "body weight",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "tire pressure",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "ankle sprain",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "wifi signal strength",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "echocardiogram",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "blood pressure",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "phone battery percentage",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "sleep study",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ },
+ {
+  "query": "bone density scan",
+  "expected": null,
+  "source": "non_lab",
+  "split": "calibration"
+ },
+ {
+  "query": "flu vaccine",
+  "expected": null,
+  "source": "non_lab",
+  "split": "holdout"
+ }
+]

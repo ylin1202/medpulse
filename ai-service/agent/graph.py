@@ -14,6 +14,7 @@ from llama_cpp import Llama, LlamaGrammar
 from sentence_transformers import SentenceTransformer
 
 from app.agent.database import (
+    COSINE_THRESHOLD,
     hybrid_search_fallback_async,
     query_medical_metrics_async,
 )
@@ -194,9 +195,6 @@ def check_extraction_quality(state: AgentState) -> str:
     return "continue_to_rag"
 
 
-RRF_THRESHOLD = 0.0163
-
-
 async def query_database_node(state: AgentState) -> Dict[str, Any]:
     """Execute two-tier retrieval: Exact SQL batch retrieval with Hybrid RRF vector fallback."""
     logger.info("[Node 2] Initiating PostgreSQL Relational RAG retrieval...")
@@ -228,20 +226,21 @@ async def query_database_node(state: AgentState) -> Dict[str, Any]:
             if fallback_matches:
                 best = fallback_matches[0]
                 label = best["metric_label"]
-                rrf_score = best["rrf_score"]
+                cosine = best["cosine_similarity"]
                 
-                if rrf_score >= RRF_THRESHOLD:
-                    logger.info("[Node 2] Hybrid Search Matched '%s' -> '%s' (RRF: %.4f >= %.4f)", missing, label, rrf_score, RRF_THRESHOLD)
+                if cosine >= COSINE_THRESHOLD:
+                    logger.info("[Node 2] Hybrid Search Matched '%s' -> '%s' (cosine: %.4f >= %.2f)", missing, label, cosine, COSINE_THRESHOLD)
                     rag_results[label] = {
                         "lower": best["lower"],
                         "upper": best["upper"],
                         "unit": best["unit"],
                         "definition": best["definition"],
                         "match_type": "hybrid_rrf",
-                        "rrf_score": rrf_score
+                        "rrf_score": best["rrf_score"],
+                        "cosine_similarity": cosine
                     }
                 else:
-                    logger.info("[Node 2] Discarded weak match '%s' -> '%s' (RRF: %.4f < %.4f)", missing, label, rrf_score, RRF_THRESHOLD)
+                    logger.info("[Node 2] Discarded weak match '%s' -> '%s' (cosine: %.4f < %.2f)", missing, label, cosine, COSINE_THRESHOLD)
 
     if not rag_results:
         logger.info("[Node 2] No metrics found after exact & hybrid retrieval. RAG payload empty.")

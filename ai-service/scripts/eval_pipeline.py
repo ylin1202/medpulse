@@ -34,7 +34,7 @@ TEST_SUITE = [
         "expected_metrics": ["Red Blood Cells", "Glucose"],
         "expect_blocked": False
     },
-    # 3. Non-Medical Noise Filtering (RRF Score Threshold Validation)
+    # 3. Non-Medical Noise Filtering (Cosine Similarity Threshold Validation)
     {
         "name": "Irrelevant Noise Filtering",
         "type": "noise_filter",
