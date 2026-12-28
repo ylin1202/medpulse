@@ -1,0 +1,1456 @@
+[
+ {
+  "id": 1,
+  "category": "short_note",
+  "text": "Repeat potassium, please.",
+  "expected": [
+   "Potassium"
+  ]
+ },
+ {
+  "id": 2,
+  "category": "short_note",
+  "text": "Chloride a touch high again.",
+  "expected": [
+   "Chloride"
+  ]
+ },
+ {
+  "id": 3,
+  "category": "short_note",
+  "text": "Creatinine back to normal!",
+  "expected": [
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 4,
+  "category": "short_note",
+  "text": "Magnesium still pending from the lab.",
+  "expected": [
+   "Magnesium"
+  ]
+ },
+ {
+  "id": 5,
+  "category": "short_note",
+  "text": "Anion gap closed overnight.",
+  "expected": [
+   "Anion Gap"
+  ]
+ },
+ {
+  "id": 6,
+  "category": "short_note",
+  "text": "Sodium drifting down since Tuesday.",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 7,
+  "category": "short_note",
+  "text": "Hemoglobin held steady.",
+  "expected": [
+   "Hemoglobin"
+  ]
+ },
+ {
+  "id": 8,
+  "category": "short_note",
+  "text": "Phosphate low; recheck at six.",
+  "expected": [
+   "Phosphate"
+  ]
+ },
+ {
+  "id": 9,
+  "category": "short_note",
+  "text": "Hematocrit lower than on admission.",
+  "expected": [
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 10,
+  "category": "short_note",
+  "text": "Glucose fine before lunch.",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 11,
+  "category": "short_note",
+  "text": "Bicarbonate finally improving.",
+  "expected": [
+   "Bicarbonate"
+  ]
+ },
+ {
+  "id": 12,
+  "category": "short_note",
+  "text": "MCV unusually large for her.",
+  "expected": [
+   "MCV"
+  ]
+ },
+ {
+  "id": 13,
+  "category": "short_note",
+  "text": "RDW is wide.",
+  "expected": [
+   "RDW"
+  ]
+ },
+ {
+  "id": 14,
+  "category": "short_note",
+  "text": "Nurse phoned: critical potassium.",
+  "expected": [
+   "Potassium"
+  ]
+ },
+ {
+  "id": 15,
+  "category": "short_note",
+  "text": "Platelets recovering nicely.",
+  "expected": [
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 16,
+  "category": "value_shorthand",
+  "text": "Na=128",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 17,
+  "category": "value_shorthand",
+  "text": "K+ -> 5.9 (not hemolysed)",
+  "expected": [
+   "Potassium"
+  ]
+ },
+ {
+  "id": 18,
+  "category": "value_shorthand",
+  "text": "Hgb = 7.1 g/dL !!",
+  "expected": [
+   "Hemoglobin"
+  ]
+ },
+ {
+  "id": 19,
+  "category": "value_shorthand",
+  "text": "WBC -> 18.3",
+  "expected": [
+   "White Blood Cells"
+  ]
+ },
+ {
+  "id": 20,
+  "category": "value_shorthand",
+  "text": "BUN=44 ; Cr=2.3",
+  "expected": [
+   "Urea Nitrogen",
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 21,
+  "category": "value_shorthand",
+  "text": "Mg=1.4 ; PO4=1.9",
+  "expected": [
+   "Magnesium",
+   "Phosphate"
+  ]
+ },
+ {
+  "id": 22,
+  "category": "value_shorthand",
+  "text": "PLT -> 61K",
+  "expected": [
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 23,
+  "category": "value_shorthand",
+  "text": "[Na 134] [K 4.4] [Cl 101] [HCO3- 22]",
+  "expected": [
+   "Sodium",
+   "Potassium",
+   "Chloride",
+   "Bicarbonate"
+  ]
+ },
+ {
+  "id": 24,
+  "category": "value_shorthand",
+  "text": "Hb=10.2 ; HCT=31 ; MCV=74",
+  "expected": [
+   "Hemoglobin",
+   "Hematocrit",
+   "MCV"
+  ]
+ },
+ {
+  "id": 25,
+  "category": "value_shorthand",
+  "text": "AG=19",
+  "expected": [
+   "Anion Gap"
+  ]
+ },
+ {
+  "id": 26,
+  "category": "value_shorthand",
+  "text": "GLU -> 402 @ 0315h",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 27,
+  "category": "value_shorthand",
+  "text": "Ca2+=11.6 mg/dL (H)",
+  "expected": [
+   "Calcium, Total"
+  ]
+ },
+ {
+  "id": 28,
+  "category": "value_shorthand",
+  "text": "RDW=17.8% ; MCH=24",
+  "expected": [
+   "RDW",
+   "MCH"
+  ]
+ },
+ {
+  "id": 29,
+  "category": "value_shorthand",
+  "text": "RBC=3.2 ; MCHC=31",
+  "expected": [
+   "Red Blood Cells",
+   "MCHC"
+  ]
+ },
+ {
+  "id": 30,
+  "category": "value_shorthand",
+  "text": "{Cr 0.9} {BUN 13} {GLU 96}",
+  "expected": [
+   "Creatinine",
+   "Urea Nitrogen",
+   "Glucose"
+  ]
+ },
+ {
+  "id": 31,
+  "category": "canonical_name",
+  "text": "The red blood cells looked low on yesterday's count, so we are repeating it.",
+  "expected": [
+   "Red Blood Cells"
+  ]
+ },
+ {
+  "id": 32,
+  "category": "canonical_name",
+  "text": "Her MCHC fell outside the laboratory's range for the second month running.",
+  "expected": [
+   "MCHC"
+  ]
+ },
+ {
+  "id": 33,
+  "category": "canonical_name",
+  "text": "Could someone chase the urea nitrogen that was sent at noon?",
+  "expected": [
+   "Urea Nitrogen"
+  ]
+ },
+ {
+  "id": 34,
+  "category": "canonical_name",
+  "text": "Calcium, total: 8.1 mg/dL, flagged by the analyzer.",
+  "expected": [
+   "Calcium, Total"
+  ]
+ },
+ {
+  "id": 35,
+  "category": "canonical_name",
+  "text": "He wants to know why his platelet count keeps being checked.",
+  "expected": [
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 36,
+  "category": "canonical_name",
+  "text": "Overnight the bicarbonate slid to 17, prompting a call to the registrar.",
+  "expected": [
+   "Bicarbonate"
+  ]
+ },
+ {
+  "id": 37,
+  "category": "canonical_name",
+  "text": "We agreed that magnesium would be measured twice weekly while she is on the diuretic.",
+  "expected": [
+   "Magnesium"
+  ]
+ },
+ {
+  "id": 38,
+  "category": "canonical_name",
+  "text": "His MCH came back at 34 pg.",
+  "expected": [
+   "MCH"
+  ]
+ },
+ {
+  "id": 39,
+  "category": "canonical_name",
+  "text": "A chloride of 114 was reported after three litres of fluid.",
+  "expected": [
+   "Chloride"
+  ]
+ },
+ {
+  "id": 40,
+  "category": "canonical_name",
+  "text": "White blood cells numbered 2.1 on the oncology clinic sample.",
+  "expected": [
+   "White Blood Cells"
+  ]
+ },
+ {
+  "id": 41,
+  "category": "canonical_name",
+  "text": "Phosphate was the only value out of range this morning.",
+  "expected": [
+   "Phosphate"
+  ]
+ },
+ {
+  "id": 42,
+  "category": "canonical_name",
+  "text": "An RDW near 20 percent caught the haematologist's eye.",
+  "expected": [
+   "RDW"
+  ]
+ },
+ {
+  "id": 43,
+  "category": "canonical_name",
+  "text": "Tremor and sweating eased once the glucose climbed above 70.",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 44,
+  "category": "canonical_name",
+  "text": "With hematocrit at 52, the dehydration story fits.",
+  "expected": [
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 45,
+  "category": "canonical_name",
+  "text": "Ask the renal team whether a creatinine of 1.9 changes the contrast plan.",
+  "expected": [
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 46,
+  "category": "canonical_name",
+  "text": "The daughter asked what an anion gap of 21 means.",
+  "expected": [
+   "Anion Gap"
+  ]
+ },
+ {
+  "id": 47,
+  "category": "canonical_name",
+  "text": "Sodium has been corrected by six points in twenty-four hours, which is within target.",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 48,
+  "category": "canonical_name",
+  "text": "Hemoglobin of 6.8 explains the breathlessness on the stairs.",
+  "expected": [
+   "Hemoglobin"
+  ]
+ },
+ {
+  "id": 49,
+  "category": "canonical_name",
+  "text": "Fingerstick glucose was 58 at bedtime.",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 50,
+  "category": "canonical_name",
+  "text": "Creatinine level doubled on the new antibiotic.",
+  "expected": [
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 51,
+  "category": "canonical_name",
+  "text": "Random glucose of 287 noted during the eye clinic visit.",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 52,
+  "category": "alias_in_table",
+  "text": "Her erythrocytes were counted again because the first tube clotted.",
+  "expected": [
+   "Red Blood Cells"
+  ]
+ },
+ {
+  "id": 53,
+  "category": "alias_in_table",
+  "text": "Leukocytes climbing despite two days of antibiotics.",
+  "expected": [
+   "White Blood Cells"
+  ]
+ },
+ {
+  "id": 54,
+  "category": "alias_in_table",
+  "text": "A packed cell volume of 24 was read out over the phone.",
+  "expected": [
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 55,
+  "category": "alias_in_table",
+  "text": "Haemoglobin recovering slowly since the iron was started.",
+  "expected": [
+   "Hemoglobin"
+  ]
+ },
+ {
+  "id": 56,
+  "category": "alias_in_table",
+  "text": "The thrombocyte count halved within five days of starting heparin.",
+  "expected": [
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 57,
+  "category": "alias_in_table",
+  "text": "Mean corpuscular volume of 109 in a man who drinks heavily.",
+  "expected": [
+   "MCV"
+  ]
+ },
+ {
+  "id": 58,
+  "category": "alias_in_table",
+  "text": "The mean corpuscular hemoglobin was reported as low.",
+  "expected": [
+   "MCH"
+  ]
+ },
+ {
+  "id": 59,
+  "category": "alias_in_table",
+  "text": "Mean corpuscular hemoglobin concentration unchanged from spring.",
+  "expected": [
+   "MCHC"
+  ]
+ },
+ {
+  "id": 60,
+  "category": "alias_in_table",
+  "text": "Red cell distribution width remains elevated after treatment.",
+  "expected": [
+   "RDW"
+  ]
+ },
+ {
+  "id": 61,
+  "category": "alias_in_table",
+  "text": "Serum chloride sits just under the lower limit.",
+  "expected": [
+   "Chloride"
+  ]
+ },
+ {
+  "id": 62,
+  "category": "alias_in_table",
+  "text": "Total CO2 of 34 in this patient with chronic lung disease.",
+  "expected": [
+   "Bicarbonate"
+  ]
+ },
+ {
+  "id": 63,
+  "category": "alias_in_table",
+  "text": "The bicarb was better on the evening sample.",
+  "expected": [
+   "Bicarbonate"
+  ]
+ },
+ {
+  "id": 64,
+  "category": "alias_in_table",
+  "text": "Mg2+ has been hard to keep up during cisplatin.",
+  "expected": [
+   "Magnesium"
+  ]
+ },
+ {
+  "id": 65,
+  "category": "alias_in_table",
+  "text": "Blood urea nitrogen doubled after the bleed.",
+  "expected": [
+   "Urea Nitrogen"
+  ]
+ },
+ {
+  "id": 66,
+  "category": "alias_in_table",
+  "text": "Total calcium was 12.9 when he arrived confused.",
+  "expected": [
+   "Calcium, Total"
+  ]
+ },
+ {
+  "id": 67,
+  "category": "alias_in_table",
+  "text": "The serum calcium is what worries the endocrinologist.",
+  "expected": [
+   "Calcium, Total"
+  ]
+ },
+ {
+  "id": 68,
+  "category": "alias_in_table",
+  "text": "Na+ of 119 found in a marathon runner who collapsed.",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 69,
+  "category": "alias_in_table",
+  "text": "What was the last K+ before dialysis?",
+  "expected": [
+   "Potassium"
+  ]
+ },
+ {
+  "id": 70,
+  "category": "alias_in_table",
+  "text": "Serum anion gap widened alongside the vomiting.",
+  "expected": [
+   "Anion Gap"
+  ]
+ },
+ {
+  "id": 71,
+  "category": "alias_in_table",
+  "text": "SCr 3.4, up from 1.1 last month.",
+  "expected": [
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 72,
+  "category": "alias_in_table",
+  "text": "His creat will be looked at again after the weekend.",
+  "expected": [
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 73,
+  "category": "alias_in_table",
+  "text": "Fasting blood sugar was 131 at the pharmacy screening.",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 74,
+  "category": "alias_in_table",
+  "text": "Mum says his blood sugar was in the forties when he passed out.",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 75,
+  "category": "alias_in_table",
+  "text": "Phosphorus creeping up as the kidney disease advances.",
+  "expected": [
+   "Phosphate"
+  ]
+ },
+ {
+  "id": 76,
+  "category": "alias_in_table",
+  "text": "Serum phosphate dropped once feeding began.",
+  "expected": [
+   "Phosphate"
+  ]
+ },
+ {
+  "id": 77,
+  "category": "alias_in_table",
+  "text": "White count normalised by day five.",
+  "expected": [
+   "White Blood Cells"
+  ]
+ },
+ {
+  "id": 78,
+  "category": "alias_in_table",
+  "text": "A crit of 19 was found in the trauma bay.",
+  "expected": [
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 79,
+  "category": "alias_in_table",
+  "text": "Potassium level creeping towards six on spironolactone.",
+  "expected": [
+   "Potassium"
+  ]
+ },
+ {
+  "id": 80,
+  "category": "alias_in_table",
+  "text": "The K was 2.7 with flattened T waves.",
+  "expected": [
+   "Potassium"
+  ]
+ },
+ {
+  "id": 81,
+  "category": "alias_not_in_table",
+  "text": "The thrombocytes are only 22 today.",
+  "expected": [
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 82,
+  "category": "alias_not_in_table",
+  "text": "Phos came back at 1.1 after refeeding.",
+  "expected": [
+   "Phosphate"
+  ]
+ },
+ {
+  "id": 83,
+  "category": "alias_not_in_table",
+  "text": "Lab called about a mag of 0.9.",
+  "expected": [
+   "Magnesium"
+  ]
+ },
+ {
+  "id": 84,
+  "category": "alias_not_in_table",
+  "text": "The red cell count has crept above six million.",
+  "expected": [
+   "Red Blood Cells"
+  ]
+ },
+ {
+  "id": 85,
+  "category": "alias_not_in_table",
+  "text": "White cell count was 0.4 on day ten of chemotherapy.",
+  "expected": [
+   "White Blood Cells"
+  ]
+ },
+ {
+  "id": 86,
+  "category": "alias_not_in_table",
+  "text": "H&H stable since the scope.",
+  "expected": [
+   "Hemoglobin",
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 87,
+  "category": "alias_not_in_table",
+  "text": "Serum HCO3 of 12 in the ketoacidosis bay.",
+  "expected": [
+   "Bicarbonate"
+  ]
+ },
+ {
+  "id": 88,
+  "category": "alias_not_in_table",
+  "text": "Plts dropped under fifty so the epidural was cancelled.",
+  "expected": [
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 89,
+  "category": "alias_not_in_table",
+  "text": "Haematocrit of 28 after the birth.",
+  "expected": [
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 90,
+  "category": "alias_not_in_table",
+  "text": "Mean cell volume of 101 on the insurance medical.",
+  "expected": [
+   "MCV"
+  ]
+ },
+ {
+  "id": 91,
+  "category": "alias_not_in_table",
+  "text": "Mean cell haemoglobin was 25.",
+  "expected": [
+   "MCH"
+  ]
+ },
+ {
+  "id": 92,
+  "category": "alias_not_in_table",
+  "text": "Natrium 133 according to the letter from the hospital in Berlin.",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 93,
+  "category": "alias_not_in_table",
+  "text": "Serum K was 3.3 when she left the unit.",
+  "expected": [
+   "Potassium"
+  ]
+ },
+ {
+  "id": 94,
+  "category": "alias_not_in_table",
+  "text": "Sugars have been running in the two hundreds all week.",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 95,
+  "category": "alias_not_in_table",
+  "text": "Serum Na of 148 after two days without water.",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 96,
+  "category": "alias_not_in_table",
+  "text": "Red cells numbered 3.1 million per microlitre.",
+  "expected": [
+   "Red Blood Cells"
+  ]
+ },
+ {
+  "id": 97,
+  "category": "multiple_metrics",
+  "text": "Hgb and crit have both slipped since surgery.",
+  "expected": [
+   "Hemoglobin",
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 98,
+  "category": "multiple_metrics",
+  "text": "Lytes were sent: sodium level 141, chloride level 99.",
+  "expected": [
+   "Sodium",
+   "Chloride"
+  ]
+ },
+ {
+  "id": 99,
+  "category": "multiple_metrics",
+  "text": "Sodium and chloride rose together while creatinine stayed put.",
+  "expected": [
+   "Sodium",
+   "Chloride",
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 100,
+  "category": "multiple_metrics",
+  "text": "On arrival her glucose was 540, her bicarbonate 9 and her anion gap 28.",
+  "expected": [
+   "Glucose",
+   "Bicarbonate",
+   "Anion Gap"
+  ]
+ },
+ {
+  "id": 101,
+  "category": "multiple_metrics",
+  "text": "He bled overnight; hemoglobin went from 11 to 8 and hematocrit followed.",
+  "expected": [
+   "Hemoglobin",
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 102,
+  "category": "multiple_metrics",
+  "text": "The transplant team wants magnesium, phosphate and potassium by seven.",
+  "expected": [
+   "Magnesium",
+   "Phosphate",
+   "Potassium"
+  ]
+ },
+ {
+  "id": 103,
+  "category": "multiple_metrics",
+  "text": "While platelets were adequate, the white blood cells were not.",
+  "expected": [
+   "Platelet Count",
+   "White Blood Cells"
+  ]
+ },
+ {
+  "id": 104,
+  "category": "multiple_metrics",
+  "text": "Her small red cells show in the MCV of 69 as well as the MCH of 21.",
+  "expected": [
+   "MCV",
+   "MCH"
+  ]
+ },
+ {
+  "id": 105,
+  "category": "multiple_metrics",
+  "text": "Urea nitrogen and creatinine are both falling, so the drain can come out.",
+  "expected": [
+   "Urea Nitrogen",
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 106,
+  "category": "multiple_metrics",
+  "text": "Cramping after the race: calcium, total 8.0, magnesium 1.3, sodium 130.",
+  "expected": [
+   "Calcium, Total",
+   "Magnesium",
+   "Sodium"
+  ]
+ },
+ {
+  "id": 107,
+  "category": "multiple_metrics",
+  "text": "It was the leukocytes, not the hemoglobin, that the surgeon asked about.",
+  "expected": [
+   "White Blood Cells",
+   "Hemoglobin"
+  ]
+ },
+ {
+  "id": 108,
+  "category": "multiple_metrics",
+  "text": "Both the RDW and the MCHC were commented on by the pathologist.",
+  "expected": [
+   "RDW",
+   "MCHC"
+  ]
+ },
+ {
+  "id": 109,
+  "category": "multiple_metrics",
+  "text": "Potassium 3.0 with bicarb 36 after a week of vomiting.",
+  "expected": [
+   "Potassium",
+   "Bicarbonate"
+  ]
+ },
+ {
+  "id": 110,
+  "category": "multiple_metrics",
+  "text": "Compare today's BUN, SCr and K+ with the discharge values from March.",
+  "expected": [
+   "Urea Nitrogen",
+   "Creatinine",
+   "Potassium"
+  ]
+ },
+ {
+  "id": 111,
+  "category": "multiple_metrics",
+  "text": "Phosphorus high, serum calcium low: the usual dialysis picture.",
+  "expected": [
+   "Phosphate",
+   "Calcium, Total"
+  ]
+ },
+ {
+  "id": 112,
+  "category": "multiple_metrics",
+  "text": "A child with pallor: Hb 6.0, PCV 19, RBC count 2.4.",
+  "expected": [
+   "Hemoglobin",
+   "Hematocrit",
+   "Red Blood Cells"
+  ]
+ },
+ {
+  "id": 113,
+  "category": "multiple_metrics",
+  "text": "We will not discharge until sodium exceeds 130 and glucose settles below 200.",
+  "expected": [
+   "Sodium",
+   "Glucose"
+  ]
+ },
+ {
+  "id": 114,
+  "category": "multiple_metrics",
+  "text": "Red blood cells, hemoglobin and hematocrit all sit above the upper limit in this smoker.",
+  "expected": [
+   "Red Blood Cells",
+   "Hemoglobin",
+   "Hematocrit"
+  ]
+ },
+ {
+  "id": 115,
+  "category": "multiple_metrics",
+  "text": "Chloride 88 and Na 126 in a patient taking a thiazide.",
+  "expected": [
+   "Chloride",
+   "Sodium"
+  ]
+ },
+ {
+  "id": 116,
+  "category": "multiple_metrics",
+  "text": "After the seizure they sent glucose, sodium, total calcium and magnesium.",
+  "expected": [
+   "Glucose",
+   "Sodium",
+   "Calcium, Total",
+   "Magnesium"
+  ]
+ },
+ {
+  "id": 117,
+  "category": "multiple_metrics",
+  "text": "His blood count shows WBC 6.2, Hgb 13.9, platelets 240 and MCV 88.",
+  "expected": [
+   "White Blood Cells",
+   "Hemoglobin",
+   "Platelet Count",
+   "MCV"
+  ]
+ },
+ {
+  "id": 118,
+  "category": "multiple_metrics",
+  "text": "Bicarbonate low, chloride high, anion gap normal.",
+  "expected": [
+   "Bicarbonate",
+   "Chloride",
+   "Anion Gap"
+  ]
+ },
+ {
+  "id": 119,
+  "category": "multiple_metrics",
+  "text": "Leukocytes and thrombocyte count dipped after the third cycle.",
+  "expected": [
+   "White Blood Cells",
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 120,
+  "category": "multiple_metrics",
+  "text": "Is the rising creatinine real, or does the BUN suggest she is simply dry?",
+  "expected": [
+   "Creatinine",
+   "Urea Nitrogen"
+  ]
+ },
+ {
+  "id": 121,
+  "category": "long_note",
+  "text": "Mrs. A is an 81-year-old who lives alone and was found on the kitchen floor by a neighbour. She could not say how long she had been there. She was cold and drowsy with bruising over the left hip. The first blood gave a sodium of 152 and a creatinine of 2.8. A hip film showed no break. She was warmed, given fluids slowly and moved to the acute medical ward.",
+  "expected": [
+   "Sodium",
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 122,
+  "category": "long_note",
+  "text": "This teenager has lost nine kilograms since the summer and says he is always thirsty. His mother has noticed that he gets up four times a night. He was breathing fast and deeply when he reached us. Blood glucose measured 611, potassium 5.4 and bicarbonate 7. An insulin infusion was set up and he went to the high dependency unit with his mother beside him.",
+  "expected": [
+   "Glucose",
+   "Potassium",
+   "Bicarbonate"
+  ]
+ },
+ {
+  "id": 123,
+  "category": "long_note",
+  "text": "The patient returned three weeks after her gastric bypass complaining of tingling around the mouth and in both hands. She had stopped her supplements because they upset her stomach. Examination was otherwise unremarkable and the wounds were clean. Her serum calcium was 7.2 with a magnesium of 1.1. We restarted the supplements and booked an early review with the dietitian.",
+  "expected": [
+   "Calcium, Total",
+   "Magnesium"
+  ]
+ },
+ {
+  "id": 124,
+  "category": "long_note",
+  "text": "A 67-year-old retired welder came with six months of tiredness and a change in bowel habit. He takes a water tablet and a statin. He looked pale but was comfortable at rest. We found a hemoglobin of 8.4, an MCV of 71 and an RDW of 19. He has been referred urgently for a colonoscopy and was given written information about the test.",
+  "expected": [
+   "Hemoglobin",
+   "MCV",
+   "RDW"
+  ]
+ },
+ {
+  "id": 125,
+  "category": "long_note",
+  "text": "She was readmitted on the ninth day after chemotherapy with a sore mouth and shivering. Her line site was clean and the chest was clear. The white blood cells were 0.3 and platelets 17. Broad cover was begun within the hour and she was nursed in a side room. Her sister was updated by telephone in the evening.",
+  "expected": [
+   "White Blood Cells",
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 126,
+  "category": "long_note",
+  "text": "Dialysis was cut short on Friday because of cramps, and on Monday he arrived three kilograms above his dry weight. He admitted to eating crisps and several bananas over the weekend. The pre-session potassium was 6.7 and phosphate 8.8. He was dialysed for four hours without trouble and the importance of the diet was gone over again.",
+  "expected": [
+   "Potassium",
+   "Phosphate"
+  ]
+ },
+ {
+  "id": 127,
+  "category": "long_note",
+  "text": "An ultrasound for vague abdominal discomfort showed gallstones and nothing else. She has no fever and is eating well. Her blood pressure was 128 over 76. She prefers to wait rather than have an operation, and we think that is reasonable. She knows to come back if the pain becomes severe or if her skin turns yellow.",
+  "expected": []
+ },
+ {
+  "id": 128,
+  "category": "long_note",
+  "text": "He was seen for a review of his asthma. He is using the blue inhaler about once a week and sleeps through the night. His technique was good. The chest was clear and he could finish long sentences. No change was made to his treatment, a flu vaccine was given, and he will be seen again in a year.",
+  "expected": []
+ },
+ {
+  "id": 129,
+  "category": "long_note",
+  "text": "The family meeting lasted forty minutes. His wife, two sons and the ward sister were present. We talked about how frail he has become, the falls, and his wish to be at home. Everyone agreed that further admissions would not help him. A hospital bed and carers will be arranged before he leaves, and the general practitioner has been told.",
+  "expected": []
+ },
+ {
+  "id": 130,
+  "category": "long_note",
+  "text": "The ambulance brought in a 45-year-old man who had been pulled from a smoky flat. He was coughing but talking. There was soot around the nostrils and a small burn to the right forearm. Carboxyhemoglobin was 14 percent and lactate 3.1. He was given high-flow oxygen, the burn was dressed, and he was watched overnight.",
+  "expected": []
+ },
+ {
+  "id": 131,
+  "category": "long_note",
+  "text": "Two years after her thyroid was removed she feels well and has put on a little weight. The scar has healed neatly and there are no lumps in the neck. TSH was 0.2 and thyroglobulin was undetectable. The tablet dose was reduced slightly. She will have the same tests in six months, before her next appointment.",
+  "expected": []
+ },
+ {
+  "id": 132,
+  "category": "long_note",
+  "text": "He has lived with cirrhosis for five years and came because his belly had swollen again. He was alert, with no flap. Albumin was 24, bilirubin 61 and sodium 127. Six litres were drained without difficulty and he felt better at once. The water tablets were stopped for now and he goes home tomorrow if he remains steady.",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 133,
+  "category": "no_lab",
+  "text": "Slept poorly because of the noise on the ward.",
+  "expected": []
+ },
+ {
+  "id": 134,
+  "category": "no_lab",
+  "text": "The cast comes off in two weeks.",
+  "expected": []
+ },
+ {
+  "id": 135,
+  "category": "no_lab",
+  "text": "She walked the length of the corridor with one person helping.",
+  "expected": []
+ },
+ {
+  "id": 136,
+  "category": "no_lab",
+  "text": "Blood pressure 142/88, pulse 76, oxygen saturation 97% on air.",
+  "expected": []
+ },
+ {
+  "id": 137,
+  "category": "no_lab",
+  "text": "Hearing aids reviewed and new batteries supplied.",
+  "expected": []
+ },
+ {
+  "id": 138,
+  "category": "no_lab",
+  "text": "Denies chest pain, palpitations or ankle swelling.",
+  "expected": []
+ },
+ {
+  "id": 139,
+  "category": "no_lab",
+  "text": "CT head shows no bleed.",
+  "expected": []
+ },
+ {
+  "id": 140,
+  "category": "no_lab",
+  "text": "He would like a sick note for his employer.",
+  "expected": []
+ },
+ {
+  "id": 141,
+  "category": "no_lab",
+  "text": "Knee swollen after football; ice and elevation suggested.",
+  "expected": []
+ },
+ {
+  "id": 142,
+  "category": "no_lab",
+  "text": "The interpreter was booked for Thursday's appointment.",
+  "expected": []
+ },
+ {
+  "id": 143,
+  "category": "no_lab",
+  "text": "ECG: sinus rhythm, rate 64.",
+  "expected": []
+ },
+ {
+  "id": 144,
+  "category": "no_lab",
+  "text": "Second dose of the shingles vaccine given in the left arm.",
+  "expected": []
+ },
+ {
+  "id": 145,
+  "category": "trap_no_lab",
+  "text": "Two units of packed red cells ran in without a reaction.",
+  "expected": []
+ },
+ {
+  "id": 146,
+  "category": "trap_no_lab",
+  "text": "Switch the drip to potassium chloride 20 mmol per litre.",
+  "expected": []
+ },
+ {
+  "id": 147,
+  "category": "trap_no_lab",
+  "text": "Magnesium sulfate infusion started for pre-eclampsia.",
+  "expected": []
+ },
+ {
+  "id": 148,
+  "category": "trap_no_lab",
+  "text": "She takes calcium carbonate with her evening meal.",
+  "expected": []
+ },
+ {
+  "id": 149,
+  "category": "trap_no_lab",
+  "text": "Two ampoules of sodium bicarbonate were pushed during the arrest.",
+  "expected": []
+ },
+ {
+  "id": 150,
+  "category": "trap_no_lab",
+  "text": "Advised to cut down on salt and avoid sodium-rich ready meals.",
+  "expected": []
+ },
+ {
+  "id": 151,
+  "category": "trap_no_lab",
+  "text": "One pool of platelets transfused before the line was inserted.",
+  "expected": []
+ },
+ {
+  "id": 152,
+  "category": "trap_no_lab",
+  "text": "Glucose gel rubbed inside the cheek by the paramedic.",
+  "expected": []
+ },
+ {
+  "id": 153,
+  "category": "trap_no_lab",
+  "text": "Bananas and other foods full of potassium are off the menu for now.",
+  "expected": []
+ },
+ {
+  "id": 154,
+  "category": "trap_no_lab",
+  "text": "Started an iron tablet and folic acid once daily.",
+  "expected": []
+ },
+ {
+  "id": 155,
+  "category": "trap_no_lab",
+  "text": "Phosphate enema given with good effect.",
+  "expected": []
+ },
+ {
+  "id": 156,
+  "category": "trap_no_lab",
+  "text": "Leave the calcium channel blocker at its present dose.",
+  "expected": []
+ },
+ {
+  "id": 157,
+  "category": "trap_no_lab",
+  "text": "He drinks a glass of calcium-fortified orange juice at breakfast.",
+  "expected": []
+ },
+ {
+  "id": 158,
+  "category": "trap_no_lab",
+  "text": "Dressing changed using sodium chloride solution to clean the wound.",
+  "expected": []
+ },
+ {
+  "id": 159,
+  "category": "trap_no_lab",
+  "text": "Ringer's lactate at 125 an hour until he is drinking.",
+  "expected": []
+ },
+ {
+  "id": 160,
+  "category": "other_lab_only",
+  "text": "Troponin negative twice, three hours apart.",
+  "expected": []
+ },
+ {
+  "id": 161,
+  "category": "other_lab_only",
+  "text": "HbA1c 9.1%, so the metformin was doubled.",
+  "expected": []
+ },
+ {
+  "id": 162,
+  "category": "other_lab_only",
+  "text": "INR 3.8; hold tonight's warfarin.",
+  "expected": []
+ },
+ {
+  "id": 163,
+  "category": "other_lab_only",
+  "text": "Ferritin 6 with a transferrin saturation of 5 percent.",
+  "expected": []
+ },
+ {
+  "id": 164,
+  "category": "other_lab_only",
+  "text": "Lipase over a thousand, amylase nearly as bad.",
+  "expected": []
+ },
+ {
+  "id": 165,
+  "category": "other_lab_only",
+  "text": "Her vitamin D was 14 on the winter sample.",
+  "expected": []
+ },
+ {
+  "id": 166,
+  "category": "other_lab_only",
+  "text": "The CRP has halved since Monday.",
+  "expected": []
+ },
+ {
+  "id": 167,
+  "category": "other_lab_only",
+  "text": "Blood cultures grew nothing after five days.",
+  "expected": []
+ },
+ {
+  "id": 168,
+  "category": "other_lab_only",
+  "text": "ALT 212 and AST 187 after the paracetamol overdose.",
+  "expected": []
+ },
+ {
+  "id": 169,
+  "category": "other_lab_only",
+  "text": "PSA rising slowly, now 7.4.",
+  "expected": []
+ },
+ {
+  "id": 170,
+  "category": "other_lab_only",
+  "text": "Urine dip positive for nitrites.",
+  "expected": []
+ },
+ {
+  "id": 171,
+  "category": "other_lab_only",
+  "text": "Vancomycin trough was 22, so the next dose is delayed.",
+  "expected": []
+ },
+ {
+  "id": 172,
+  "category": "other_lab_only",
+  "text": "Reticulocytes 9 percent with a haptoglobin below detection.",
+  "expected": []
+ },
+ {
+  "id": 173,
+  "category": "mixed_with_other_lab",
+  "text": "Sodium 139, albumin 41, nothing else of note.",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 174,
+  "category": "mixed_with_other_lab",
+  "text": "Troponin was flat but the potassium was 6.1.",
+  "expected": [
+   "Potassium"
+  ]
+ },
+ {
+  "id": 175,
+  "category": "mixed_with_other_lab",
+  "text": "Low hemoglobin with a ferritin of 4.",
+  "expected": [
+   "Hemoglobin"
+  ]
+ },
+ {
+  "id": 176,
+  "category": "mixed_with_other_lab",
+  "text": "INR 1.1 and platelets 188, safe for the biopsy.",
+  "expected": [
+   "Platelet Count"
+  ]
+ },
+ {
+  "id": 177,
+  "category": "mixed_with_other_lab",
+  "text": "HbA1c 8.4% even though this morning's glucose was 101.",
+  "expected": [
+   "Glucose"
+  ]
+ },
+ {
+  "id": 178,
+  "category": "mixed_with_other_lab",
+  "text": "TSH normal, serum sodium 124.",
+  "expected": [
+   "Sodium"
+  ]
+ },
+ {
+  "id": 179,
+  "category": "mixed_with_other_lab",
+  "text": "CRP 212 with leukocytes of 19.",
+  "expected": [
+   "White Blood Cells"
+  ]
+ },
+ {
+  "id": 180,
+  "category": "mixed_with_other_lab",
+  "text": "Bilirubin and ALT unremarkable; creatinine 1.0.",
+  "expected": [
+   "Creatinine"
+  ]
+ },
+ {
+  "id": 181,
+  "category": "mixed_with_other_lab",
+  "text": "PTH is raised and so is the total calcium.",
+  "expected": [
+   "Calcium, Total"
+  ]
+ },
+ {
+  "id": 182,
+  "category": "mixed_with_other_lab",
+  "text": "Lactate 6, anion gap 24, blood cultures taken.",
+  "expected": [
+   "Anion Gap"
+  ]
+ },
+ {
+  "id": 183,
+  "category": "mixed_with_other_lab",
+  "text": "MCV 118 with a B12 of 90.",
+  "expected": [
+   "MCV"
+  ]
+ },
+ {
+  "id": 184,
+  "category": "mixed_with_other_lab",
+  "text": "CK 48,000 and phosphate 7.7 after the crush injury.",
+  "expected": [
+   "Phosphate"
+  ]
+ },
+ {
+  "id": 185,
+  "category": "mixed_with_other_lab",
+  "text": "Lipase settled while BUN rose to 38.",
+  "expected": [
+   "Urea Nitrogen"
+  ]
+ },
+ {
+  "id": 186,
+  "category": "mixed_with_other_lab",
+  "text": "BNP 2,300, magnesium 1.5, digoxin level awaited.",
+  "expected": [
+   "Magnesium"
+  ]
+ }
+]

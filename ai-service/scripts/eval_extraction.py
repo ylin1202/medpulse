@@ -1,10 +1,16 @@
 """
-Evaluate lab-metric extraction on data/extraction_eval.json (190 hand-written notes whose
-sentence patterns do not occur in the training templates).
+Evaluate lab-metric extraction on hand-written notes.
+
+  data/extraction_eval_v2.json   186 notes, fixed before the v2 training data was written (default)
+                                 SHA-256 028fb5db67197c2c774061a01a1c0b5e2702eff8d564314b439466d18c3d1087
+  data/extraction_eval.json      190 notes, used for the v1 results; kept for before/after comparison
+
+Neither may be used for training or edited after results are known. A metric is expected when the
+test itself is named as ordered, awaited or reported; drugs, transfusions and diet do not count.
 
 Same prompt, JSON grammar, stop tokens and token limit as the service, at temperature 0.
 
-  python scripts/eval_extraction.py run --model model/X.gguf --name finetuned --out DIR [--list-metrics]
+  python scripts/eval_extraction.py run --model model/X.gguf --name finetuned --out DIR [--test-set FILE] [--list-metrics]
   python scripts/eval_extraction.py report DIR
 
 Scoring, per note, on the set of returned names (case-insensitive, duplicates removed):
@@ -26,7 +32,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from agent.metric_aliases import ALIAS_TO_METRIC, canonical_metric
 from agent.prompts import EXTRACTION_INSTRUCTION, build_extraction_prompt
 
-EVAL_PATH = "data/extraction_eval.json"
+EVAL_PATH = "data/extraction_eval_v2.json"
 METRICS = sorted(set(ALIAS_TO_METRIC.values()))
 
 
@@ -36,10 +42,11 @@ def file_sha256(path):
 
 
 def run(args):
+    print("Test set:", args.test_set)
     from llama_cpp import Llama
     from agent.grammar import JSON_GRAMMAR
 
-    with open(EVAL_PATH, encoding="utf-8") as f:
+    with open(args.test_set, encoding="utf-8") as f:
         cases = json.load(f)
     instruction = EXTRACTION_INSTRUCTION
     if args.list_metrics:
@@ -60,7 +67,7 @@ def run(args):
         except json.JSONDecodeError:
             case["output"], case["valid_json"] = [], False
     result = {
-        "name": args.name, "model_sha256": file_sha256(args.model), "eval_sha256": file_sha256(EVAL_PATH),
+        "name": args.name, "model_sha256": file_sha256(args.model), "eval_sha256": file_sha256(args.test_set),
         "instruction": instruction, "seconds": round(time.time() - start, 1), "cases": cases,
     }
     os.makedirs(args.out, exist_ok=True)
@@ -132,6 +139,7 @@ if __name__ == "__main__":
     p.add_argument("--model", required=True)
     p.add_argument("--name", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--test-set", default=EVAL_PATH)
     p.add_argument("--list-metrics", action="store_true", help="add the 20 metric names to the prompt")
     p.set_defaults(func=run)
     p = commands.add_parser("report")

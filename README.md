@@ -449,7 +449,7 @@ Run from `ai-service/`. Extraction needs the GGUF files; raw outputs are in `dat
 
 ```
 python scripts/eval_extraction.py report data/extraction_results
-python scripts/eval_extraction.py run --model model/<file>.gguf --name <name> --out <dir>
+python scripts/eval_extraction.py run --model model/<file>.gguf --name <name> --out <dir> --test-set data/extraction_eval.json
 ```
 
 The retrieval evaluations import the service package, so they run in its container with the source folder mounted (macOS/Linux):
