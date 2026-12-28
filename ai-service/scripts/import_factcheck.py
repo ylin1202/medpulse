@@ -1,8 +1,14 @@
+import argparse
 import os
+import sys
 from dotenv import load_dotenv
 import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
+
+parser = argparse.ArgumentParser(description="Import fact-check vectors into PostgreSQL.")
+parser.add_argument("--replace", action="store_true", help="empty the table and reload it in one transaction")
+args = parser.parse_args()
 
 # Load environment variables
 load_dotenv()
@@ -19,6 +25,16 @@ conn = psycopg2.connect(
     port=os.getenv("DB_PORT", "5432")
 )
 cursor = conn.cursor()
+
+# Importing on top of existing rows would break the one-row-per-claim rule
+cursor.execute("SELECT EXISTS (SELECT 1 FROM factcheck_vectors);")
+if cursor.fetchone()[0]:
+    if not args.replace:
+        sys.exit(
+            f"Aborted: 'factcheck_vectors' in database '{conn.info.dbname}' already has rows. "
+            "Nothing was changed. Pass --replace to reload it."
+        )
+    cursor.execute("TRUNCATE factcheck_vectors RESTART IDENTITY;")
 
 records = []
 for _, row in df.iterrows():

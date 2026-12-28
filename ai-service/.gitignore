@@ -26,6 +26,7 @@ hf_cache/
 # Datasets & Local DB Data
 *.csv.gz
 *.parquet
+*.tsv
 pgdata/
 
 # Testing, Coverage & Logs
