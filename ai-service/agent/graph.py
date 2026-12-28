@@ -21,6 +21,7 @@ from app.agent.database import (
 from app.agent.grammar import JSON_GRAMMAR
 from app.agent.guardrail import is_potential_injection
 from app.agent.metric_aliases import canonical_metric
+from app.agent.prompts import build_extraction_prompt
 from app.core.config import settings
 from app.core.logging import logger
 
@@ -111,14 +112,7 @@ async def extract_metrics_node(state: AgentState) -> Dict[str, Any]:
         }
 
     temp = 0.3 if is_correction else 0.1
-    instruction = "Extract valid medical metrics from the clinical text. Output JSON only."
-    prompt = (
-        "Below is an instruction that describes a task, paired with an input that provides further context. "
-        "Write a response that appropriately completes the request.\n\n"
-        f"### Instruction:\n{instruction}\n\n"
-        f"### Input:\n{text}\n\n"
-        "### Response:\n"
-    )
+    prompt = build_extraction_prompt(text)
 
     extracted = []
     json_valid = False

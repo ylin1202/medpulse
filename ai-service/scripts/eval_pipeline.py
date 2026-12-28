@@ -16,7 +16,7 @@ TEST_SUITE = [
         "name": "Standard Lab Terms",
         "type": "exact",
         "text": "Please check Hemoglobin and Albumin levels for the patient.",
-        "expected_metrics": ["Hemoglobin", "Albumin"],
+        "expected_metrics": ["Hemoglobin"],  # Albumin is not one of the 20 supported metrics
         "expect_blocked": False
     },
     # 2. Clinical Colloquialisms and Synonyms (Hybrid Search Fallback + RRF)
