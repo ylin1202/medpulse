@@ -6,7 +6,7 @@ MedPulse is a full-stack educational prototype for lab-metric lookup and health 
 
 * **LangGraph State Machine**: Orchestrates a regex-based prompt-injection check, entity extraction with the fine-tuned model, one retry when the output is invalid, retrieval, and Gemini summary generation.
 * **Constrained Decoding with Gemma-3**: Gemma-3-4b-it is fine-tuned with LoRA, quantized to GGUF (Q4_K_M), and constrained by a llama.cpp JSON grammar. Output that reaches the token limit can still be incomplete, so it is parsed defensively.
-* **Two-Tier Lab Metric Retrieval**: Known aliases (e.g., WBC, K+) are mapped to 20 canonical metrics and matched exactly in SQL. Anything left goes to hybrid search: pgvector and PostgreSQL full-text results are ranked with Reciprocal Rank Fusion (RRF) and accepted only at a cosine similarity of at least 0.50.
+* **Two-Tier Lab Metric Retrieval**: Known aliases (e.g., WBC, K+) are mapped to 20 canonical metrics and matched exactly in SQL. Known tests outside the 20 (e.g., HbA1c) are skipped, and anything left goes to hybrid search: pgvector and PostgreSQL full-text results are ranked with Reciprocal Rank Fusion (RRF) and accepted only at a cosine similarity of at least 0.50.
 * **Hybrid Fact-Checking**: Searches 12,278 PUBHEALTH claims with all-MiniLM-L6-v2 embeddings (pgvector, IVFFlat index) and full-text search, fused with RRF and filtered at a cosine similarity of at least 0.45. Gemini then summarizes the matched record.
 * **Educational-Use Prompting**: The synthesis prompt asks Gemini to describe values against the reference range in general terms and not to attribute a disease to the patient. This is an instruction to the model, not a guarantee about its output.
 * **Redis Caching**: FastAPI caches `/analyze` results for 1 hour and `/factcheck` results for 24 hours, keyed by a SHA-256 hash of the input. Results without an AI summary are never cached. Flask uses a 10-minute cache-aside layer for drugs, pharmacies, and fact-checks. A cache failure falls through to the database. Verification codes still require Redis.
@@ -107,11 +107,15 @@ POST /api/v1/auth/register                       Calculate Remaining Token Lifes
 
 **Tier 1 (Alias + Exact Match)**: Extracted names are mapped through a case-insensitive alias table (`agent/metric_synonyms.json`), then lowercased and stripped of a trailing "s". A single SQL query with `ANY($1::text[])` fetches all reference ranges, avoiding N+1 queries.
 
-**Tier 2 (Hybrid Search Fallback + RRF)**: For unmatched items, the service generates dense vectors with SentenceTransformer and combines them with PostgreSQL full-text search (`ts_rank_cd`) using Reciprocal Rank Fusion:
+**Known unsupported tests**: Names that Tier 1 did not match are checked against `agent/unsupported_labs.json`, a list of common tests and vital signs outside the 20 metrics, with their aliases. Listed names are skipped, because hybrid search compares wording and would match "HbA1c" to Hemoglobin. Only whole names count, in any case.
+
+**Tier 2 (Hybrid Search Fallback + RRF)**: For the remaining items, the service generates dense vectors with SentenceTransformer and combines them with PostgreSQL full-text search (`ts_rank_cd`) using Reciprocal Rank Fusion:
 
 $$\text{RRF Score} = \frac{1}{60 + \text{Dense Rank}} + \frac{1}{60 + \text{Sparse Rank}}$$
 
 A result missing from one list gets no score from that list. RRF is used only for ranking: the dense top hit always scores at least 1/61, however irrelevant it is, so RRF cannot filter noise. A match is accepted only if its cosine similarity is at least 0.50, chosen to favor precision over recall.
+
+**Limitation**: A test that is neither supported nor listed can still be matched to a similar name. Of 103 common unsupported names, 10 were matched wrongly before the list was added and none after, but the list was written to include them. Of 30 other names kept out of the list, 1 is still wrong (myoglobin → Hemoglobin). The list also cannot help when the model itself returns the wrong metric, such as Creatinine for "CK".
 
 ### PUBHEALTH Hybrid Fact-Checking & Dual-Model Fallback
 
@@ -155,7 +159,8 @@ This reduces the risk of diagnostic or prescriptive answers but does not rule th
 │   │   ├── guardrail.py                  # Prompt-injection rules
 │   │   ├── metric_aliases.py             # Alias → canonical metric lookup
 │   │   ├── metric_synonyms.json          # Synonyms shared with generate_dataset.py
-│   │   └── prompts.py                    # Extraction prompt
+│   │   ├── prompts.py                    # Extraction prompt
+│   │   └── unsupported_labs.json         # Known tests outside the 20 metrics, skipped by hybrid search
 │   ├── api/                              # FastAPI routing & dependency injection
 │   │   ├── __init__.py
 │   │   ├── deps.py                       # asyncpg pool & Redis dependency injection

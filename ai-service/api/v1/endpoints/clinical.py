@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 # Raise the version when the prompt, model, or response fields change, so old entries are not served
-CACHE_PREFIX = "medical_rag:v3"
+CACHE_PREFIX = "medical_rag:v4"
 
 
 @router.post("/analyze", response_model=AnalysisResponse, status_code=status.HTTP_200_OK)

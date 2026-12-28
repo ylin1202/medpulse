@@ -18,7 +18,7 @@ from app.agent.database import (
 )
 from app.agent.grammar import JSON_GRAMMAR
 from app.agent.guardrail import is_potential_injection
-from app.agent.metric_aliases import canonical_metric
+from app.agent.metric_aliases import canonical_metric, is_unsupported_lab
 from app.agent.prompts import build_extraction_prompt, build_synthesis_prompt
 from app.core.config import settings
 from app.core.logging import logger
@@ -180,7 +180,7 @@ def check_extraction_quality(state: AgentState) -> str:
 
 
 async def query_database_node(state: AgentState) -> Dict[str, Any]:
-    """Resolve aliases, then run exact SQL batch retrieval with Hybrid RRF vector fallback."""
+    """Resolve aliases, run the exact SQL batch lookup, then hybrid search for names not known to be unsupported."""
     logger.info("[Node 2] Initiating PostgreSQL Relational RAG retrieval...")
     # Resolve known aliases first (dict.fromkeys drops duplicates such as "WBC" + "White Blood Cells")
     metrics = list(dict.fromkeys(canonical_metric(m) for m in state.get("extracted_metrics", [])))
@@ -194,6 +194,12 @@ async def query_database_node(state: AgentState) -> Dict[str, Any]:
     rag_results = await query_medical_metrics_async(metrics, db_pool)
     
     missing_metrics = [m for m in metrics if m not in rag_results]
+
+    # Similar names are not the same test: hybrid search would match "HbA1c" to Hemoglobin
+    unsupported = [m for m in missing_metrics if is_unsupported_lab(m)]
+    if unsupported:
+        logger.info("[Node 2] Skipping known unsupported tests: %s", unsupported)
+        missing_metrics = [m for m in missing_metrics if m not in unsupported]
     
     if missing_metrics and db_pool is not None:
         logger.info("[Node 2] [Step 2B] Triggering Hybrid Search Fallback for: %s", missing_metrics)

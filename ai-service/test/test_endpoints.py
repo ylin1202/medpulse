@@ -225,6 +225,26 @@ def test_analyze_fails_when_only_hybrid_search_breaks(env, monkeypatch):
     assert analyze(env).status_code == 503
 
 
+def test_unsupported_labs_skip_hybrid_search(env, monkeypatch):
+    monkeypatch.setattr(
+        graph, "llm", lambda *a, **k: {"choices": [{"text": '{"query": ["HbA1c", "Hgb", "Unlisted lab"]}'}]}
+    )
+    looked_up, searched = [], []
+
+    async def exact(names, pool):
+        looked_up.extend(names)
+        return {"Hemoglobin": {"lower": 13.7, "upper": 17.5, "unit": "g/dL", "definition": ""}}
+
+    async def hybrid(query_text, **kwargs):
+        searched.append(query_text)
+        return []
+    monkeypatch.setattr(graph, "query_medical_metrics_async", exact)
+    monkeypatch.setattr(graph, "hybrid_search_fallback_async", hybrid)
+    assert list(analyze(env).json()["metrics_reference"]) == ["Hemoglobin"]
+    assert looked_up == ["HbA1c", "Hemoglobin", "Unlisted lab"]  # exact lookup comes first
+    assert searched == ["Unlisted lab"]
+
+
 @pytest.mark.parametrize("call", [analyze, factcheck])
 def test_missing_pool_is_503(env, call):
     app.state.db_pool = None
