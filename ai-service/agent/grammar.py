@@ -1,7 +1,9 @@
 import json
 from llama_cpp import LlamaGrammar
 
-# JSON Schema enforcing structured clinical entity extraction for fine-tuned Gemma inference
+# JSON Schema enforcing structured clinical entity extraction for fine-tuned Gemma inference.
+# Both fields are required so that the grammar keeps this order, which is the order in the training
+# data. The converter puts required fields first: with only "query" required, it came before "thought".
 EXTRACTION_JSON_SCHEMA = {
     "type": "object",
     "properties": {
@@ -15,7 +17,7 @@ EXTRACTION_JSON_SCHEMA = {
             "description": "List of standardized medical metrics extracted from input."
         }
     },
-    "required": ["query"]
+    "required": ["thought", "query"]
 }
 
 
