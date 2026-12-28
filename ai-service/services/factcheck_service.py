@@ -10,6 +10,52 @@ from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
+# Minimum cosine similarity for a fact-check to be considered relevant
+SIMILARITY_THRESHOLD = 0.45
+
+# Dense (pgvector) and sparse (full-text) candidates fused by Reciprocal Rank Fusion.
+# RRF only ranks; relevance is decided by cosine similarity.
+HYBRID_SEARCH_SQL = """
+    WITH dense_candidates AS (
+        SELECT id, embedding <=> $1::vector AS distance
+        FROM factcheck_vectors
+        ORDER BY embedding <=> $1::vector
+        LIMIT 20
+    ),
+    dense_search AS (
+        SELECT id, ROW_NUMBER() OVER (ORDER BY distance) AS dense_rank
+        FROM dense_candidates
+    ),
+    sparse_candidates AS (
+        SELECT id,
+               ts_rank_cd(search_vector, plainto_tsquery('english', $2)) AS text_rank,
+               embedding <=> $1::vector AS distance
+        FROM factcheck_vectors
+        WHERE search_vector @@ plainto_tsquery('english', $2)
+        ORDER BY text_rank DESC, distance
+        LIMIT 20
+    ),
+    sparse_search AS (
+        SELECT id, ROW_NUMBER() OVER (ORDER BY text_rank DESC, distance) AS sparse_rank
+        FROM sparse_candidates
+    ),
+    fused AS (
+        SELECT id,
+               COALESCE(1.0 / (60 + d.dense_rank), 0.0) +
+               COALESCE(1.0 / (60 + s.sparse_rank), 0.0) AS rrf_score
+        FROM dense_search d
+        FULL OUTER JOIN sparse_search s USING (id)
+    )
+    SELECT f.id, f.claim, f.explanation, f.label, f.claim_url, f.main_text, f.sources,
+           1 - (f.embedding <=> $1::vector) AS similarity_score,
+           fused.rrf_score
+    FROM fused
+    JOIN factcheck_vectors f USING (id)
+    WHERE 1 - (f.embedding <=> $1::vector) >= $3
+    ORDER BY fused.rrf_score DESC, similarity_score DESC
+    LIMIT $4;
+"""
+
 
 class FactCheckRAGService:
     """Singleton Vector RAG service for evidence-based health rumor verification and claim debunking."""
@@ -77,7 +123,7 @@ class FactCheckRAGService:
         self, user_query: str, db_pool: asyncpg.Pool, top_k: int = 1, correlation_id: str = "UNKNOWN"
     ) -> dict:
         """
-        Execute vector similarity search across verified claims in PostgreSQL (pgvector)
+        Execute hybrid search (pgvector + full-text, fused by RRF) across verified claims in PostgreSQL
         and augment matched evidence with AI-synthesized clinical reasoning.
         """
         if not db_pool:
@@ -91,20 +137,15 @@ class FactCheckRAGService:
         )
         vector_str = f"[{','.join(map(str, query_vector))}]"
 
-        query = """
-            SELECT id, claim, explanation, label, claim_url, main_text, sources,
-                   1 - (embedding <=> $1::vector) AS similarity_score
-            FROM factcheck_vectors
-            ORDER BY embedding <=> $1::vector ASC
-            LIMIT $2;
-        """
-
         try:
-            async with db_pool.acquire() as conn:
+            # SET LOCAL only takes effect inside a transaction
+            async with db_pool.acquire() as conn, conn.transaction():
                 await conn.execute("SET LOCAL ivfflat.probes = 10;")
-                row = await conn.fetchrow(query, vector_str, top_k)
+                row = await conn.fetchrow(
+                    HYBRID_SEARCH_SQL, vector_str, user_query, SIMILARITY_THRESHOLD, top_k
+                )
 
-            if not row or row["similarity_score"] < 0.45:
+            if not row:
                 return {"found": False, "message": "No relevant health fact-check found.", "data": []}
 
             score = round(float(row["similarity_score"]), 4)

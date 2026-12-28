@@ -1,0 +1,902 @@
+[
+ {
+  "query": "Does Kamala Harris back terminating a pregnancy right until delivery?",
+  "style": "question",
+  "expected_claim_md5": "cd38e448b12d4ad6bcb7aac35b045fa2",
+  "split": "calibration"
+ },
+ {
+  "query": "Kamala Harris late abortion",
+  "style": "keywords",
+  "expected_claim_md5": "cd38e448b12d4ad6bcb7aac35b045fa2",
+  "split": "calibration"
+ },
+ {
+  "query": "Is Novartis trying to compete with Roche in multiple sclerosis treatment?",
+  "style": "question",
+  "expected_claim_md5": "b5731664d80f3937a7860e19ff04fdf7",
+  "split": "holdout"
+ },
+ {
+  "query": "Novartis Roche MS drug",
+  "style": "keywords",
+  "expected_claim_md5": "b5731664d80f3937a7860e19ff04fdf7",
+  "split": "holdout"
+ },
+ {
+  "query": "Is Florida one of the worst states for business regulation?",
+  "style": "question",
+  "expected_claim_md5": "69998e5ed2545a20de40c77eb388646f",
+  "split": "calibration"
+ },
+ {
+  "query": "Florida regulatory climate rank 45th",
+  "style": "keywords",
+  "expected_claim_md5": "69998e5ed2545a20de40c77eb388646f",
+  "split": "calibration"
+ },
+ {
+  "query": "Are schools using synthetic frogs instead of real ones for dissection?",
+  "style": "question",
+  "expected_claim_md5": "8d56bd6c816931a7a436acfc3e1acb90",
+  "split": "holdout"
+ },
+ {
+  "query": "fake frogs dissection",
+  "style": "keywords",
+  "expected_claim_md5": "8d56bd6c816931a7a436acfc3e1acb90",
+  "split": "holdout"
+ },
+ {
+  "query": "Do most lawn mowers and snow blowers still run on gas?",
+  "style": "question",
+  "expected_claim_md5": "5de98553f63234b681ef85a99febb285",
+  "split": "calibration"
+ },
+ {
+  "query": "gasoline snow lawn machines",
+  "style": "keywords",
+  "expected_claim_md5": "5de98553f63234b681ef85a99febb285",
+  "split": "calibration"
+ },
+ {
+  "query": "Is how much alcohol people drink influenced by their genes?",
+  "style": "question",
+  "expected_claim_md5": "6b791c12b341e3976e1d0fe40cef6f48",
+  "split": "holdout"
+ },
+ {
+  "query": "gene alcohol consumption",
+  "style": "keywords",
+  "expected_claim_md5": "6b791c12b341e3976e1d0fe40cef6f48",
+  "split": "holdout"
+ },
+ {
+  "query": "Did a hurt spectator's court case show the ump got a 1908 ballgame decision wrong?",
+  "style": "question",
+  "expected_claim_md5": "00b8cf1aff0bd85c7b42b1e6b817ab1f",
+  "split": "calibration"
+ },
+ {
+  "query": "1908 baseball umpire lawsuit",
+  "style": "keywords",
+  "expected_claim_md5": "00b8cf1aff0bd85c7b42b1e6b817ab1f",
+  "split": "calibration"
+ },
+ {
+  "query": "Can abaloparatide lower the risk of broken bones after menopause?",
+  "style": "question",
+  "expected_claim_md5": "dde6135d694b7cc3bcd26cd622b19f5a",
+  "split": "holdout"
+ },
+ {
+  "query": "abaloparatide osteoporosis",
+  "style": "keywords",
+  "expected_claim_md5": "dde6135d694b7cc3bcd26cd622b19f5a",
+  "split": "holdout"
+ },
+ {
+  "query": "Did Wisconsin lose dairy jobs because it sent its water to California?",
+  "style": "question",
+  "expected_claim_md5": "134bf21c61a256f37b7b9a67be72f853",
+  "split": "calibration"
+ },
+ {
+  "query": "Wisconsin water California dairy",
+  "style": "keywords",
+  "expected_claim_md5": "134bf21c61a256f37b7b9a67be72f853",
+  "split": "calibration"
+ },
+ {
+  "query": "What did California's governor say about cutting electricity to stop wildfires?",
+  "style": "question",
+  "expected_claim_md5": "d3163764a19bc4005be66c7ee8040a70",
+  "split": "holdout"
+ },
+ {
+  "query": "California power shutdown fires governor",
+  "style": "keywords",
+  "expected_claim_md5": "d3163764a19bc4005be66c7ee8040a70",
+  "split": "holdout"
+ },
+ {
+  "query": "Did the CBO find that families buying their own coverage on the exchanges would pay about $2,100 extra?",
+  "style": "question",
+  "expected_claim_md5": "2b0597a6b3fe316c0b76a0cb22f72f39",
+  "split": "calibration"
+ },
+ {
+  "query": "Rick Scott Congressional Budget Office exchanges $2,100",
+  "style": "keywords",
+  "expected_claim_md5": "2b0597a6b3fe316c0b76a0cb22f72f39",
+  "split": "calibration"
+ },
+ {
+  "query": "Does Medicare force physicians to ask about gun ownership?",
+  "style": "question",
+  "expected_claim_md5": "7c22c4845725e2b7c602d32e2818dcc6",
+  "split": "holdout"
+ },
+ {
+  "query": "Medicare doctors guns",
+  "style": "keywords",
+  "expected_claim_md5": "7c22c4845725e2b7c602d32e2818dcc6",
+  "split": "holdout"
+ },
+ {
+  "query": "Are stents better than medication at helping heart patients live longer?",
+  "style": "question",
+  "expected_claim_md5": "9c6ca47f3168a71921584f1c0eb0e432",
+  "split": "calibration"
+ },
+ {
+  "query": "heart stents versus drugs",
+  "style": "keywords",
+  "expected_claim_md5": "9c6ca47f3168a71921584f1c0eb0e432",
+  "split": "calibration"
+ },
+ {
+  "query": "Are US restaurants dropping off food without contact because of COVID?",
+  "style": "question",
+  "expected_claim_md5": "207abf9d60a4ca3ad471e51a57da4eaf",
+  "split": "holdout"
+ },
+ {
+  "query": "no-contact food delivery",
+  "style": "keywords",
+  "expected_claim_md5": "207abf9d60a4ca3ad471e51a57da4eaf",
+  "split": "holdout"
+ },
+ {
+  "query": "What happened to the boy from Congo who had a face tumor operated on in America?",
+  "style": "question",
+  "expected_claim_md5": "2aa40ad133851a55416bd3ec8dc5443d",
+  "split": "calibration"
+ },
+ {
+  "query": "Congolese boy facial tumor",
+  "style": "keywords",
+  "expected_claim_md5": "2aa40ad133851a55416bd3ec8dc5443d",
+  "split": "calibration"
+ },
+ {
+  "query": "Are scientists sure that measles shots do not lead to autism?",
+  "style": "question",
+  "expected_claim_md5": "b55b7c1354557b5838b85fafda1c9c44",
+  "split": "holdout"
+ },
+ {
+  "query": "measles vaccine autism science certain",
+  "style": "keywords",
+  "expected_claim_md5": "b55b7c1354557b5838b85fafda1c9c44",
+  "split": "holdout"
+ },
+ {
+  "query": "Is the flu currently deadlier to me than the new coronavirus?",
+  "style": "question",
+  "expected_claim_md5": "d98f6aa78e5f56829ab152b9b4e502a3",
+  "split": "calibration"
+ },
+ {
+  "query": "influenza more likely die 2019 coronavirus",
+  "style": "keywords",
+  "expected_claim_md5": "d98f6aa78e5f56829ab152b9b4e502a3",
+  "split": "calibration"
+ },
+ {
+  "query": "Were witnesses of the Las Vegas massacre killed to hide the truth?",
+  "style": "question",
+  "expected_claim_md5": "d610b1fd7c0b743c339dceed34e9294c",
+  "split": "holdout"
+ },
+ {
+  "query": "Las Vegas shooting key witnesses dead",
+  "style": "keywords",
+  "expected_claim_md5": "d610b1fd7c0b743c339dceed34e9294c",
+  "split": "holdout"
+ },
+ {
+  "query": "Did Teva pull ranitidine from the UK market?",
+  "style": "question",
+  "expected_claim_md5": "e9800c55609d66bb459dd620f0cebe2c",
+  "split": "calibration"
+ },
+ {
+  "query": "Teva Ranitidine recall",
+  "style": "keywords",
+  "expected_claim_md5": "e9800c55609d66bb459dd620f0cebe2c",
+  "split": "calibration"
+ },
+ {
+  "query": "Is the picture of a dehydrated homeless ex-soldier in LA real?",
+  "style": "question",
+  "expected_claim_md5": "01b42e7ee1ec725d507f6ebdff9e20fd",
+  "split": "holdout"
+ },
+ {
+  "query": "homeless veteran Los Angeles photographs",
+  "style": "keywords",
+  "expected_claim_md5": "01b42e7ee1ec725d507f6ebdff9e20fd",
+  "split": "holdout"
+ },
+ {
+  "query": "Was it normal for Obamacare co-ops to fail since half of new companies close within five years?",
+  "style": "question",
+  "expected_claim_md5": "2758acd59d45e0b46a0726d16d4f3520",
+  "split": "calibration"
+ },
+ {
+  "query": "Obamacare cooperative failures",
+  "style": "keywords",
+  "expected_claim_md5": "2758acd59d45e0b46a0726d16d4f3520",
+  "split": "calibration"
+ },
+ {
+  "query": "Can a mammogram miss a second breast cancer?",
+  "style": "question",
+  "expected_claim_md5": "7bcf53699ce2d2eecf24e3146b6999e3",
+  "split": "holdout"
+ },
+ {
+  "query": "mammograms second cancers",
+  "style": "keywords",
+  "expected_claim_md5": "7bcf53699ce2d2eecf24e3146b6999e3",
+  "split": "holdout"
+ },
+ {
+  "query": "What is happening with the only abortion provider left in Missouri?",
+  "style": "question",
+  "expected_claim_md5": "f750ecf3fe87676a03df5302ac04434a",
+  "split": "calibration"
+ },
+ {
+  "query": "Missouri lone abortion clinic",
+  "style": "keywords",
+  "expected_claim_md5": "f750ecf3fe87676a03df5302ac04434a",
+  "split": "calibration"
+ },
+ {
+  "query": "Did the WHO say Europe became the center of the COVID outbreak?",
+  "style": "question",
+  "expected_claim_md5": "ca1513cb39b03584e88614760e365260",
+  "split": "holdout"
+ },
+ {
+  "query": "WHO Europe epicenter",
+  "style": "keywords",
+  "expected_claim_md5": "ca1513cb39b03584e88614760e365260",
+  "split": "holdout"
+ },
+ {
+  "query": "Might an old depression medicine delay Parkinson's disease?",
+  "style": "question",
+  "expected_claim_md5": "555e81894b7390cbe88c9315ef655224",
+  "split": "calibration"
+ },
+ {
+  "query": "antidepressant Parkinson's",
+  "style": "keywords",
+  "expected_claim_md5": "555e81894b7390cbe88c9315ef655224",
+  "split": "calibration"
+ },
+ {
+  "query": "Did a Formula One team help design a breathing device for COVID patients in Britain?",
+  "style": "question",
+  "expected_claim_md5": "d9fd6adfeccb9a55371b869f9c29b6d3",
+  "split": "holdout"
+ },
+ {
+  "query": "Mercedes Formula One breathing aid",
+  "style": "keywords",
+  "expected_claim_md5": "d9fd6adfeccb9a55371b869f9c29b6d3",
+  "split": "holdout"
+ },
+ {
+  "query": "Has Minnesota limited transporting captive deer because of disease?",
+  "style": "question",
+  "expected_claim_md5": "73a7f52f6661300d5aad86aa0e26b63f",
+  "split": "calibration"
+ },
+ {
+  "query": "Minnesota farmed deer",
+  "style": "keywords",
+  "expected_claim_md5": "73a7f52f6661300d5aad86aa0e26b63f",
+  "split": "calibration"
+ },
+ {
+  "query": "Did American kids receive 36 shots in 2008 when autism was 1 in 150?",
+  "style": "question",
+  "expected_claim_md5": "a3f345917c9816ebfaf8ea252ce47157",
+  "split": "holdout"
+ },
+ {
+  "query": "36 vaccines 2008 autism rate",
+  "style": "keywords",
+  "expected_claim_md5": "a3f345917c9816ebfaf8ea252ce47157",
+  "split": "holdout"
+ },
+ {
+  "query": "Is the picture of discarded syringes really from San Francisco?",
+  "style": "question",
+  "expected_claim_md5": "bf806a5a2e370771832396b068632170",
+  "split": "calibration"
+ },
+ {
+  "query": "used needles San Francisco photograph",
+  "style": "keywords",
+  "expected_claim_md5": "bf806a5a2e370771832396b068632170",
+  "split": "calibration"
+ },
+ {
+  "query": "Did crime go up in Australia after the government bought back guns?",
+  "style": "question",
+  "expected_claim_md5": "9d27da0a16aac1d97700c99ff29ad059",
+  "split": "holdout"
+ },
+ {
+  "query": "Australia gun buy-back crime",
+  "style": "keywords",
+  "expected_claim_md5": "9d27da0a16aac1d97700c99ff29ad059",
+  "split": "holdout"
+ },
+ {
+  "query": "Did Trump deny saying governors ask for medical gear they don't need?",
+  "style": "question",
+  "expected_claim_md5": "e1c85661efa26f25bb3d699b45429757",
+  "split": "calibration"
+ },
+ {
+  "query": "governors medical equipment don't need",
+  "style": "keywords",
+  "expected_claim_md5": "e1c85661efa26f25bb3d699b45429757",
+  "split": "calibration"
+ },
+ {
+  "query": "Do half of people in the US have under ten thousand dollars saved?",
+  "style": "question",
+  "expected_claim_md5": "3941bdf9beca86c307a4b71529f33a52",
+  "split": "holdout"
+ },
+ {
+  "query": "Americans savings account $10,000",
+  "style": "keywords",
+  "expected_claim_md5": "3941bdf9beca86c307a4b71529f33a52",
+  "split": "holdout"
+ },
+ {
+  "query": "Has Trump delivered on his promise to lower prescription prices?",
+  "style": "question",
+  "expected_claim_md5": "457a328f7888186efc9d912677602cb9",
+  "split": "calibration"
+ },
+ {
+  "query": "Trump drug costs modest steps",
+  "style": "keywords",
+  "expected_claim_md5": "457a328f7888186efc9d912677602cb9",
+  "split": "calibration"
+ },
+ {
+  "query": "Did counties in Pennsylvania defy the governor's warning about reopening?",
+  "style": "question",
+  "expected_claim_md5": "97a5e8c84494fa2de1729428dd280b5c",
+  "split": "holdout"
+ },
+ {
+  "query": "counties Wolf threat",
+  "style": "keywords",
+  "expected_claim_md5": "97a5e8c84494fa2de1729428dd280b5c",
+  "split": "holdout"
+ },
+ {
+  "query": "Does Doctors Without Borders think Europe concentrates too much on hospitals during COVID?",
+  "style": "question",
+  "expected_claim_md5": "a84546de9a563e4064ccecd50456de62",
+  "split": "calibration"
+ },
+ {
+  "query": "MSF Europe hospitals coronavirus",
+  "style": "keywords",
+  "expected_claim_md5": "a84546de9a563e4064ccecd50456de62",
+  "split": "calibration"
+ },
+ {
+  "query": "Is being overweight against the law in Japan?",
+  "style": "question",
+  "expected_claim_md5": "6536fd79d5544d6059eac669c0a2b29c",
+  "split": "holdout"
+ },
+ {
+  "query": "Japan law illegal fat",
+  "style": "keywords",
+  "expected_claim_md5": "6536fd79d5544d6059eac669c0a2b29c",
+  "split": "holdout"
+ },
+ {
+  "query": "How many vaping lung illness cases has King County reported?",
+  "style": "question",
+  "expected_claim_md5": "7fe19245c034cb404aed4c580fd4669f",
+  "split": "calibration"
+ },
+ {
+  "query": "King County vaping lung disease",
+  "style": "keywords",
+  "expected_claim_md5": "7fe19245c034cb404aed4c580fd4669f",
+  "split": "calibration"
+ },
+ {
+  "query": "Are most Muslims in the world radical?",
+  "style": "question",
+  "expected_claim_md5": "db8045dcf0198f2effd322fa6d2cfefd",
+  "split": "holdout"
+ },
+ {
+  "query": "800 million Muslims radicalized",
+  "style": "keywords",
+  "expected_claim_md5": "db8045dcf0198f2effd322fa6d2cfefd",
+  "split": "holdout"
+ },
+ {
+  "query": "Is there a new measles patient in LA County?",
+  "style": "question",
+  "expected_claim_md5": "190ab528ce9b3158806922c4b4774f8e",
+  "split": "calibration"
+ },
+ {
+  "query": "Los Angeles County measles",
+  "style": "keywords",
+  "expected_claim_md5": "190ab528ce9b3158806922c4b4774f8e",
+  "split": "calibration"
+ },
+ {
+  "query": "Were the bullets used in the Orlando nightclub attack outlawed by the Geneva Convention?",
+  "style": "question",
+  "expected_claim_md5": "56c5dc11fc05288c6d8fff34421f1e48",
+  "split": "holdout"
+ },
+ {
+  "query": "Orlando shooting ammunition Geneva Convention",
+  "style": "keywords",
+  "expected_claim_md5": "56c5dc11fc05288c6d8fff34421f1e48",
+  "split": "holdout"
+ },
+ {
+  "query": "Can flashing lights help treat Alzheimer's?",
+  "style": "question",
+  "expected_claim_md5": "100b1db72d27bf0a45af8c08cc08b2de",
+  "split": "calibration"
+ },
+ {
+  "query": "strobe lighting Alzheimer's",
+  "style": "keywords",
+  "expected_claim_md5": "100b1db72d27bf0a45af8c08cc08b2de",
+  "split": "calibration"
+ },
+ {
+  "query": "Did COVID deaths jump in Italy and France while leaders called it a war?",
+  "style": "question",
+  "expected_claim_md5": "5126d4c4552efece8873d6ae86aea60a",
+  "split": "holdout"
+ },
+ {
+  "query": "coronavirus deaths surge Italy France at war",
+  "style": "keywords",
+  "expected_claim_md5": "5126d4c4552efece8873d6ae86aea60a",
+  "split": "holdout"
+ },
+ {
+  "query": "Is there a tattoo that shows diabetics their blood sugar by changing colour?",
+  "style": "question",
+  "expected_claim_md5": "f12b54970b69cb86509495838295e128",
+  "split": "calibration"
+ },
+ {
+  "query": "tattoo ink glucose",
+  "style": "keywords",
+  "expected_claim_md5": "f12b54970b69cb86509495838295e128",
+  "split": "calibration"
+ },
+ {
+  "query": "Is a university researching cancer risk in African American women?",
+  "style": "question",
+  "expected_claim_md5": "1662bfacef1290e25bc5445d3e73f682",
+  "split": "holdout"
+ },
+ {
+  "query": "cancer risk testing black women university",
+  "style": "keywords",
+  "expected_claim_md5": "1662bfacef1290e25bc5445d3e73f682",
+  "split": "holdout"
+ },
+ {
+  "query": "Can the body's own immune defenses be used against tumors?",
+  "style": "question",
+  "expected_claim_md5": "e82f90a7e4e071383257ac28717f3fc3",
+  "split": "calibration"
+ },
+ {
+  "query": "harnessing immune system cancer",
+  "style": "keywords",
+  "expected_claim_md5": "e82f90a7e4e071383257ac28717f3fc3",
+  "split": "calibration"
+ },
+ {
+  "query": "Did Chuck Schumer's daughter talk about him having an affair with her schoolmate?",
+  "style": "question",
+  "expected_claim_md5": "051364305c59f6f9411b7b47a4061668",
+  "split": "holdout"
+ },
+ {
+  "query": "Schumer daughter affair",
+  "style": "keywords",
+  "expected_claim_md5": "051364305c59f6f9411b7b47a4061668",
+  "split": "holdout"
+ },
+ {
+  "query": "Is France discussing assisted dying again after a court decision?",
+  "style": "question",
+  "expected_claim_md5": "b99852eb885e04db26fc60416ade135f",
+  "split": "calibration"
+ },
+ {
+  "query": "France euthanasia ruling",
+  "style": "keywords",
+  "expected_claim_md5": "b99852eb885e04db26fc60416ade135f",
+  "split": "calibration"
+ },
+ {
+  "query": "Was March 2020 the first March in almost two decades with no school shootings?",
+  "style": "question",
+  "expected_claim_md5": "b2f7aa3dddfd132ae603ca22d997c41a",
+  "split": "holdout"
+ },
+ {
+  "query": "March 2020 school shooting",
+  "style": "keywords",
+  "expected_claim_md5": "b2f7aa3dddfd132ae603ca22d997c41a",
+  "split": "holdout"
+ },
+ {
+  "query": "Is there a new medicine for age-related vision loss?",
+  "style": "question",
+  "expected_claim_md5": "9a9c819dc855385c170f87dc2ba49329",
+  "split": "calibration"
+ },
+ {
+  "query": "macular degeneration drug",
+  "style": "keywords",
+  "expected_claim_md5": "9a9c819dc855385c170f87dc2ba49329",
+  "split": "calibration"
+ },
+ {
+  "query": "How are older people coping with lost time and cancelled plans in the pandemic?",
+  "style": "question",
+  "expected_claim_md5": "bc90a8a97d338d73e7ba0c8f1b8dabbb",
+  "split": "holdout"
+ },
+ {
+  "query": "age pandemic dreams deferred",
+  "style": "keywords",
+  "expected_claim_md5": "bc90a8a97d338d73e7ba0c8f1b8dabbb",
+  "split": "holdout"
+ },
+ {
+  "query": "Can I catch COVID from wigs made in China?",
+  "style": "question",
+  "expected_claim_md5": "f00e615419c9d680b14f7c98ee19b6b6",
+  "split": "calibration"
+ },
+ {
+  "query": "hair weave lace fronts coronavirus",
+  "style": "keywords",
+  "expected_claim_md5": "f00e615419c9d680b14f7c98ee19b6b6",
+  "split": "calibration"
+ },
+ {
+  "query": "Will Medicaid pay for big psychiatric hospitals?",
+  "style": "question",
+  "expected_claim_md5": "4c812e34bebab8ca36d6d427a075df2e",
+  "split": "holdout"
+ },
+ {
+  "query": "Medicaid large mental health facilities",
+  "style": "keywords",
+  "expected_claim_md5": "4c812e34bebab8ca36d6d427a075df2e",
+  "split": "holdout"
+ },
+ {
+  "query": "Could women win every congressional seat in West Virginia?",
+  "style": "question",
+  "expected_claim_md5": "93b45453657f4c82861f8ad5fc14348d",
+  "split": "calibration"
+ },
+ {
+  "query": "West Virginia women House races",
+  "style": "keywords",
+  "expected_claim_md5": "93b45453657f4c82861f8ad5fc14348d",
+  "split": "calibration"
+ },
+ {
+  "query": "Does CT screening save lives from lung cancer?",
+  "style": "question",
+  "expected_claim_md5": "4cc8e9c3bfbc990097ed31318bd05ab8",
+  "split": "holdout"
+ },
+ {
+  "query": "CT scans lung cancer deaths",
+  "style": "keywords",
+  "expected_claim_md5": "4cc8e9c3bfbc990097ed31318bd05ab8",
+  "split": "holdout"
+ },
+ {
+  "query": "Did a Singapore minister warn that people would die from the virus?",
+  "style": "question",
+  "expected_claim_md5": "2082bf1b077b3806fce809b89cd4523f",
+  "split": "calibration"
+ },
+ {
+  "query": "Singapore deaths inevitable",
+  "style": "keywords",
+  "expected_claim_md5": "2082bf1b077b3806fce809b89cd4523f",
+  "split": "calibration"
+ },
+ {
+  "query": "Do two thirds of kids from Lincoln Hills reoffend compared with 8 percent in Missouri?",
+  "style": "question",
+  "expected_claim_md5": "ef73367dca7011be258da988feb8d859",
+  "split": "holdout"
+ },
+ {
+  "query": "Lincoln Hills recidivism",
+  "style": "keywords",
+  "expected_claim_md5": "ef73367dca7011be258da988feb8d859",
+  "split": "holdout"
+ },
+ {
+  "query": "Is there a newly approved tablet for drug-resistant tuberculosis?",
+  "style": "question",
+  "expected_claim_md5": "81558924714c988d62fa4498322907fc",
+  "split": "calibration"
+ },
+ {
+  "query": "FDA TB pill",
+  "style": "keywords",
+  "expected_claim_md5": "81558924714c988d62fa4498322907fc",
+  "split": "calibration"
+ },
+ {
+  "query": "Can stem cells be used to treat cataracts?",
+  "style": "question",
+  "expected_claim_md5": "4e1b30a37d4adc877dc4842eb789e03c",
+  "split": "holdout"
+ },
+ {
+  "query": "cataract surgery stem cells",
+  "style": "keywords",
+  "expected_claim_md5": "4e1b30a37d4adc877dc4842eb789e03c",
+  "split": "holdout"
+ },
+ {
+  "query": "How long does Elizabeth Warren say Medicare for All would take?",
+  "style": "question",
+  "expected_claim_md5": "5079e1236cb08cbfe71193485bd92c68",
+  "split": "calibration"
+ },
+ {
+  "query": "Warren Medicare for All 3 years",
+  "style": "keywords",
+  "expected_claim_md5": "5079e1236cb08cbfe71193485bd92c68",
+  "split": "calibration"
+ },
+ {
+  "query": "Did leftists at UT want manliness classified as a psychiatric disorder?",
+  "style": "question",
+  "expected_claim_md5": "6d6cc7febcbc77bddb32de306eabdf20",
+  "split": "holdout"
+ },
+ {
+  "query": "University of Texas masculinity mental illness",
+  "style": "keywords",
+  "expected_claim_md5": "6d6cc7febcbc77bddb32de306eabdf20",
+  "split": "holdout"
+ },
+ {
+  "query": "How do I reverse a linked list in Python?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "best hiking trails near Vancouver",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "How to change a flat bicycle tire",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "What time does the library open on Sunday?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "recipe for sourdough bread",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "How do I reset my router password?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "Who won the 1998 chess olympiad?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "cheap flights to Tokyo in spring",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "How to tune an acoustic guitar",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "difference between a comma and a semicolon",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "What is the capital of Mongolia?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "fix a leaking kitchen faucet",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "how to fold an origami crane",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "SQL left join versus inner join",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "learn to knit a scarf",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "How far is Neptune from the sun?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "convert miles to kilometers",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "best strategy for Monopoly",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "How do I write a cover letter?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "translate good morning into Portuguese",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "What year was the Eiffel Tower completed?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "how to paint a wooden fence",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "rules of cricket explained",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "my printer will not connect to wifi",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "Which planet has the most moons?",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "how to train a parrot to talk",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "history of the Ottoman navy",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "build a birdhouse from pallets",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ },
+ {
+  "query": "how to parallel park",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "calibration"
+ },
+ {
+  "query": "install Ubuntu alongside Windows",
+  "style": "unrelated",
+  "expected_claim_md5": null,
+  "split": "holdout"
+ }
+]

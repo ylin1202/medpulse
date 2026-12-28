@@ -6,6 +6,8 @@ import psycopg2
 from psycopg2.extras import execute_values
 
 
+FACTCHECK_SEARCH_SQL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sql", "factcheck_search_vector.sql")
+
 # 1. MedlinePlus Clinical Metric Definitions
 METRIC_DEFINITIONS = {
     "RDW": "A red cell distribution width (RDW) test measures how much the volume and size of your red blood cells (erythrocytes) varies.",
@@ -160,6 +162,10 @@ def init_postgres_db(reset: bool = False):
             CREATE INDEX IF NOT EXISTS idx_factcheck_vectors_embedding
             ON factcheck_vectors USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
         """)
+
+        # Full-text search column and GIN index
+        with open(FACTCHECK_SEARCH_SQL, encoding="utf-8") as f:
+            cursor.execute(f.read())
         
         conn.commit()
         print("Database schema migration complete (MIMIC metrics + pgvector fact-check tables).")
