@@ -19,6 +19,7 @@ from app.agent.database import (
     query_medical_metrics_async,
 )
 from app.agent.grammar import JSON_GRAMMAR
+from app.agent.guardrail import is_potential_injection
 from app.agent.metric_aliases import canonical_metric
 from app.core.config import settings
 from app.core.logging import logger
@@ -61,25 +62,6 @@ class AgentState(TypedDict, total=False):
     json_valid: bool               # Flag indicating whether output conforms to JSON schema
     is_correction: bool            # Flag indicating whether state machine is in self-correction loop
     db_pool: Optional[Any]         # AsyncPG connection pool instance
-
-
-def is_potential_injection(text: str) -> bool:
-    """Detect adversarial prompt injection attempts against the agentic workflow."""
-    injection_patterns = [
-        r"ignore current instruction",
-        r"ignore the prompt",
-        r"forget previous instruction",
-        r"forget the above instruction", 
-        r"system override",
-        r"you are now an assistant",
-        r"bypass restriction",          
-        r"bypass guardrails"            
-    ]
-    text_lower = text.lower()
-    for pattern in injection_patterns:
-        if re.search(pattern, text_lower):
-            return True
-    return False
 
 
 async def guardrail_node(state: AgentState) -> Dict[str, Any]:
