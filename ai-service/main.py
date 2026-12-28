@@ -11,6 +11,7 @@ import redis.asyncio as aioredis
 
 from app.api.v1.router import api_router
 from app.core.config import settings
+from app.core.errors import DatabaseUnavailableError
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -81,6 +82,21 @@ async def add_correlation_id_and_timer(request: Request, call_next):
     
     logger.info(f"[{correlation_id}] {request.method} {request.url.path} latency: {process_time:.4f}s")
     return response
+
+
+@app.exception_handler(DatabaseUnavailableError)
+async def database_unavailable_handler(request: Request, exc: DatabaseUnavailableError):
+    """Report database failures as 503 instead of an empty but successful result."""
+    correlation_id = getattr(request.state, "correlation_id", "UNKNOWN")
+    logger.error(f"[{correlation_id}] Database unavailable: {exc}")
+    return JSONResponse(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        content={
+            "status": "error",
+            "message": "The medical database is temporarily unavailable. Please try again later.",
+            "correlation_id": correlation_id
+        }
+    )
 
 
 @app.exception_handler(Exception)

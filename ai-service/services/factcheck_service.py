@@ -9,6 +9,7 @@ from google import genai
 from sentence_transformers import SentenceTransformer
 
 from app.core.config import settings
+from app.core.errors import DatabaseUnavailableError
 from app.services.gemini_service import SUMMARY_UNAVAILABLE, generate_summary
 
 logger = logging.getLogger(__name__)
@@ -107,7 +108,7 @@ class FactCheckRAGService:
         and augment matched evidence with AI-synthesized clinical reasoning.
         """
         if not db_pool:
-            return {"found": False, "message": "Database connection pool is uninitialized."}
+            raise DatabaseUnavailableError("Connection pool is not initialized")
         if not user_query.strip():
             return {"found": False, "message": "Query text cannot be empty."}
 
@@ -124,46 +125,45 @@ class FactCheckRAGService:
                 row = await conn.fetchrow(
                     HYBRID_SEARCH_SQL, vector_str, user_query, SIMILARITY_THRESHOLD, top_k
                 )
-
-            if not row:
-                return {"found": False, "message": "No relevant health fact-check found.", "data": []}
-
-            score = round(float(row["similarity_score"]), 4)
-            row_dict = dict(row)
-
-            # 2. Generation (Grounded Synthesis)
-            ai_summary = await self._generate_rag_summary(user_query, row_dict, correlation_id)
-
-            # 3. Extract ground-truth literature context from database
-            raw_db_text = (row_dict.get("explanation") or row_dict.get("main_text") or "").strip()
-            rag_explanation = ai_summary or f"{SUMMARY_UNAVAILABLE}\n\n{raw_db_text}"
-            summary_source = ai_summary or raw_db_text
-
-            # Prioritize sources metadata column
-            raw_sources = (row_dict.get("sources") or row_dict.get("claim_url") or "").strip()
-
-            return {
-                "found": True,
-                "status": "success",
-                "data": [{
-                    "id": str(row_dict.get("id", "")),
-                    "matched_claim": row_dict.get("claim", ""),
-                    "claim": row_dict.get("claim", ""),
-                    "verdict": str(row_dict.get("label", "UNVERIFIED")).upper(),
-                    "explanation": rag_explanation,                    # AI summary, or the database text with a notice
-                    "original_explanation": raw_db_text,               # PUBHEALTH literature source text for details view
-                    "summary": summary_source[:150] + "..." if len(summary_source) > 150 else summary_source,
-                    "claim_url": raw_sources,                          # Full source reference URL
-                    "source": raw_sources,                             # Evidence source
-                    "sources": raw_sources,
-                    "score": score,
-                    "summary_available": ai_summary is not None,
-                }]
-            }
-        
         except Exception as e:
             logger.error(f"[{correlation_id}] RAG retrieval failed: {e}", exc_info=True)
-            return {"found": False, "message": str(e), "data": []}
+            raise DatabaseUnavailableError("Fact-check lookup failed") from e
+
+        if not row:
+            return {"found": False, "message": "No relevant health fact-check found.", "data": []}
+
+        score = round(float(row["similarity_score"]), 4)
+        row_dict = dict(row)
+
+        # 2. Generation (Grounded Synthesis)
+        ai_summary = await self._generate_rag_summary(user_query, row_dict, correlation_id)
+
+        # 3. Extract ground-truth literature context from database
+        raw_db_text = (row_dict.get("explanation") or row_dict.get("main_text") or "").strip()
+        rag_explanation = ai_summary or f"{SUMMARY_UNAVAILABLE}\n\n{raw_db_text}"
+        summary_source = ai_summary or raw_db_text
+
+        # Prioritize sources metadata column
+        raw_sources = (row_dict.get("sources") or row_dict.get("claim_url") or "").strip()
+
+        return {
+            "found": True,
+            "status": "success",
+            "data": [{
+                "id": str(row_dict.get("id", "")),
+                "matched_claim": row_dict.get("claim", ""),
+                "claim": row_dict.get("claim", ""),
+                "verdict": str(row_dict.get("label", "UNVERIFIED")).upper(),
+                "explanation": rag_explanation,                    # AI summary, or the database text with a notice
+                "original_explanation": raw_db_text,               # PUBHEALTH literature source text for details view
+                "summary": summary_source[:150] + "..." if len(summary_source) > 150 else summary_source,
+                "claim_url": raw_sources,                          # Full source reference URL
+                "source": raw_sources,                             # Evidence source
+                "sources": raw_sources,
+                "score": score,
+                "summary_available": ai_summary is not None,
+            }]
+        }
 
 
 factcheck_service = FactCheckRAGService()

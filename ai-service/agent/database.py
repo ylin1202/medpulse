@@ -1,6 +1,7 @@
 from typing import Any, Dict, List, Optional
 import asyncpg
 
+from app.core.errors import DatabaseUnavailableError
 from app.core.logging import logger
 
 # Minimum cosine similarity for accepting a hybrid-search match. RRF cannot be used here:
@@ -18,8 +19,10 @@ async def query_medical_metrics_async(
     Asynchronously retrieve reference ranges and definitions for clinical lab metrics.
     Batch queries PostgreSQL to prevent N+1 overhead and handles basic lemmatization.
     """
-    if not metrics_list or db_pool is None:
+    if not metrics_list:
         return {}
+    if db_pool is None:
+        raise DatabaseUnavailableError("Connection pool is not initialized")
 
     cleaned_metrics = [m.strip().lower() for m in metrics_list if m.strip()]
     if not cleaned_metrics:
@@ -57,7 +60,7 @@ async def query_medical_metrics_async(
                 }
     except Exception as e:
         logger.error("[PostgreSQL Async RAG Error] Failed to query medical metrics: %s", e, exc_info=True)
-        return {}
+        raise DatabaseUnavailableError("Lab metric lookup failed") from e
 
     return results
 
@@ -128,5 +131,6 @@ async def hybrid_search_fallback_async(
                 })
     except Exception as e:
         logger.error("[Hybrid Search Error] Failed executing hybrid search fallback for query '%s': %s", query_text, e, exc_info=True)
+        raise DatabaseUnavailableError("Lab metric hybrid search failed") from e
 
     return results

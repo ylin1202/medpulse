@@ -199,3 +199,33 @@ def test_factcheck_blocks_injection_before_any_lookup(env, query):
 ])
 def test_factcheck_allows_ordinary_health_questions(env, query):
     assert factcheck(env, {"query": query}).json()["data"]
+
+
+@pytest.mark.parametrize("call", [analyze, factcheck])
+def test_database_failure_is_503_not_success(env, call):
+    env.pool.error = ConnectionRefusedError("connect to secret-host:5432 refused")
+    response = call(env)
+    assert response.status_code == 503 and response.json()["status"] == "error"
+    assert "secret-host" not in response.text
+    assert env.gemini.calls == 0 and not env.redis.data
+    # Recovers as soon as the database is back
+    env.pool.error = None
+    assert call(env).status_code == 200
+
+
+def test_analyze_fails_when_only_hybrid_search_breaks(env, monkeypatch):
+    monkeypatch.setattr(graph, "llm", lambda *a, **k: {"choices": [{"text": '{"query": ["Unlisted lab"]}'}]})
+    exact_lookup = env.pool.fetch
+
+    async def fetch(query, *args):
+        if "sparse_search" in query:
+            raise OSError("connection lost")
+        return await exact_lookup(query, *args)
+    env.pool.fetch = fetch
+    assert analyze(env).status_code == 503
+
+
+@pytest.mark.parametrize("call", [analyze, factcheck])
+def test_missing_pool_is_503(env, call):
+    app.state.db_pool = None
+    assert call(env).status_code == 503

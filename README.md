@@ -169,6 +169,7 @@ This reduces the risk of diagnostic or prescriptive answers but does not rule th
 │   ├── core/                             # Core configuration & logging modules
 │   │   ├── __init__.py
 │   │   ├── config.py                     # Environment variable binding
+│   │   ├── errors.py                     # Database error reported as HTTP 503
 │   │   └── logging.py                    # Formatted logger
 │   ├── data/                             # Lab metric CSVs, evaluation sets & results (TSV / Parquet not in Git)
 │   ├── model/                            # GGUF model storage directory (not in Git)
@@ -370,6 +371,8 @@ docker compose run --rm --no-deps -e GEMINI_API_KEY= -v "$PWD/ai-service:/app" a
 | `POST` | `/api/v1/analyze` | Accepts a clinical note; extracts lab metrics, retrieves MIMIC reference ranges, and generates a Gemini summary. |
 | `POST` | `/api/v1/factcheck` | Accepts a health-concern statement; runs hybrid retrieval over PUBHEALTH and generates a fact-check summary. |
 | `GET` | `/health` | Confirms the process is running and returns its version. Does not check PostgreSQL or Redis. |
+
+`/analyze` and `/factcheck` return `503` when PostgreSQL cannot be queried, so a failure is not mistaken for "nothing found".
 
 ---
 
