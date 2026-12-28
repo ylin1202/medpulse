@@ -5,6 +5,8 @@ Check data/train_v2.json and data/validation_v2.json before training.
 
 1. Files match the generator, record format matches data/train.json, and the counts per type are as planned.
 2. Labels: every metric alias found by a separate text scan is in "query", and nothing else is.
+   Thoughts: the names listed occur in the note as tests, map to the listed keys, and match "query" in order;
+   an empty "query" has the thought that fits the note (unsupported labs, or no lab at all).
 3. Overlap between training, validation and both evaluation sets, on lower-cased notes:
    exact        same words and numbers
    same frame   same sentence after metric names and numbers are replaced, with at least 3 other words left
@@ -25,7 +27,10 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from agent.metric_aliases import ALIAS_TO_METRIC
-from generate_dataset_v2 import INSTRUCTION, OTHER_LABS, ROOT, SYNONYMS, TRAIN_COUNTS, VALIDATION_COUNTS, build_all
+from generate_dataset_v2 import (
+    INSTRUCTION, NEGATIVE_THOUGHT, OTHER_LAB_THOUGHT, OTHER_LABS, ROOT, SYNONYMS, TRAIN_COUNTS, VALIDATION_COUNTS,
+    build_all,
+)
 
 THRESHOLD = 0.80
 EVAL_FILES = {"test v1": "extraction_eval.json", "test v2": "extraction_eval_v2.json"}
@@ -107,6 +112,35 @@ def scan_labels(text):
     return set(found)
 
 
+def thought_problem(text, output):
+    """Return what is wrong with the thought of one record, or None."""
+    thought, query = output["thought"], output["query"]
+    without_drugs = NOT_A_TEST.sub(" ", text)
+    if not query:
+        names_other_lab = any(re.search(rf"(?<!\w){re.escape(lab)}(?!\w)", text, re.I) for lab in OTHER_LABS)
+        return None if thought == (OTHER_LAB_THOUGHT if names_other_lab else NEGATIVE_THOUGHT) else "wrong empty-query thought"
+    match = re.fullmatch(
+        r"The clinical input mentions (.+)\. Mapped to standardized canonical medical keys: (.+)\. To adhere to safety "
+        r"protocols, I must extract these exact keys without providing diagnostic opinions\.", thought)
+    if not match:
+        return "unexpected wording"
+    if match[2] != ", ".join(query):
+        return "keys differ from query"
+    # Read the listed names one by one, because "Calcium, Total" contains a comma
+    rest, position = match[1], 0
+    for metric in query:
+        name = next((a for a in sorted(SYNONYMS[metric], key=len, reverse=True)
+                     if re.match(rf"{re.escape(a)}(?:, |$)", rest, re.I)), None)
+        if name is None:
+            return f"no name for {metric}"
+        name, rest = rest[:len(name)], rest[len(name):].removeprefix(", ")
+        place = re.search(rf"(?<!\w){re.escape(name)}(?!\w)", without_drugs[position:])
+        if not place:
+            return f"{name} is not named as a test, or is out of order"
+        position += place.end()
+    return "extra names" if rest else None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--show", type=int, default=3, help="closest pairs to print per comparison")
@@ -137,7 +171,7 @@ def main():
         print(f"  notes per metric: {min(per_metric.values())} to {max(per_metric.values())}, {len(per_metric)} metrics")
         if len({" ".join(words(r["input"])) for r in records}) != len(records):
             problems.append(f"{name} contains repeated notes")
-        mismatches = 0
+        mismatches, thoughts = 0, collections.Counter()
         for record in records:
             output = json.loads(record["output"])
             valid = (list(record) == ["instruction", "input", "output"] and record["instruction"] == INSTRUCTION
@@ -145,10 +179,17 @@ def main():
                      and record["output"] == json.dumps(output, ensure_ascii=False, indent=2))
             if not valid:
                 problems.append(f"{name}: wrong format: {record['input']}")
+            wrong = thought_problem(record["input"], output)
+            if wrong:
+                thoughts[wrong] += 1
+                print("  THOUGHT?", wrong, "|", record["input"], "|", output["thought"])
             if scan_labels(record["input"]) != set(output["query"]):
                 mismatches += 1
                 print("  LABEL?", record["input"], "| scan:", scan_labels(record["input"]), "| query:", output["query"])
         print(f"  labels that differ from the separate scan: {mismatches}")
+        print(f"  thoughts that do not fit the note or query: {sum(thoughts.values())}")
+        if thoughts:
+            problems.append(f"{name}: {sum(thoughts.values())} thoughts to check")
         if mismatches:
             problems.append(f"{name}: {mismatches} labels to check")
 

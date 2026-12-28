@@ -42,12 +42,12 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "| creatine kinase | 95 | total bilirubin | 0.6 |",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "| vitamin D | 38 | serum iron | 22 |",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -77,7 +77,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Courier picked up the tube for eosinophils.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -112,7 +112,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Overseas report translated: serum osmolality 262.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -161,7 +161,7 @@
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "Doctor informed of serum phosphorus.",
+    "input": "Doctor informed of the serum phosphorus result.",
     "output": "{\n  \"thought\": \"The clinical input mentions serum phosphorus. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Phosphate\"\n  ]\n}"
   },
   {
@@ -171,7 +171,7 @@
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "Doctor informed of RDW-CV.",
+    "input": "Doctor informed of the RDW-CV result.",
     "output": "{\n  \"thought\": \"The clinical input mentions RDW-CV. Mapped to standardized canonical medical keys: RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"RDW\"\n  ]\n}"
   },
   {
@@ -216,13 +216,13 @@
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "Could be explained by the RBC.",
+    "input": "The out-of-range RBC could explain it.",
     "output": "{\n  \"thought\": \"The clinical input mentions RBC. Mapped to standardized canonical medical keys: Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Red Blood Cells\"\n  ]\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "The specialist cares about lipase, not about how he feels.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "input": "The specialist ordered lipase and nothing else.",
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -232,11 +232,11 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Overseas report translated: amylase 420.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "Student presentation: cause and meaning of a changed urea nitrogen, serum creatinine and Hgb.",
+    "input": "Case for the student round: a patient whose report showed abnormal urea nitrogen, serum creatinine and Hgb.",
     "output": "{\n  \"thought\": \"The clinical input mentions urea nitrogen, serum creatinine, Hgb. Mapped to standardized canonical medical keys: Urea Nitrogen, Creatinine, Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Urea Nitrogen\",\n    \"Creatinine\",\n    \"Hemoglobin\"\n  ]\n}"
   },
   {
@@ -262,7 +262,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Fibrinogen doubled between January and June.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -272,11 +272,11 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Paper copy of ESR and alkaline phosphatase handed to the patient.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "Doctor informed of WBC.",
+    "input": "Doctor informed of the WBC result.",
     "output": "{\n  \"thought\": \"The clinical input mentions WBC. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"White Blood Cells\"\n  ]\n}"
   },
   {
@@ -352,7 +352,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Paper copy of glycated hemoglobin and PTT handed to the patient.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -371,7 +371,7 @@
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "An interpreter joined us by video. The couple run a bakery and rarely take time off. He described tingling fingers and a heavy feeling in the thighs after long nights. Strength was full when tested. I explained that crit and leukocytes would help us decide what comes next, and they chose a morning slot.",
+    "input": "An interpreter joined us by video. The couple run a bakery and rarely take time off. He described tingling fingers and a heavy feeling in the thighs after long nights. Strength was full when tested. I ordered crit and leukocytes to decide what comes next, and they chose a morning slot.",
     "output": "{\n  \"thought\": \"The clinical input mentions crit, leukocytes. Mapped to standardized canonical medical keys: Hematocrit, White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hematocrit\",\n    \"White Blood Cells\"\n  ]\n}"
   },
   {
@@ -387,7 +387,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Nothing came of the BNP in the end.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -407,7 +407,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Is reticulocyte count of 5.8% worth a referral?",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -416,7 +416,7 @@
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "An interpreter joined us by video. The couple run a bakery and rarely take time off. He described tingling fingers and a heavy feeling in the thighs after long nights. Strength was full when tested. I explained that bicarb and MCV would help us decide what comes next, and they chose a morning slot.",
+    "input": "An interpreter joined us by video. The couple run a bakery and rarely take time off. He described tingling fingers and a heavy feeling in the thighs after long nights. Strength was full when tested. I ordered bicarb and MCV to decide what comes next, and they chose a morning slot.",
     "output": "{\n  \"thought\": \"The clinical input mentions bicarb, MCV. Mapped to standardized canonical medical keys: Bicarbonate, MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Bicarbonate\",\n    \"MCV\"\n  ]\n}"
   },
   {
@@ -452,7 +452,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Nothing came of the ALT in the end.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -597,7 +597,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Cortisol doubled between January and June.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -607,11 +607,11 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Courier picked up the tube for lactate.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "Could be explained by the MCH.",
+    "input": "The out-of-range MCH could explain it.",
     "output": "{\n  \"thought\": \"The clinical input mentions MCH. Mapped to standardized canonical medical keys: MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCH\"\n  ]\n}"
   },
   {
@@ -691,8 +691,8 @@
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "The specialist cares about free T4, not about how he feels.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "input": "The specialist ordered free T4 and nothing else.",
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -727,7 +727,7 @@
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
     "input": "Uric acid ~ 5.1, filed without comment.",
-    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+    "output": "{\n  \"thought\": \"The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array.\",\n  \"query\": []\n}"
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
@@ -746,7 +746,7 @@
   },
   {
     "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
-    "input": "Student presentation: cause and meaning of a changed GLU and serum sodium.",
+    "input": "Case for the student round: a patient whose report showed abnormal GLU and serum sodium.",
     "output": "{\n  \"thought\": \"The clinical input mentions GLU, serum sodium. Mapped to standardized canonical medical keys: Glucose, Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\",\n    \"Sodium\"\n  ]\n}"
   }
 ]

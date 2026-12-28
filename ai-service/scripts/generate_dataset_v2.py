@@ -1,7 +1,8 @@
 """
 Generate data/train_v2.json (1,200 records) and data/validation_v2.json (150 records).
 
-Same instruction, prompt fields and output JSON as data/train.json; only the notes are more varied.
+Same instruction, prompt fields and output JSON as data/train.json. The notes are more varied, and notes
+that only name unsupported labs get their own "thought".
 Patterns come from training_patterns_v2.py and metric names from agent/metric_synonyms.json.
 The evaluation sets are never read here. Fixed seeds, so the files can be reproduced:
 
@@ -22,6 +23,9 @@ INSTRUCTION = "Extract valid medical metrics from the clinical text. Output JSON
 NEGATIVE_THOUGHT = (
     "The clinical text describes general symptoms or non-laboratory findings. "
     "No specific medical lab tests or metrics are requested. Returning empty query array."
+)
+OTHER_LAB_THOUGHT = (
+    "The text mentions laboratory tests, but none are in the supported metric list. Returning empty query array."
 )
 
 TRAIN_COUNTS = {
@@ -248,7 +252,7 @@ class Generator:
                 f"To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions."
             )
         else:
-            thought = NEGATIVE_THOUGHT
+            thought = OTHER_LAB_THOUGHT if category == "negative_other_lab" else NEGATIVE_THOUGHT
         return {
             "instruction": INSTRUCTION, "input": text,
             "output": json.dumps({"thought": thought, "query": metrics}, ensure_ascii=False, indent=2),

@@ -51,7 +51,7 @@ TRAIN = {
         [1] down to [1v].
         [1] up from [1w] to [1v].
         Borderline [1].
-        Patient asking about [1].
+        Told the patient the [1] result.
         [1] result discussed by phone.
         Weekly [1], please arrange.
         Target [1] reached.
@@ -105,7 +105,7 @@ TRAIN = {
         [list] remained stable through the hospital stay.
         The dialysis nurse recorded [listv] before treatment.
         Clinic letter: [listv]. No action needed.
-        The patient has questions about the latest [list].
+        The latest report includes [list], and copies went to the patient.
         Palpitations at rest. [list] drawn in triage.
         Reviewed trends in [list] over the past [n] months.
         Outside records show [listv].
@@ -123,7 +123,7 @@ TRAIN = {
         Telephone advice: attend for [list] this week.
         Admission bloods showed [listv].
         Weight loss and night sweats. Initial tests: [list].
-        He remembers hearing about an abnormal [list] last year.
+        Last year his report flagged [list] as abnormal.
         [listv] on the sample taken before breakfast.
         Oncology nurse will call with [list] before the infusion.
         The night team is asked to follow up [list].
@@ -132,7 +132,7 @@ TRAIN = {
         Fatigue for [n] weeks. Primary care ordered [list].
         Rapid response called; point-of-care testing gave [listv].
         [list] should be rechecked four hours after the infusion ends.
-        The intensivist is concerned about the trend in [list].
+        The intensivist reviewed serial results for [list].
         Since the last visit, [1] has fallen from [1w] to [1v].
         Since the last visit, [1] has risen from [1w] to [1v] and [2] is now [2v].
         There was a mild abnormality of [list], not requiring treatment.
@@ -140,7 +140,7 @@ TRAIN = {
         [1] was [1v] and [2] was [2v], both close to baseline.
         Although [1] was acceptable, [2] was [2v].
         The [1] result of [1v] does not fit the clinical picture, so it will be repeated.
-        We discussed why [1] matters for his kidneys and will test it again in spring.
+        Reviewed his [1] result from the kidney clinic and ordered a repeat for spring.
         Only [1] was outside the reference interval.
         Pediatrics: poor feeding for two days, [list] sent.
         Travel clinic screening included [list].
@@ -155,7 +155,7 @@ TRAIN = {
         Trial enrollment requires a baseline [list].
         Insurance medical: [listv].
         Swelling of both ankles. Plan: [list] and review in clinic.
-        A second opinion was sought about the persistent change in [list].
+        Results for [list] have stayed abnormal, so they were sent out for a second opinion.
         [list] tested today as part of the annual diabetes review.
     """),
     # Longer notes
@@ -362,7 +362,7 @@ TRAIN = {
         [age]-year-old with joint stiffness. [o] and [p] collected.
         Results: [o] [ov] / [p] [pv]
         [o] remained [ov] on two occasions.
-        We talked about what an abnormal [o] means.
+        Went over the abnormal [o] result with the patient.
         Persistent cough and fever. [o] sent.
         Her [o] has improved from the spring.
         [o] and [p] were both unremarkable.
@@ -382,9 +382,9 @@ VALIDATION = {
         Quick look at [1] this evening?
         [1] trending the wrong way.
         [1] ~ [1v] per phone message.
-        Doctor informed of [1].
+        Doctor informed of the [1] result.
         [1], as expected, was poor.
-        Could be explained by the [1].
+        The out-of-range [1] could explain it.
         Third [1] this month.
         Collect [1] at bedside.
     """),
@@ -405,7 +405,7 @@ VALIDATION = {
         If [1] is still [1v] by midnight, wake the consultant.
         They kept her in for one more night purely because of [list].
         Among the investigations, [list] stood out.
-        Student presentation: cause and meaning of a changed [list].
+        Case for the student round: a patient whose report showed abnormal [list].
         Grandfather has been told to bring the slip for [list] to the front desk.
         Between the two visits, [1] moved to [1v].
         I would be grateful if you could measure [list] at your surgery.
@@ -418,7 +418,7 @@ VALIDATION = {
         Seen at the walk-in center on a Sunday. She had been cleaning out a garage in the heat and developed a pounding headache. There was no vomiting. Neck movements were free. The machine on site produced [listv]. She was happy to go home with her partner and will see her own doctor on Tuesday.
         Letter to the school. This boy has been under our care since he was four. He takes part in all sports and carries a plan for emergencies. At this term's visit his height and weight followed the same curve as before. [list] formed part of the review and nothing needs to change in the classroom.
         Handover at 20:00. Bed 12 is a retired sailor waiting for a scan. He dislikes the hospital food and has been living on biscuits. The sister on the late shift rang the laboratory and wrote down [listv]. Nothing is outstanding except the porter and a clean gown.
-        An interpreter joined us by video. The couple run a bakery and rarely take time off. He described tingling fingers and a heavy feeling in the thighs after long nights. Strength was full when tested. I explained that [list] would help us decide what comes next, and they chose a morning slot.
+        An interpreter joined us by video. The couple run a bakery and rarely take time off. He described tingling fingers and a heavy feeling in the thighs after long nights. Strength was full when tested. I ordered [list] to decide what comes next, and they chose a morning slot.
         Research nurse visit [n]. Questionnaires were completed in twenty minutes. The participant had no new complaints and returned the unused capsules. Tubes were labelled for [list] and placed on ice. Travel costs were refunded and the next date was fixed.
         Summary for the insurer. The claimant slipped on wet tiles in March and was off work until May. By then the bruising had gone. During the stay the file records [listv], none of which altered the outcome. In my opinion no lasting harm resulted.
     """),
@@ -470,7 +470,7 @@ VALIDATION = {
         [o] ~ [ov], filed without comment.
         Courier picked up the tube for [o].
         Is [o] of [ov] worth a referral?
-        The specialist cares about [o], not about how he feels.
+        The specialist ordered [o] and nothing else.
         Paper copy of [o] and [p] handed to the patient.
         [o] doubled between January and June.
         | [o] | [ov] | [p] | [pv] |
