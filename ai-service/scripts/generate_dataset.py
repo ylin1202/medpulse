@@ -6,28 +6,10 @@ import pandas as pd
 
 
 # 1. Canonical Mapping for 20 Core Medical Metrics (Synonyms & Abbreviations)
-METRIC_SYNONYMS = {
-    "RDW": ["RDW", "red cell distribution width", "RDW-CV", "erythrocyte distribution width"],
-    "Red Blood Cells": ["Red Blood Cells", "RBC", "RBC count", "erythrocytes", "erythrocyte count"],
-    "White Blood Cells": ["White Blood Cells", "WBC", "leukocytes", "WBC count", "white count"],
-    "MCHC": ["MCHC", "mean corpuscular hemoglobin concentration"],
-    "Hematocrit": ["Hematocrit", "HCT", "crit", "packed cell volume", "PCV"],
-    "Hemoglobin": ["Hemoglobin", "Hgb", "Hb", "haemoglobin"],
-    "Platelet Count": ["Platelet Count", "platelets", "PLT", "thrombocyte count"],
-    "MCV": ["MCV", "mean corpuscular volume"],
-    "MCH": ["MCH", "mean corpuscular hemoglobin"],
-    "Chloride": ["Chloride", "Cl-", "serum chloride", "Cl"],
-    "Bicarbonate": ["Bicarbonate", "HCO3-", "serum bicarbonate", "total CO2", "bicarb"],
-    "Magnesium": ["Magnesium", "Mg", "serum magnesium", "Mg2+"],
-    "Urea Nitrogen": ["Urea Nitrogen", "BUN", "blood urea nitrogen", "serum urea"],
-    "Calcium, Total": ["Calcium, Total", "serum calcium", "total calcium", "Ca2+", "calcium level"],
-    "Sodium": ["Sodium", "Na+", "serum sodium", "Na"],
-    "Potassium": ["Potassium", "K+", "serum potassium", "potassium level", "K"],
-    "Anion Gap": ["Anion Gap", "serum anion gap", "AG"],
-    "Creatinine": ["Creatinine", "Cr", "serum creatinine", "SCr", "creat"],
-    "Glucose": ["Glucose", "blood glucose", "blood sugar", "fasting blood sugar", "GLU", "fasting glucose"],
-    "Phosphate": ["Phosphate", "PO4", "serum phosphate", "phosphorus", "serum phosphorus"]
-}
+# Shared with the online lookup in agent/metric_aliases.py
+SYNONYMS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent", "metric_synonyms.json")
+with open(SYNONYMS_PATH, encoding="utf-8") as synonyms_file:
+    METRIC_SYNONYMS = json.load(synonyms_file)
 
 
 # 2. Diverse Clinical Context Templates (12 Scenarios)

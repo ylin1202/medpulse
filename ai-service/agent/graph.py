@@ -19,6 +19,7 @@ from app.agent.database import (
     query_medical_metrics_async,
 )
 from app.agent.grammar import JSON_GRAMMAR
+from app.agent.metric_aliases import canonical_metric
 from app.core.config import settings
 from app.core.logging import logger
 
@@ -196,9 +197,10 @@ def check_extraction_quality(state: AgentState) -> str:
 
 
 async def query_database_node(state: AgentState) -> Dict[str, Any]:
-    """Execute two-tier retrieval: Exact SQL batch retrieval with Hybrid RRF vector fallback."""
+    """Resolve aliases, then run exact SQL batch retrieval with Hybrid RRF vector fallback."""
     logger.info("[Node 2] Initiating PostgreSQL Relational RAG retrieval...")
-    metrics = state.get("extracted_metrics", [])
+    # Resolve known aliases first (dict.fromkeys drops duplicates such as "WBC" + "White Blood Cells")
+    metrics = list(dict.fromkeys(canonical_metric(m) for m in state.get("extracted_metrics", [])))
     db_pool = state.get("db_pool")
     
     if not metrics:
