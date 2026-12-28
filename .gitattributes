@@ -1,0 +1,4 @@
+*.ipynb linguist-documentation
+medpulse_flutter/linux/** linguist-generated
+medpulse_flutter/windows/** linguist-generated
+medpulse_flutter/macos/** linguist-generated
