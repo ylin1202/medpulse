@@ -2,6 +2,7 @@ import logging
 import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
+from app.agent.guardrail import is_potential_injection
 from app.api.deps import get_cache_service, get_db_pool
 from app.schemas.factcheck import FactCheckItem, FactCheckRequest, FactCheckResponse
 from app.services.cache_service import RedisCacheService
@@ -35,6 +36,11 @@ async def factcheck_endpoint(
         )
 
     correlation_id = getattr(request.state, "correlation_id", "UNKNOWN")
+    # The query is inserted into the Gemini prompt, so apply the same check as /analyze
+    if is_potential_injection(user_query):
+        logger.warning(f"[{correlation_id}] [ALERT] Potential prompt injection in fact-check query. Request blocked.")
+        return FactCheckResponse(status="security_blocked", data=[])
+
     # Same question with different case or spacing shares one cache entry
     cache_key = cache_service.generate_cache_key(CACHE_PREFIX, " ".join(user_query.lower().split()))
     cached_item = await cache_service.get_json(cache_key)

@@ -141,7 +141,7 @@ The clinical synthesis prompt contains these constraints:
 
 This reduces the risk of diagnostic or prescriptive answers but does not rule them out.
 
-`/analyze` also runs a regex check for common English prompt-injection phrasings before calling any model. It is a first line of defense: on 20 newly written attacks it caught 14, and paraphrases can get through. `/factcheck` does not have this check.
+`/analyze` and `/factcheck` also run a regex check for common English prompt-injection phrasings before calling any model. It is a first line of defense: on 20 newly written attacks it caught 14, and paraphrases can get through.
 
 ## Repository Structure
 
