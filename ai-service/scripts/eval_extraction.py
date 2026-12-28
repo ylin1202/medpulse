@@ -8,9 +8,10 @@ Evaluate lab-metric extraction on hand-written notes.
 Neither may be used for training or edited after results are known. A metric is expected when the
 test itself is named as ordered, awaited or reported; drugs, transfusions and diet do not count.
 
-Same prompt, JSON grammar, stop tokens and token limit as the service, at temperature 0.
+Same prompt, JSON grammar and stop tokens as the service, at temperature 0. The result file is
+rewritten after every note, so an interrupted run keeps the finished notes ("complete": false).
 
-  python scripts/eval_extraction.py run --model model/X.gguf --name finetuned --out DIR [--test-set FILE] [--list-metrics]
+  python scripts/eval_extraction.py run --model model/X.gguf --name finetuned --out DIR [--test-set FILE] [--max-tokens N] [--list-metrics]
   python scripts/eval_extraction.py report DIR
 
 Scoring, per note, on the set of returned names (case-insensitive, duplicates removed):
@@ -44,7 +45,7 @@ def file_sha256(path):
 def run(args):
     print("Test set:", args.test_set)
     from llama_cpp import Llama
-    from agent.grammar import JSON_GRAMMAR
+    from agent.grammar import EXTRACTION_JSON_SCHEMA, JSON_GRAMMAR
 
     with open(args.test_set, encoding="utf-8") as f:
         cases = json.load(f)
@@ -53,27 +54,38 @@ def run(args):
         instruction += " Use only these metric names: " + "; ".join(METRICS) + "."
     llm = Llama(model_path=args.model, n_ctx=2048, n_gpu_layers=-1, seed=0, verbose=False)
 
+    os.makedirs(args.out, exist_ok=True)
+    path = os.path.join(args.out, f"{args.name}.json")
+    if os.path.exists(path):
+        sys.exit(f"{path} already exists")
+    result = {
+        "name": args.name, "model_sha256": file_sha256(args.model), "eval_sha256": file_sha256(args.test_set),
+        "instruction": instruction, "schema": EXTRACTION_JSON_SCHEMA, "max_tokens": args.max_tokens,
+        "complete": False, "seconds": 0, "cases": [],
+    }
+
     start = time.time()
-    for case in cases:
+    for number, case in enumerate(cases, 1):
         response = llm(
             build_extraction_prompt(case["text"], instruction),
-            max_tokens=256, stop=["\n\n", "###"], temperature=0, grammar=JSON_GRAMMAR,
+            max_tokens=args.max_tokens, stop=["\n\n", "###"], temperature=0, grammar=JSON_GRAMMAR,
         )
         case["raw"] = response["choices"][0]["text"].strip()
         case["finish_reason"] = response["choices"][0]["finish_reason"]
+        case["completion_tokens"] = response["usage"]["completion_tokens"]
         try:
             case["output"] = json.loads(case["raw"]).get("query", [])
             case["valid_json"] = True
         except json.JSONDecodeError:
             case["output"], case["valid_json"] = [], False
-    result = {
-        "name": args.name, "model_sha256": file_sha256(args.model), "eval_sha256": file_sha256(args.test_set),
-        "instruction": instruction, "seconds": round(time.time() - start, 1), "cases": cases,
-    }
-    os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(args.out, f"{args.name}.json"), "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=1)
-    print(f"{args.name}: {len(cases)} notes in {result['seconds']}s")
+        result["cases"].append(case)
+        result["seconds"] = round(time.time() - start, 1)
+        result["complete"] = number == len(cases)
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(result, f, ensure_ascii=False, indent=1)
+        os.replace(path + ".tmp", path)
+        print(f"{args.name}: {number}/{len(cases)} notes, {result['seconds']}s, "
+              f"{case['completion_tokens']} tokens, {case['finish_reason']}", flush=True)
 
 
 def predictions(case, aliases, only_known):
@@ -104,6 +116,7 @@ def report(args):
             with open(os.path.join(args.dir, file), encoding="utf-8") as f:
                 results.append(json.load(f))
     assert len({r["eval_sha256"] for r in results}) == 1, "runs used different test sets"
+    assert all(r.get("complete", True) for r in results), "a run is incomplete"
     print("Test set SHA-256:", results[0]["eval_sha256"], "| notes:", len(results[0]["cases"]))
     modes = (("model only", {}), ("+ aliases", {"aliases": True}),
              ("+ aliases, 20 only", {"aliases": True, "only_known": True}))
@@ -140,6 +153,7 @@ if __name__ == "__main__":
     p.add_argument("--name", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--test-set", default=EVAL_PATH)
+    p.add_argument("--max-tokens", type=int, default=256)
     p.add_argument("--list-metrics", action="store_true", help="add the 20 metric names to the prompt")
     p.set_defaults(func=run)
     p = commands.add_parser("report")

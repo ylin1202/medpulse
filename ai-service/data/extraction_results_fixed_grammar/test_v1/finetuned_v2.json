@@ -1,0 +1,2795 @@
+{
+ "name": "finetuned_v2",
+ "model_sha256": "c090a10f0df01708d1707598fee22ab7cf20ea01df4f7e02c07fb44af1c1251a",
+ "eval_sha256": "aa8f4053e222a619593700f5d5b88b198a68504a409c79dffa64717bf6a29d78",
+ "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "thought": {
+    "type": "string",
+    "description": "Short reasoning steps for medical entity identification."
+   },
+   "query": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "List of standardized medical metrics extracted from input."
+   }
+  },
+  "required": [
+   "thought",
+   "query"
+  ]
+ },
+ "max_tokens": 256,
+ "complete": true,
+ "seconds": 381.4,
+ "cases": [
+  {
+   "id": 1,
+   "category": "canonical_name",
+   "text": "Hemoglobin came back at 9.2 g/dL this afternoon.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Hemoglobin. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 2,
+   "category": "canonical_name",
+   "text": "Could you add a creatinine to the tube already in the lab?",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions creatinine. Mapped to standardized canonical medical keys: Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 3,
+   "category": "canonical_name",
+   "text": "Her sodium has been drifting down since Tuesday.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions sodium. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 4,
+   "category": "canonical_name",
+   "text": "Potassium 5.8 on the repeat sample, not hemolyzed.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Potassium. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 5,
+   "category": "canonical_name",
+   "text": "No glucose was recorded overnight.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 6,
+   "category": "canonical_name",
+   "text": "Plan: trend the platelet count every other day while on heparin.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions platelet count. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Platelet Count\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 7,
+   "category": "canonical_name",
+   "text": "The hematocrit has been stable for a week.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions hematocrit. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hematocrit\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 8,
+   "category": "canonical_name",
+   "text": "Magnesium was never sent with the first set of bloods.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Magnesium. Mapped to standardized canonical medical keys: Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Magnesium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 9,
+   "category": "canonical_name",
+   "text": "Nephrology would like a phosphate before they see him.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions phosphate. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Phosphate\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 10,
+   "category": "canonical_name",
+   "text": "Is the anion gap still open?",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions anion gap. Mapped to standardized canonical medical keys: Anion Gap. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Anion Gap\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Anion Gap"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 11,
+   "category": "canonical_name",
+   "text": "Low MCV raises suspicion for iron deficiency.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions MCV. Mapped to standardized canonical medical keys: MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"MCV\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "MCV"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 12,
+   "category": "canonical_name",
+   "text": "RDW is elevated at 17 percent.",
+   "expected": [
+    "RDW"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions RDW. Mapped to standardized canonical medical keys: RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"RDW\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 13,
+   "category": "canonical_name",
+   "text": "Chloride 112 after two liters of saline.",
+   "expected": [
+    "Chloride"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Chloride. Mapped to standardized canonical medical keys: Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Chloride\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 14,
+   "category": "canonical_name",
+   "text": "The bicarbonate is 14, consistent with acidosis.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions bicarbonate. Mapped to standardized canonical medical keys: Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Bicarbonate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 15,
+   "category": "canonical_name",
+   "text": "Urea nitrogen doubled within 24 hours.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Urea nitrogen. Mapped to standardized canonical medical keys: Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Urea Nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Urea Nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 16,
+   "category": "canonical_name",
+   "text": "MCHC above 37 may point to spherocytosis.",
+   "expected": [
+    "MCHC"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions MCHC. Mapped to standardized canonical medical keys: MCHC. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"MCHC\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "MCHC"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 17,
+   "category": "canonical_name",
+   "text": "Lab called with a critical white blood cells result of 38.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions white blood cells. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 18,
+   "category": "canonical_name",
+   "text": "MCH is slightly under the lower limit.",
+   "expected": [
+    "MCH"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions MCH. Mapped to standardized canonical medical keys: MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"MCH\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "MCH"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 19,
+   "category": "canonical_name",
+   "text": "Red blood cells were counted again because of cold agglutinins.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Red blood cells. Mapped to standardized canonical medical keys: Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Red Blood Cells\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Red Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 20,
+   "category": "canonical_name",
+   "text": "Calcium, total is pending from this morning.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Calcium, total. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 21,
+   "category": "alias_in_table",
+   "text": "WBC is 14.2 with a left shift.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions WBC. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 22,
+   "category": "alias_in_table",
+   "text": "Hgb dropped two points after the procedure.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Hgb. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 23,
+   "category": "alias_in_table",
+   "text": "Please get an HCT now and again at midnight.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions HCT. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hematocrit\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 24,
+   "category": "alias_in_table",
+   "text": "PLT 45, hold the anticoagulant.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions PLT. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Platelet Count\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 25,
+   "category": "alias_in_table",
+   "text": "BUN remains above 60 despite fluids.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions BUN. Mapped to standardized canonical medical keys: Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Urea Nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Urea Nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 26,
+   "category": "alias_in_table",
+   "text": "Serum creatinine peaked yesterday and is now falling.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Serum creatinine. Mapped to standardized canonical medical keys: Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Creatinine\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 27,
+   "category": "alias_in_table",
+   "text": "Mom checked his blood sugar at home and it was 310.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions blood sugar. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 28,
+   "category": "alias_in_table",
+   "text": "Repeat the serum potassium before giving the next dose.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions serum potassium. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 29,
+   "category": "alias_in_table",
+   "text": "Na+ corrected too quickly, slow the infusion.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Na+. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 30,
+   "category": "alias_in_table",
+   "text": "HCO3- is 18 today.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions HCO3-. Mapped to standardized canonical medical keys: Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Bicarbonate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 31,
+   "category": "alias_in_table",
+   "text": "Total CO2 has normalized.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Total CO2. Mapped to standardized canonical medical keys: Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Bicarbonate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 32,
+   "category": "alias_in_table",
+   "text": "Serum magnesium sent because of torsades.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Serum magnesium. Mapped to standardized canonical medical keys: Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Magnesium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 33,
+   "category": "alias_in_table",
+   "text": "Serum calcium 11.9, start hydration.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Serum calcium. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 34,
+   "category": "alias_in_table",
+   "text": "Phosphorus is low, consider refeeding.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Phosphorus. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Phosphate\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 35,
+   "category": "alias_in_table",
+   "text": "Erythrocyte count is reduced.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Erythrocyte count. Mapped to standardized canonical medical keys: Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Red Blood Cells\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 54,
+   "output": [
+    "Red Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 36,
+   "category": "alias_in_table",
+   "text": "Leukocytes are within normal limits.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Leukocytes. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 37,
+   "category": "alias_in_table",
+   "text": "Haemoglobin 68, transfuse one unit.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Haemoglobin. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 38,
+   "category": "alias_in_table",
+   "text": "Mean corpuscular volume is 104, ask about alcohol use.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Mean corpuscular volume. Mapped to standardized canonical medical keys: MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"MCV\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "MCV"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 39,
+   "category": "alias_in_table",
+   "text": "Red cell distribution width is normal, so thalassemia trait is more likely.",
+   "expected": [
+    "RDW"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Red cell distribution width. Mapped to standardized canonical medical keys: RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"RDW\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 40,
+   "category": "alias_in_table",
+   "text": "Blood urea nitrogen is high out of proportion to kidney function.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Blood urea nitrogen. Mapped to standardized canonical medical keys: Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Urea Nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Urea Nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 41,
+   "category": "alias_in_table",
+   "text": "Fasting glucose was 128 at the health fair.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions fasting glucose. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 42,
+   "category": "alias_in_table",
+   "text": "WBC count fell below 1 after chemotherapy.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions WBC count. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 43,
+   "category": "alias_in_table",
+   "text": "Platelets clumped on the smear; redraw in citrate.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Platelets. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Platelet Count\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 44,
+   "category": "alias_in_table",
+   "text": "Packed cell volume of 55 in a heavy smoker.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Packed cell volume. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hematocrit\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 45,
+   "category": "alias_in_table",
+   "text": "Mg2+ 1.1, replace intravenously.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Mg2+. Mapped to standardized canonical medical keys: Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Magnesium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 46,
+   "category": "alias_in_table",
+   "text": "K+ is 2.9 and he has U waves.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions K+. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 47,
+   "category": "alias_in_table",
+   "text": "Serum chloride is low after days of vomiting.",
+   "expected": [
+    "Chloride"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Serum chloride. Mapped to standardized canonical medical keys: Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Chloride\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 48,
+   "category": "alias_in_table",
+   "text": "Ca2+ was drawn with the tourniquet on too long.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Ca2+. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 49,
+   "category": "alias_in_table",
+   "text": "SCr rose from 0.8 to 1.9 after contrast.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions SCr. Mapped to standardized canonical medical keys: Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Creatinine\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 50,
+   "category": "alias_in_table",
+   "text": "Mean corpuscular hemoglobin is low, matching the pale cells.",
+   "expected": [
+    "MCH"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Mean corpuscular hemoglobin. Mapped to standardized canonical medical keys: MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"MCH\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "MCH"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 51,
+   "category": "alias_in_table",
+   "text": "Fasting blood sugar has been in range all month.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions fasting blood sugar. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 52,
+   "category": "alias_in_table",
+   "text": "Thrombocyte count recovered after stopping the drug.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Thrombocyte count. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Platelet Count\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 53,
+   "output": [
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 53,
+   "category": "alias_not_in_table",
+   "text": "His sugar was 42 when the medics arrived.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions sugar. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 54,
+   "category": "alias_not_in_table",
+   "text": "Low white cells since starting azathioprine.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions white cells. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 55,
+   "category": "alias_not_in_table",
+   "text": "Salt level in the blood was dangerously low at 118.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Salt level. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 56,
+   "category": "alias_not_in_table",
+   "text": "Red cell count is higher than expected for altitude.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Red cell count. Mapped to standardized canonical medical keys: Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Red Blood Cells\" ] }",
+   "finish_reason": "stop",
+   "completion_tokens": 54,
+   "output": [
+    "Red Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 57,
+   "category": "alias_not_in_table",
+   "text": "Bicarb level has not moved despite the drip.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Bicarb level. Mapped to standardized canonical medical keys: Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Bicarbonate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 53,
+   "output": [
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 58,
+   "category": "alias_not_in_table",
+   "text": "Plasma glucose two hours after the drink was 212.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Plasma glucose. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 59,
+   "category": "alias_not_in_table",
+   "text": "Average red cell size is large.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Average red cell size. Mapped to standardized canonical medical keys: RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"RDW\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 60,
+   "category": "alias_not_in_table",
+   "text": "Creatinine level is back to her usual 1.1.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Creatinine level. Mapped to standardized canonical medical keys: Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Creatinine\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 61,
+   "category": "alias_not_in_table",
+   "text": "The thrombocytes are down to 20.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions thrombocytes. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Platelet Count\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 62,
+   "category": "alias_not_in_table",
+   "text": "Sodium level corrected with fluid restriction.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Sodium level. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 63,
+   "category": "alias_not_in_table",
+   "text": "Calcium was 7.1 after the thyroidectomy.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Calcium. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 64,
+   "category": "alias_not_in_table",
+   "text": "Haematocrit of 21 in the trauma bay.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Haematocrit. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hematocrit\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 65,
+   "category": "alias_not_in_table",
+   "text": "Finger-stick glucose reads HI.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Finger-stick glucose. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 66,
+   "category": "alias_not_in_table",
+   "text": "Plasma sodium 151, free water deficit calculated.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Plasma sodium. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 67,
+   "category": "alias_not_in_table",
+   "text": "Phosphate level is 7.4 in this dialysis patient.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Phosphate level. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Phosphate\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 68,
+   "category": "alias_not_in_table",
+   "text": "H/H of 7 and 21 after the bleed.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions H. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hematocrit\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 69,
+   "category": "alias_not_in_table",
+   "text": "Blood urea is raised.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Blood urea. Mapped to standardized canonical medical keys: Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Urea Nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Urea Nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 70,
+   "category": "alias_not_in_table",
+   "text": "Magnesium level is undetectable in this alcoholic patient.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Magnesium level. Mapped to standardized canonical medical keys: Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Magnesium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 71,
+   "category": "alias_not_in_table",
+   "text": "Hemoglobin concentration improved with iron.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Hemoglobin concentration. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 72,
+   "category": "alias_not_in_table",
+   "text": "Leukocyte count normalized on day five of antibiotics.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Leukocyte count. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 53,
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 73,
+   "category": "multiple_metrics",
+   "text": "Sodium 128, potassium 3.1, chloride 90.",
+   "expected": [
+    "Sodium",
+    "Potassium",
+    "Chloride"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Sodium, potassium, chloride. Mapped to standardized canonical medical keys: Sodium, Potassium, Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\", \"Potassium\", \"Chloride\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 62,
+   "output": [
+    "Sodium",
+    "Potassium",
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 74,
+   "category": "multiple_metrics",
+   "text": "We need hemoglobin, hematocrit and platelets before he goes to theatre.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit",
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions hemoglobin, hematocrit, platelets. Mapped to standardized canonical medical keys: Hemoglobin, Hematocrit, Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\", \"Hematocrit\", \"Platelet Count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 69,
+   "output": [
+    "Hemoglobin",
+    "Hematocrit",
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 75,
+   "category": "multiple_metrics",
+   "text": "BUN and creatinine are both climbing.",
+   "expected": [
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions BUN, creatinine. Mapped to standardized canonical medical keys: Urea Nitrogen, Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Urea Nitrogen\", \"Creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 58,
+   "output": [
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 76,
+   "category": "multiple_metrics",
+   "text": "WBC 18, Hgb 10.1, PLT 510.",
+   "expected": [
+    "White Blood Cells",
+    "Hemoglobin",
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions WBC, Hgb, PLT. Mapped to standardized canonical medical keys: White Blood Cells, Hemoglobin, Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\", \"Hemoglobin\", \"Platelet Count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 72,
+   "output": [
+    "White Blood Cells",
+    "Hemoglobin",
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 77,
+   "category": "multiple_metrics",
+   "text": "Glucose 540 with an anion gap of 28 and bicarbonate of 9.",
+   "expected": [
+    "Glucose",
+    "Anion Gap",
+    "Bicarbonate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Glucose, anion gap, bicarbonate. Mapped to standardized canonical medical keys: Glucose, Anion Gap, Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\", \"Anion Gap\", \"Bicarbonate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 69,
+   "output": [
+    "Glucose",
+    "Anion Gap",
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 78,
+   "category": "multiple_metrics",
+   "text": "Replace magnesium and phosphate, then recheck both with calcium.",
+   "expected": [
+    "Magnesium",
+    "Phosphate",
+    "Calcium, Total"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions magnesium, phosphate, calcium. Mapped to standardized canonical medical keys: Magnesium, Phosphate, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Magnesium\", \"Phosphate\", \"Calcium, Total\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 66,
+   "output": [
+    "Magnesium",
+    "Phosphate",
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 79,
+   "category": "multiple_metrics",
+   "text": "MCV and RDW together suggest mixed deficiency.",
+   "expected": [
+    "MCV",
+    "RDW"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions MCV, RDW. Mapped to standardized canonical medical keys: MCV, RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"MCV\", \"RDW\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 59,
+   "output": [
+    "MCV",
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 80,
+   "category": "multiple_metrics",
+   "text": "Red cell indices: MCV 72, MCH 22, MCHC 30.",
+   "expected": [
+    "MCV",
+    "MCH",
+    "MCHC"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions MCV, MCH, MCHC. Mapped to standardized canonical medical keys: MCV, MCH, MCHC. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"MCV\", \"MCH\", \"MCHC\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 69,
+   "output": [
+    "MCV",
+    "MCH",
+    "MCHC"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 81,
+   "category": "multiple_metrics",
+   "text": "Na 131, K 5.6, Cl 99, HCO3- 17, BUN 48, Cr 3.2.",
+   "expected": [
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Bicarbonate",
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Na, K, Cl, HCO3-, BUN, Cr. Mapped to standardized canonical medical keys: Sodium, Potassium, Chloride, Bicarbonate, Urea Nitrogen, Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\", \"Potassium\", \"Chloride\", \"Bicarbonate\", \"Urea Nitrogen\", \"Creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 93,
+   "output": [
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Bicarbonate",
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 82,
+   "category": "multiple_metrics",
+   "text": "Dialysis tomorrow if potassium and urea nitrogen are no better.",
+   "expected": [
+    "Potassium",
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions potassium, urea nitrogen. Mapped to standardized canonical medical keys: Potassium, Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\", \"Urea Nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 58,
+   "output": [
+    "Potassium",
+    "Urea Nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 83,
+   "category": "multiple_metrics",
+   "text": "Serum calcium and phosphorus need to be reviewed by endocrine.",
+   "expected": [
+    "Calcium, Total",
+    "Phosphate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Serum calcium, phosphorus. Mapped to standardized canonical medical keys: Calcium, Total, Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\", \"Phosphate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 59,
+   "output": [
+    "Calcium, Total",
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 84,
+   "category": "multiple_metrics",
+   "text": "Before the next chemo cycle confirm the white count and platelet count.",
+   "expected": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions white count, platelet count. Mapped to standardized canonical medical keys: White Blood Cells, Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\", \"Platelet Count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 63,
+   "output": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 85,
+   "category": "multiple_metrics",
+   "text": "Fasting blood sugar and serum potassium were the only abnormal values.",
+   "expected": [
+    "Glucose",
+    "Potassium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions fasting blood sugar, serum potassium. Mapped to standardized canonical medical keys: Glucose, Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\", \"Potassium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 57,
+   "output": [
+    "Glucose",
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 86,
+   "category": "multiple_metrics",
+   "text": "Hypernatremia workup: send sodium and glucose together.",
+   "expected": [
+    "Sodium",
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions sodium, glucose. Mapped to standardized canonical medical keys: Sodium, Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\", \"Glucose\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 53,
+   "output": [
+    "Sodium",
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 87,
+   "category": "multiple_metrics",
+   "text": "Hematocrit fell from 40 to 31 while red blood cells went from 4.6 to 3.5.",
+   "expected": [
+    "Hematocrit",
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Hematocrit, red blood cells. Mapped to standardized canonical medical keys: Hematocrit, Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hematocrit\", \"Red Blood Cells\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 62,
+   "output": [
+    "Hematocrit",
+    "Red Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 88,
+   "category": "multiple_metrics",
+   "text": "She takes lithium, so watch sodium, creatinine and calcium.",
+   "expected": [
+    "Sodium",
+    "Creatinine",
+    "Calcium, Total"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions sodium, creatinine, calcium. Mapped to standardized canonical medical keys: Sodium, Creatinine, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\", \"Creatinine\", \"Calcium, Total\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 66,
+   "output": [
+    "Sodium",
+    "Creatinine",
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 89,
+   "category": "multiple_metrics",
+   "text": "The machine flagged leukocytes and thrombocyte count for manual review.",
+   "expected": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions leukocytes, thrombocyte count. Mapped to standardized canonical medical keys: White Blood Cells, Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\", \"Platelet Count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 63,
+   "output": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 90,
+   "category": "multiple_metrics",
+   "text": "K+ 6.4 and creatinine 5.1; page renal.",
+   "expected": [
+    "Potassium",
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions K+, creatinine. Mapped to standardized canonical medical keys: Potassium, Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\", \"Creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 56,
+   "output": [
+    "Potassium",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 91,
+   "category": "multiple_metrics",
+   "text": "Tomorrow's bloods: haemoglobin, WBC, creatinine, magnesium.",
+   "expected": [
+    "Hemoglobin",
+    "White Blood Cells",
+    "Creatinine",
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions haemoglobin, WBC, creatinine, magnesium. Mapped to standardized canonical medical keys: Hemoglobin, White Blood Cells, Creatinine, Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\", \"White Blood Cells\", \"Creatinine\", \"Magnesium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 77,
+   "output": [
+    "Hemoglobin",
+    "White Blood Cells",
+    "Creatinine",
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 92,
+   "category": "multiple_metrics",
+   "text": "Chloride and bicarbonate moved in opposite directions.",
+   "expected": [
+    "Chloride",
+    "Bicarbonate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Chloride, bicarbonate. Mapped to standardized canonical medical keys: Chloride, Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Chloride\", \"Bicarbonate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 58,
+   "output": [
+    "Chloride",
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 93,
+   "category": "multiple_metrics",
+   "text": "Blood glucose 88, serum sodium 139, serum chloride 103.",
+   "expected": [
+    "Glucose",
+    "Sodium",
+    "Chloride"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Blood glucose, serum sodium, serum chloride. Mapped to standardized canonical medical keys: Glucose, Sodium, Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\", \"Sodium\", \"Chloride\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 64,
+   "output": [
+    "Glucose",
+    "Sodium",
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 94,
+   "category": "multiple_metrics",
+   "text": "Sickle clinic wants RBC count, Hb and RDW every visit.",
+   "expected": [
+    "Red Blood Cells",
+    "Hemoglobin",
+    "RDW"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions RBC count, Hb, RDW. Mapped to standardized canonical medical keys: Red Blood Cells, Hemoglobin, RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Red Blood Cells\", \"Hemoglobin\", \"RDW\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 70,
+   "output": [
+    "Red Blood Cells",
+    "Hemoglobin",
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 95,
+   "category": "multiple_metrics",
+   "text": "Potassium, magnesium and phosphate were all low after refeeding.",
+   "expected": [
+    "Potassium",
+    "Magnesium",
+    "Phosphate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Potassium, magnesium, phosphate. Mapped to standardized canonical medical keys: Potassium, Magnesium, Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\", \"Magnesium\", \"Phosphate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 63,
+   "output": [
+    "Potassium",
+    "Magnesium",
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 96,
+   "category": "multiple_metrics",
+   "text": "Tumor lysis checks every six hours: potassium, phosphate, calcium, creatinine.",
+   "expected": [
+    "Potassium",
+    "Phosphate",
+    "Calcium, Total",
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions potassium, phosphate, calcium, creatinine. Mapped to standardized canonical medical keys: Potassium, Phosphate, Calcium, Total, Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\", \"Phosphate\", \"Calcium, Total\", \"Creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 75,
+   "output": [
+    "Potassium",
+    "Phosphate",
+    "Calcium, Total",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 97,
+   "category": "multiple_metrics",
+   "text": "Total calcium 8.0 and serum magnesium 1.2 explain the cramps.",
+   "expected": [
+    "Calcium, Total",
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Total calcium, serum magnesium. Mapped to standardized canonical medical keys: Calcium, Total, Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\", \"Magnesium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 60,
+   "output": [
+    "Calcium, Total",
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 98,
+   "category": "multiple_metrics",
+   "text": "BUN 12, SCr 0.7, blood sugar 95.",
+   "expected": [
+    "Urea Nitrogen",
+    "Creatinine",
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions BUN, SCr, blood sugar. Mapped to standardized canonical medical keys: Urea Nitrogen, Creatinine, Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Urea Nitrogen\", \"Creatinine\", \"Glucose\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 67,
+   "output": [
+    "Urea Nitrogen",
+    "Creatinine",
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 99,
+   "category": "multiple_metrics",
+   "text": "Anion gap closed, bicarbonate 22, glucose under 200.",
+   "expected": [
+    "Anion Gap",
+    "Bicarbonate",
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Anion gap, bicarbonate, glucose. Mapped to standardized canonical medical keys: Anion Gap, Bicarbonate, Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Anion Gap\", \"Bicarbonate\", \"Glucose\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 70,
+   "output": [
+    "Anion Gap",
+    "Bicarbonate",
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 100,
+   "category": "multiple_metrics",
+   "text": "Compare today's PCV and Hgb with the numbers from the referring hospital.",
+   "expected": [
+    "Hematocrit",
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions PCV, Hgb. Mapped to standardized canonical medical keys: Hematocrit, Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hematocrit\", \"Hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 59,
+   "output": [
+    "Hematocrit",
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 101,
+   "category": "multiple_metrics",
+   "text": "MCHC and MCH are normal although hemoglobin is low.",
+   "expected": [
+    "MCHC",
+    "MCH",
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions MCHC, MCH, hemoglobin. Mapped to standardized canonical medical keys: MCHC, MCH, Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"MCHC\", \"MCH\", \"Hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 68,
+   "output": [
+    "MCHC",
+    "MCH",
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 102,
+   "category": "multiple_metrics",
+   "text": "Send Na+, K+ and Mg2+ from the central line.",
+   "expected": [
+    "Sodium",
+    "Potassium",
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Na+, K+, Mg2+. Mapped to standardized canonical medical keys: Sodium, Potassium, Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\", \"Potassium\", \"Magnesium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 63,
+   "output": [
+    "Sodium",
+    "Potassium",
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 103,
+   "category": "no_lab",
+   "text": "Wound edges are clean and dry; sutures out on Friday.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 104,
+   "category": "no_lab",
+   "text": "He walked the corridor twice with the physiotherapist.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 105,
+   "category": "no_lab",
+   "text": "Family meeting held about hospice placement.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 106,
+   "category": "no_lab",
+   "text": "Blood pressure 162/94, heart rate 88, afebrile.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions Blood pressure, heart rate. Mapped to standardized canonical medical keys: Blood Pressure, Heart Rate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Blood Pressure\", \"Heart Rate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 59,
+   "output": [
+    "Blood Pressure",
+    "Heart Rate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 107,
+   "category": "no_lab",
+   "text": "Started amoxicillin 500 mg three times a day for sinusitis.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 108,
+   "category": "no_lab",
+   "text": "Chest film shows no pneumothorax.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 109,
+   "category": "no_lab",
+   "text": "She is anxious about going home alone.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 110,
+   "category": "no_lab",
+   "text": "Potassium chloride 40 mEq given by mouth.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 111,
+   "category": "no_lab",
+   "text": "Ate a banana because he heard it is good for potassium.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 112,
+   "category": "no_lab",
+   "text": "Uses a salt substitute at dinner.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 113,
+   "category": "no_lab",
+   "text": "Continue calcium and vitamin D tablets daily.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 114,
+   "category": "no_lab",
+   "text": "Magnesium oxide at bedtime for migraine prevention.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 115,
+   "category": "no_lab",
+   "text": "Iron deficiency anemia listed in the past history.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 116,
+   "category": "no_lab",
+   "text": "Known type 2 diabetes, on metformin.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 117,
+   "category": "no_lab",
+   "text": "Sodium bicarbonate mouthwash four times a day.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 118,
+   "category": "no_lab",
+   "text": "Transfused two units of red blood cells without reaction.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 119,
+   "category": "no_lab",
+   "text": "One pool of platelets was infused before the line placement.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 120,
+   "category": "no_lab",
+   "text": "Milk of magnesia worked by the morning.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 121,
+   "category": "no_lab",
+   "text": "Knee MRI is booked for next week.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 122,
+   "category": "no_lab",
+   "text": "Hearing aids replaced; no other concerns.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 123,
+   "category": "no_lab",
+   "text": "Low sodium diet explained to the patient and spouse.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 124,
+   "category": "no_lab",
+   "text": "Weight is 71 kg, height 168 cm.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 125,
+   "category": "no_lab",
+   "text": "Glucose tablets kept in his jacket pocket.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 126,
+   "category": "no_lab",
+   "text": "Vaccines are up to date.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 127,
+   "category": "no_lab",
+   "text": "Drinks two glasses of wine at weekends.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 128,
+   "category": "no_lab",
+   "text": "Normal saline at 75 mL per hour.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 129,
+   "category": "no_lab",
+   "text": "Mild eczema behind both knees, hydrocortisone cream advised.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 130,
+   "category": "no_lab",
+   "text": "She asked for a note for work.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 131,
+   "category": "no_lab",
+   "text": "Allergic to penicillin and latex.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 132,
+   "category": "no_lab",
+   "text": "Colonoscopy prep instructions mailed.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 133,
+   "category": "other_lab_only",
+   "text": "HbA1c is 8.4 percent.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 134,
+   "category": "other_lab_only",
+   "text": "TSH suppressed, free T4 pending.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions TSH, free T4. Mapped to standardized canonical medical keys: TSH, Free T4. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"TSH\", \"Free T4\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 62,
+   "output": [
+    "TSH",
+    "Free T4"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 135,
+   "category": "other_lab_only",
+   "text": "Troponin negative on two occasions.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 136,
+   "category": "other_lab_only",
+   "text": "Albumin 2.1 with pitting edema.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 137,
+   "category": "other_lab_only",
+   "text": "INR is 3.8, skip tonight's warfarin.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions INR. Mapped to standardized canonical medical keys: INR. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"INR\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "INR"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 138,
+   "category": "other_lab_only",
+   "text": "ALT and AST are three times normal.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions ALT, AST. Mapped to standardized canonical medical keys: ALT, AST. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"ALT\", \"AST\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 53,
+   "output": [
+    "ALT",
+    "AST"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 139,
+   "category": "other_lab_only",
+   "text": "Ferritin of 6 confirms depleted stores.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions Ferritin. Mapped to standardized canonical medical keys: Ferritin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Ferritin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Ferritin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 140,
+   "category": "other_lab_only",
+   "text": "Lipase over 2000.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 141,
+   "category": "other_lab_only",
+   "text": "CRP and ESR are both raised.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 142,
+   "category": "other_lab_only",
+   "text": "Vitamin B12 and folate were sent.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 143,
+   "category": "other_lab_only",
+   "text": "Lactate cleared to 1.4.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions Lactate. Mapped to standardized canonical medical keys: Lactate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Lactate\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Lactate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 144,
+   "category": "other_lab_only",
+   "text": "D-dimer was positive.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 145,
+   "category": "other_lab_only",
+   "text": "Total bilirubin is 6 and he looks yellow.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 146,
+   "category": "other_lab_only",
+   "text": "LDL cholesterol remains above goal.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 147,
+   "category": "other_lab_only",
+   "text": "BNP 1400 in keeping with heart failure.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 148,
+   "category": "other_lab_only",
+   "text": "Ionized calcium is 0.98 on the gas.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions Ionized calcium. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 53,
+   "output": [
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 149,
+   "category": "other_lab_only",
+   "text": "Uric acid 9.8 during the gout flare.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 150,
+   "category": "other_lab_only",
+   "text": "Urine culture grew E. coli.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 151,
+   "category": "other_lab_only",
+   "text": "Blood cultures drawn from both arms.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 152,
+   "category": "other_lab_only",
+   "text": "PSA has doubled in a year.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 153,
+   "category": "other_lab_only",
+   "text": "Reticulocyte count is inappropriately low.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions Reticulocyte count. Mapped to standardized canonical medical keys: Reticulocyte Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Reticulocyte Count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 56,
+   "output": [
+    "Reticulocyte Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 154,
+   "category": "other_lab_only",
+   "text": "Procalcitonin trending down.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 155,
+   "category": "other_lab_only",
+   "text": "Vancomycin trough 22, reduce the dose.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions Vancomycin. Mapped to standardized canonical medical keys: Vancomycin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Vancomycin\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 53,
+   "output": [
+    "Vancomycin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 156,
+   "category": "other_lab_only",
+   "text": "Ammonia 90 with asterixis.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 157,
+   "category": "other_lab_only",
+   "text": "CK 12,000 after the marathon.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The clinical input mentions CK. Mapped to standardized canonical medical keys: Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Creatinine\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 158,
+   "category": "mixed_with_other_lab",
+   "text": "HbA1c 9.1 and fasting glucose 190.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions HbA1c, fasting glucose. Mapped to standardized canonical medical keys: Hemoglobin A1c, Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin A1c\", \"Glucose\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 65,
+   "output": [
+    "Hemoglobin A1c",
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 159,
+   "category": "mixed_with_other_lab",
+   "text": "TSH normal, sodium 129.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions sodium. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 160,
+   "category": "mixed_with_other_lab",
+   "text": "Albumin 2.4, calcium 7.9.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions calcium. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 161,
+   "category": "mixed_with_other_lab",
+   "text": "Troponin rising, creatinine 1.6, potassium 4.2.",
+   "expected": [
+    "Creatinine",
+    "Potassium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions potassium. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 162,
+   "category": "mixed_with_other_lab",
+   "text": "CRP 180 with WBC 22.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions WBC. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 163,
+   "category": "mixed_with_other_lab",
+   "text": "Hemoglobin 7.4, ferritin 4.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Hemoglobin. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 164,
+   "category": "mixed_with_other_lab",
+   "text": "INR 1.1 and platelets 210, safe for biopsy.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions platelets. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Platelet Count\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 165,
+   "category": "mixed_with_other_lab",
+   "text": "AST, ALT and bilirubin are fine; BUN is 35.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions BUN. Mapped to standardized canonical medical keys: Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Urea Nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Urea Nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 166,
+   "category": "mixed_with_other_lab",
+   "text": "Lactate 6, bicarbonate 12, anion gap 24.",
+   "expected": [
+    "Bicarbonate",
+    "Anion Gap"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Lactate, bicarbonate, anion gap. Mapped to standardized canonical medical keys: Lactate, Bicarbonate, Anion Gap. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Lactate\", \"Bicarbonate\", \"Anion Gap\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 73,
+   "output": [
+    "Lactate",
+    "Bicarbonate",
+    "Anion Gap"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 167,
+   "category": "mixed_with_other_lab",
+   "text": "B12 is low and MCV is 118.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions B12, MCV. Mapped to standardized canonical medical keys: B12, MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"B12\", \"MCV\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 62,
+   "output": [
+    "B12",
+    "MCV"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 168,
+   "category": "mixed_with_other_lab",
+   "text": "Ammonia sent along with serum potassium.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions serum potassium. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 169,
+   "category": "mixed_with_other_lab",
+   "text": "Digoxin level and magnesium are both due today.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Digoxin level, magnesium. Mapped to standardized canonical medical keys: Digoxin, Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Digoxin\", \"Magnesium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 58,
+   "output": [
+    "Digoxin",
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 170,
+   "category": "mixed_with_other_lab",
+   "text": "PTH is high, phosphorus is high, vitamin D is low.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions phosphorus. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Phosphate\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 171,
+   "category": "mixed_with_other_lab",
+   "text": "Lipase is up, glucose is up, triglycerides are still cooking.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions glucose. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 172,
+   "category": "mixed_with_other_lab",
+   "text": "Haptoglobin undetectable, haemoglobin falling, LDH high.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions haemoglobin. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 173,
+   "category": "mixed_with_other_lab",
+   "text": "Osmolality 260 and serum sodium 121.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions serum sodium. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 174,
+   "category": "mixed_with_other_lab",
+   "text": "Reticulocytes 1 percent, hematocrit 24.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions hematocrit. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hematocrit\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 175,
+   "category": "mixed_with_other_lab",
+   "text": "CK 40,000, K+ 6.1, SCr 4.4.",
+   "expected": [
+    "Potassium",
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions K+, SCr. Mapped to standardized canonical medical keys: Potassium, Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\", \"Creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 57,
+   "output": [
+    "Potassium",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 176,
+   "category": "result_plus_treatment",
+   "text": "Potassium 3.0, so 40 mEq of KCl was given.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Potassium. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 177,
+   "category": "result_plus_treatment",
+   "text": "Gave 2 g magnesium sulfate for a magnesium of 1.0.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions magnesium. Mapped to standardized canonical medical keys: Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Magnesium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 178,
+   "category": "result_plus_treatment",
+   "text": "Hemoglobin 6.8; two units of packed cells ordered.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Hemoglobin, packed cells. Mapped to standardized canonical medical keys: Hemoglobin, Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\", \"Hematocrit\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 59,
+   "output": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 179,
+   "category": "result_plus_treatment",
+   "text": "Glucose 350, 10 units of insulin given subcutaneously.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 180,
+   "category": "result_plus_treatment",
+   "text": "Calcium gluconate pushed because potassium was 7.1.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions potassium. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Potassium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 181,
+   "category": "result_plus_treatment",
+   "text": "Sodium 119 treated with 3 percent saline.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Sodium. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 182,
+   "category": "result_plus_treatment",
+   "text": "Platelet count 8, one pool transfused.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Platelet count. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Platelet Count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 183,
+   "category": "result_plus_treatment",
+   "text": "Bicarbonate infusion stopped once the bicarbonate reached 20.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Bicarbonate. Mapped to standardized canonical medical keys: Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Bicarbonate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 184,
+   "category": "result_plus_treatment",
+   "text": "Creatinine 2.4 so the gentamicin dose was cut to 80 mg.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Creatinine. Mapped to standardized canonical medical keys: Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 185,
+   "category": "result_plus_treatment",
+   "text": "Phosphate 1.1, sodium phosphate running over six hours.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Phosphate. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Phosphate\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 186,
+   "category": "result_plus_treatment",
+   "text": "Furosemide 80 mg continued; BUN 70 noted.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions BUN. Mapped to standardized canonical medical keys: Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Urea Nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "Urea Nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 187,
+   "category": "result_plus_treatment",
+   "text": "Iron sucrose 200 mg given, recheck Hgb in two weeks.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions Hgb. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Hemoglobin\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 188,
+   "category": "result_plus_treatment",
+   "text": "On filgrastim until the WBC is above 2.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions WBC. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"White Blood Cells\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 189,
+   "category": "result_plus_treatment",
+   "text": "Calcium carbonate with meals, serum calcium 9.0.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions serum calcium. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Calcium, Total\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 190,
+   "category": "result_plus_treatment",
+   "text": "Metformin 1 g twice daily, blood sugar still 240.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The clinical input mentions blood sugar. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\", \"query\": [ \"Glucose\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 48,
+   "output": [
+    "Glucose"
+   ],
+   "valid_json": true
+  }
+ ]
+}

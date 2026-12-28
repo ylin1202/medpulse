@@ -1,0 +1,2493 @@
+{
+ "name": "finetuned",
+ "model_sha256": "0c9f7eda42ba22439e30dc00970ed126fccb440715ddaaab6c04bef32d6dd45e",
+ "eval_sha256": "028fb5db67197c2c774061a01a1c0b5e2702eff8d564314b439466d18c3d1087",
+ "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+ "seconds": 244.8,
+ "cases": [
+  {
+   "id": 1,
+   "category": "short_note",
+   "text": "Repeat potassium, please.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 2,
+   "category": "short_note",
+   "text": "Chloride a touch high again.",
+   "expected": [
+    "Chloride"
+   ],
+   "raw": "{ \"query\": [ \"Chloride\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 3,
+   "category": "short_note",
+   "text": "Creatinine back to normal!",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 4,
+   "category": "short_note",
+   "text": "Magnesium still pending from the lab.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 5,
+   "category": "short_note",
+   "text": "Anion gap closed overnight.",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{ \"query\": [ \"Anion Gap\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Anion Gap"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 6,
+   "category": "short_note",
+   "text": "Sodium drifting down since Tuesday.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 7,
+   "category": "short_note",
+   "text": "Hemoglobin held steady.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 8,
+   "category": "short_note",
+   "text": "Phosphate low; recheck at six.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"query\": [ \"Phosphate\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 9,
+   "category": "short_note",
+   "text": "Hematocrit lower than on admission.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 10,
+   "category": "short_note",
+   "text": "Glucose fine before lunch.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 11,
+   "category": "short_note",
+   "text": "Bicarbonate finally improving.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 12,
+   "category": "short_note",
+   "text": "MCV unusually large for her.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 13,
+   "category": "short_note",
+   "text": "RDW is wide.",
+   "expected": [
+    "RDW"
+   ],
+   "raw": "{ \"query\": [ \"RDW\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 14,
+   "category": "short_note",
+   "text": "Nurse phoned: critical potassium.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [ \"Potassium\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 15,
+   "category": "short_note",
+   "text": "Platelets recovering nicely.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 16,
+   "category": "value_shorthand",
+   "text": "Na=128",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 17,
+   "category": "value_shorthand",
+   "text": "K+ -> 5.9 (not hemolysed)",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [ \"K+\", \"Hemoglobin\"], \"thought\": \"The clinical input mentions K+, Hemoglobin. Mapped to standardized canonical medical keys: Potassium, Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "K+",
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 18,
+   "category": "value_shorthand",
+   "text": "Hgb = 7.1 g/dL !!",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"query\": [ \"Hemoglobin\"], \"thought\": \"The clinical input mentions Hemoglobin. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 19,
+   "category": "value_shorthand",
+   "text": "WBC -> 18.3",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"query\": [ \"White Blood Cells\"], \"thought\": \"The clinical input mentions White Blood Cells. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions. \" }",
+   "finish_reason": "stop",
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 20,
+   "category": "value_shorthand",
+   "text": "BUN=44 ; Cr=2.3",
+   "expected": [
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [ \"BUN\", \"Creatinine\"], \"thought\": \"The clinical input mentions BUN, Creatinine. Mapped to standardized canonical medical keys: Urea Nitrogen, Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "BUN",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 21,
+   "category": "value_shorthand",
+   "text": "Mg=1.4 ; PO4=1.9",
+   "expected": [
+    "Magnesium",
+    "Phosphate"
+   ],
+   "raw": "{ \"query\": [ \"Magnesium\", \"Phosphorus\"], \"thought\": \"The clinical input mentions Magnesium, Phosphate. Mapped to standardized canonical medical keys: Magnesium, Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Magnesium",
+    "Phosphorus"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 22,
+   "category": "value_shorthand",
+   "text": "PLT -> 61K",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [ \"Platelet Count\"], \"thought\": \"The clinical input mentions Platelet Count. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 23,
+   "category": "value_shorthand",
+   "text": "[Na 134] [K 4.4] [Cl 101] [HCO3- 22]",
+   "expected": [
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Bicarbonate"
+   ],
+   "raw": "{ \"query\": [ \"Sodium\", \"Potassium\", \"Chlorid\", \"Bicarbonate\"], \"thought\": \"The clinical input mentions Sodium, Potassium, Chlorid, Bicarbonate. Mapped to standardized canonical medical keys: Bicarbonate, Potassium, Chloride, Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Sodium",
+    "Potassium",
+    "Chlorid",
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 24,
+   "category": "value_shorthand",
+   "text": "Hb=10.2 ; HCT=31 ; MCV=74",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV"
+   ],
+   "raw": "{ \"query\": [ \"Hemoglobin\", \"Hematocrit\", \"MCV\"], \"thought\": \"The clinical input mentions Hb, HCT, MCV. Mapped to standardized canonical medical keys: Hemoglobin, MCV, Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 25,
+   "category": "value_shorthand",
+   "text": "AG=19",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{ \"query\": [ \"AG\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "AG"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 26,
+   "category": "value_shorthand",
+   "text": "GLU -> 402 @ 0315h",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [ \"GLU\"], \"thought\": \"The clinical input mentions GLU. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "GLU"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 27,
+   "category": "value_shorthand",
+   "text": "Ca2+=11.6 mg/dL (H)",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"query\": [ \"Calcium, Total\", \"Ca2+\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Calcium, Total",
+    "Ca2+"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 28,
+   "category": "value_shorthand",
+   "text": "RDW=17.8% ; MCH=24",
+   "expected": [
+    "RDW",
+    "MCH"
+   ],
+   "raw": "{ \"query\": [ \"MCH\", \"RDW\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "MCH",
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 29,
+   "category": "value_shorthand",
+   "text": "RBC=3.2 ; MCHC=31",
+   "expected": [
+    "Red Blood Cells",
+    "MCHC"
+   ],
+   "raw": "{ \"query\": [ \"Red Blood Cells\", \"MCHC\"], \"thought\": \"The clinical input mentions Red Blood Cells, MCHC. Mapped to standardized canonical medical keys: MCHC, Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Red Blood Cells",
+    "MCHC"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 30,
+   "category": "value_shorthand",
+   "text": "{Cr 0.9} {BUN 13} {GLU 96}",
+   "expected": [
+    "Creatinine",
+    "Urea Nitrogen",
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [ \"Creatinine\", \"Bicarbonate\", \"Glucose\"], \"thought\": \"The clinical input mentions Creatinine, Bicarbonate, Glucose. Mapped to standardized canonical medical keys: Creatinine, Bicarbonate, Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Creatinine",
+    "Bicarbonate",
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 31,
+   "category": "canonical_name",
+   "text": "The red blood cells looked low on yesterday's count, so we are repeating it.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 32,
+   "category": "canonical_name",
+   "text": "Her MCHC fell outside the laboratory's range for the second month running.",
+   "expected": [
+    "MCHC"
+   ],
+   "raw": "{ \"query\": [ \"MCHC\"], \"thought\": \"The clinical input mentions MCHC. Mapped to standardized canonical medical keys: MCHC. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "MCHC"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 33,
+   "category": "canonical_name",
+   "text": "Could someone chase the urea nitrogen that was sent at noon?",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 34,
+   "category": "canonical_name",
+   "text": "Calcium, total: 8.1 mg/dL, flagged by the analyzer.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"query\": [ \"Calcium, Total\"], \"thought\": \"The clinical input mentions Calcium, Total. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Calcium, Total"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 35,
+   "category": "canonical_name",
+   "text": "He wants to know why his platelet count keeps being checked.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 36,
+   "category": "canonical_name",
+   "text": "Overnight the bicarbonate slid to 17, prompting a call to the registrar.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"query\": [ \"Bicarbonate\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 37,
+   "category": "canonical_name",
+   "text": "We agreed that magnesium would be measured twice weekly while she is on the diuretic.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 38,
+   "category": "canonical_name",
+   "text": "His MCH came back at 34 pg.",
+   "expected": [
+    "MCH"
+   ],
+   "raw": "{ \"query\": [ \"MCH\"], \"thought\": \"The clinical input mentions MCH. Mapped to standardized canonical medical keys: MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "MCH"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 39,
+   "category": "canonical_name",
+   "text": "A chloride of 114 was reported after three litres of fluid.",
+   "expected": [
+    "Chloride"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 40,
+   "category": "canonical_name",
+   "text": "White blood cells numbered 2.1 on the oncology clinic sample.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"query\": [ \"White Blood Cells\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "White Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 41,
+   "category": "canonical_name",
+   "text": "Phosphate was the only value out of range this morning.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"query\": [ \"Phosphate\"], \"thought\": \"The clinical input mentions Phosphate. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 42,
+   "category": "canonical_name",
+   "text": "An RDW near 20 percent caught the haematologist's eye.",
+   "expected": [
+    "RDW"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 43,
+   "category": "canonical_name",
+   "text": "Tremor and sweating eased once the glucose climbed above 70.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 44,
+   "category": "canonical_name",
+   "text": "With hematocrit at 52, the dehydration story fits.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [ \"Hematocrit\"], \"thought\": \"The clinical input mentions Hematocrit. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 45,
+   "category": "canonical_name",
+   "text": "Ask the renal team whether a creatinine of 1.9 changes the contrast plan.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 46,
+   "category": "canonical_name",
+   "text": "The daughter asked what an anion gap of 21 means.",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 47,
+   "category": "canonical_name",
+   "text": "Sodium has been corrected by six points in twenty-four hours, which is within target.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 48,
+   "category": "canonical_name",
+   "text": "Hemoglobin of 6.8 explains the breathlessness on the stairs.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 49,
+   "category": "canonical_name",
+   "text": "Fingerstick glucose was 58 at bedtime.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 50,
+   "category": "canonical_name",
+   "text": "Creatinine level doubled on the new antibiotic.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 51,
+   "category": "canonical_name",
+   "text": "Random glucose of 287 noted during the eye clinic visit.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 52,
+   "category": "alias_in_table",
+   "text": "Her erythrocytes were counted again because the first tube clotted.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 53,
+   "category": "alias_in_table",
+   "text": "Leukocytes climbing despite two days of antibiotics.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 54,
+   "category": "alias_in_table",
+   "text": "A packed cell volume of 24 was read out over the phone.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 55,
+   "category": "alias_in_table",
+   "text": "Haemoglobin recovering slowly since the iron was started.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 56,
+   "category": "alias_in_table",
+   "text": "The thrombocyte count halved within five days of starting heparin.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 57,
+   "category": "alias_in_table",
+   "text": "Mean corpuscular volume of 109 in a man who drinks heavily.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{ \"query\": [ \"MCV\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "MCV"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 58,
+   "category": "alias_in_table",
+   "text": "The mean corpuscular hemoglobin was reported as low.",
+   "expected": [
+    "MCH"
+   ],
+   "raw": "{ \"query\": [ \"MCH\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "MCH"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 59,
+   "category": "alias_in_table",
+   "text": "Mean corpuscular hemoglobin concentration unchanged from spring.",
+   "expected": [
+    "MCHC"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 60,
+   "category": "alias_in_table",
+   "text": "Red cell distribution width remains elevated after treatment.",
+   "expected": [
+    "RDW"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 61,
+   "category": "alias_in_table",
+   "text": "Serum chloride sits just under the lower limit.",
+   "expected": [
+    "Chloride"
+   ],
+   "raw": "{ \"query\": [ \"Chloride\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 62,
+   "category": "alias_in_table",
+   "text": "Total CO2 of 34 in this patient with chronic lung disease.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"query\": [ \"Total CO2\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Total CO2"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 63,
+   "category": "alias_in_table",
+   "text": "The bicarb was better on the evening sample.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 64,
+   "category": "alias_in_table",
+   "text": "Mg2+ has been hard to keep up during cisplatin.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"query\": [ \"Magnesium\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 65,
+   "category": "alias_in_table",
+   "text": "Blood urea nitrogen doubled after the bleed.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 66,
+   "category": "alias_in_table",
+   "text": "Total calcium was 12.9 when he arrived confused.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"query\": [ \"Total Calcium\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Total Calcium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 67,
+   "category": "alias_in_table",
+   "text": "The serum calcium is what worries the endocrinologist.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 68,
+   "category": "alias_in_table",
+   "text": "Na+ of 119 found in a marathon runner who collapsed.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [ \"Sodium\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 69,
+   "category": "alias_in_table",
+   "text": "What was the last K+ before dialysis?",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [ \"K+\", \"Potassium\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "K+",
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 70,
+   "category": "alias_in_table",
+   "text": "Serum anion gap widened alongside the vomiting.",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 71,
+   "category": "alias_in_table",
+   "text": "SCr 3.4, up from 1.1 last month.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [ \"Creatinine, SCr\"], \"thought\": \"The clinical input mentions Creatinine, SCr. Mapped to standardized canonical medical keys: Creatinine, Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Creatinine, SCr"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 72,
+   "category": "alias_in_table",
+   "text": "His creat will be looked at again after the weekend.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 73,
+   "category": "alias_in_table",
+   "text": "Fasting blood sugar was 131 at the pharmacy screening.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 74,
+   "category": "alias_in_table",
+   "text": "Mum says his blood sugar was in the forties when he passed out.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 75,
+   "category": "alias_in_table",
+   "text": "Phosphorus creeping up as the kidney disease advances.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 76,
+   "category": "alias_in_table",
+   "text": "Serum phosphate dropped once feeding began.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 77,
+   "category": "alias_in_table",
+   "text": "White count normalised by day five.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 78,
+   "category": "alias_in_table",
+   "text": "A crit of 19 was found in the trauma bay.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 79,
+   "category": "alias_in_table",
+   "text": "Potassium level creeping towards six on spironolactone.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [ \"Potassium\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 80,
+   "category": "alias_in_table",
+   "text": "The K was 2.7 with flattened T waves.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 81,
+   "category": "alias_not_in_table",
+   "text": "The thrombocytes are only 22 today.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [ \"Thrombocytes\"], \"thought\": \"The clinical input mentions thrombocytes. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Thrombocytes"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 82,
+   "category": "alias_not_in_table",
+   "text": "Phos came back at 1.1 after refeeding.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"query\": [ \"Phos\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Phos"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 83,
+   "category": "alias_not_in_table",
+   "text": "Lab called about a mag of 0.9.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"query\": [ \"Magnesium\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 84,
+   "category": "alias_not_in_table",
+   "text": "The red cell count has crept above six million.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"query\": [ \"Red Blood Cells\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Red Blood Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 85,
+   "category": "alias_not_in_table",
+   "text": "White cell count was 0.4 on day ten of chemotherapy.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 86,
+   "category": "alias_not_in_table",
+   "text": "H&H stable since the scope.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 87,
+   "category": "alias_not_in_table",
+   "text": "Serum HCO3 of 12 in the ketoacidosis bay.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{ \"query\": [ \"Bicarbonate\"], \"thought\": \"The clinical input mentions Bicarbonate. Mapped to standardized canonical medical keys: Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 88,
+   "category": "alias_not_in_table",
+   "text": "Plts dropped under fifty so the epidural was cancelled.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 89,
+   "category": "alias_not_in_table",
+   "text": "Haematocrit of 28 after the birth.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [ \"Hematocrit\"], \"thought\": \"The clinical input mentions Hematocrit. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 90,
+   "category": "alias_not_in_table",
+   "text": "Mean cell volume of 101 on the insurance medical.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 91,
+   "category": "alias_not_in_table",
+   "text": "Mean cell haemoglobin was 25.",
+   "expected": [
+    "MCH"
+   ],
+   "raw": "{ \"query\": [ \"Mean Cell Haemoglobin\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Mean Cell Haemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 92,
+   "category": "alias_not_in_table",
+   "text": "Natrium 133 according to the letter from the hospital in Berlin.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [ \"Sodium\"], \"thought\": \"The clinical input mentions Sodium. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 93,
+   "category": "alias_not_in_table",
+   "text": "Serum K was 3.3 when she left the unit.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [ \"K\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "K"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 94,
+   "category": "alias_not_in_table",
+   "text": "Sugars have been running in the two hundreds all week.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 95,
+   "category": "alias_not_in_table",
+   "text": "Serum Na of 148 after two days without water.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 96,
+   "category": "alias_not_in_table",
+   "text": "Red cells numbered 3.1 million per microlitre.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"query\": [ \"Red Cells\"], \"thought\": \"The clinical input mentions Red Cells. Mapped to standardized canonical medical keys: Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions. \" }",
+   "finish_reason": "stop",
+   "output": [
+    "Red Cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 97,
+   "category": "multiple_metrics",
+   "text": "Hgb and crit have both slipped since surgery.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [ \"Hemoglobin\", \"Hematocrit\"], \"thought\": \"The clinical input mentions Hemoglobin, Hematocrit. Mapped to standardized canonical medical keys: Hemoglobin, Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 98,
+   "category": "multiple_metrics",
+   "text": "Lytes were sent: sodium level 141, chloride level 99.",
+   "expected": [
+    "Sodium",
+    "Chloride"
+   ],
+   "raw": "{ \"query\": [ \"Sodium level\", \"Chloride level\"], \"thought\": \"The clinical input mentions sodium level, chloride level. Mapped to standardized canonical medical keys: Sodium, Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Sodium level",
+    "Chloride level"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 99,
+   "category": "multiple_metrics",
+   "text": "Sodium and chloride rose together while creatinine stayed put.",
+   "expected": [
+    "Sodium",
+    "Chloride",
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [ \"Creatinine\", \"Sodium\", \"Chloride\"], \"thought\": \"The clinical input mentions Creatinine, Sodium, Chloride. Mapped to standardized canonical medical keys: Creatinine, Chloride, Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Creatinine",
+    "Sodium",
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 100,
+   "category": "multiple_metrics",
+   "text": "On arrival her glucose was 540, her bicarbonate 9 and her anion gap 28.",
+   "expected": [
+    "Glucose",
+    "Bicarbonate",
+    "Anion Gap"
+   ],
+   "raw": "{ \"query\": [ \"Anion Gap\", \"Bicarbonate\", \"Glucose\"], \"thought\": \"The clinical input mentions Anion Gap, Bicarbonate, Glucose. Mapped to standardized canonical medical keys: Anion Gap, Bicarbonate, Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Anion Gap",
+    "Bicarbonate",
+    "Glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 101,
+   "category": "multiple_metrics",
+   "text": "He bled overnight; hemoglobin went from 11 to 8 and hematocrit followed.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [ \"Hemoglobin\", \"Hematocrit\"], \"thought\": \"The clinical input mentions Hemoglobin, Hematocrit. Mapped to standardized canonical medical keys: Hemoglobin, Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 102,
+   "category": "multiple_metrics",
+   "text": "The transplant team wants magnesium, phosphate and potassium by seven.",
+   "expected": [
+    "Magnesium",
+    "Phosphate",
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [ \"Magnesium\", \"Phosphate\", \"Potassium\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Magnesium",
+    "Phosphate",
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 103,
+   "category": "multiple_metrics",
+   "text": "While platelets were adequate, the white blood cells were not.",
+   "expected": [
+    "Platelet Count",
+    "White Blood Cells"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 104,
+   "category": "multiple_metrics",
+   "text": "Her small red cells show in the MCV of 69 as well as the MCH of 21.",
+   "expected": [
+    "MCV",
+    "MCH"
+   ],
+   "raw": "{ \"query\": [ \"MCV\", \"MCH\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "MCV",
+    "MCH"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 105,
+   "category": "multiple_metrics",
+   "text": "Urea nitrogen and creatinine are both falling, so the drain can come out.",
+   "expected": [
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [ \"Urea Nitrogen\", \"Creatinine\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 106,
+   "category": "multiple_metrics",
+   "text": "Cramping after the race: calcium, total 8.0, magnesium 1.3, sodium 130.",
+   "expected": [
+    "Calcium, Total",
+    "Magnesium",
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [ \"calcium, total\", \"magnesium\", \"sodium\"], \"thought\": \"The clinical input mentions calcium, total, magnesium, sodium. Mapped to standardized canonical medical keys: Calcium, Total, Magnesium, Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "calcium, total",
+    "magnesium",
+    "sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 107,
+   "category": "multiple_metrics",
+   "text": "It was the leukocytes, not the hemoglobin, that the surgeon asked about.",
+   "expected": [
+    "White Blood Cells",
+    "Hemoglobin"
+   ],
+   "raw": "{ \"query\": [ \"White Blood Cells\", \"Hemoglobin\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "White Blood Cells",
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 108,
+   "category": "multiple_metrics",
+   "text": "Both the RDW and the MCHC were commented on by the pathologist.",
+   "expected": [
+    "RDW",
+    "MCHC"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 109,
+   "category": "multiple_metrics",
+   "text": "Potassium 3.0 with bicarb 36 after a week of vomiting.",
+   "expected": [
+    "Potassium",
+    "Bicarbonate"
+   ],
+   "raw": "{ \"query\": [ \"Potassium\", \"Bicarbonate\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Potassium",
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 110,
+   "category": "multiple_metrics",
+   "text": "Compare today's BUN, SCr and K+ with the discharge values from March.",
+   "expected": [
+    "Urea Nitrogen",
+    "Creatinine",
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [ \"BUN\", \"SCr\", \"K+\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "BUN",
+    "SCr",
+    "K+"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 111,
+   "category": "multiple_metrics",
+   "text": "Phosphorus high, serum calcium low: the usual dialysis picture.",
+   "expected": [
+    "Phosphate",
+    "Calcium, Total"
+   ],
+   "raw": "{ \"query\": [ \"Calcium, Total\", \"Phosphorus\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Calcium, Total",
+    "Phosphorus"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 112,
+   "category": "multiple_metrics",
+   "text": "A child with pallor: Hb 6.0, PCV 19, RBC count 2.4.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit",
+    "Red Blood Cells"
+   ],
+   "raw": "{ \"query\": [ \"Hemoglobin\", \"Red Blood Cells\", \"Hematocrit\"], \"thought\": \"The clinical input mentions Hemoglobin, Red Blood Cells, Hematocrit. Mapped to standardized canonical medical keys: Red Blood Cells, Hematocrit, Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Hemoglobin",
+    "Red Blood Cells",
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 113,
+   "category": "multiple_metrics",
+   "text": "We will not discharge until sodium exceeds 130 and glucose settles below 200.",
+   "expected": [
+    "Sodium",
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [ \"Glucose\", \"Sodium\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Glucose",
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 114,
+   "category": "multiple_metrics",
+   "text": "Red blood cells, hemoglobin and hematocrit all sit above the upper limit in this smoker.",
+   "expected": [
+    "Red Blood Cells",
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{ \"query\": [ \"Red blood cells\", \"Hemoglobin\", \"Hematocrit\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Red blood cells",
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 115,
+   "category": "multiple_metrics",
+   "text": "Chloride 88 and Na 126 in a patient taking a thiazide.",
+   "expected": [
+    "Chloride",
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [ \"Sodium\", \"Chloride\"], \"thought\": \"The clinical input mentions Sodium, Chloride. Mapped to standardized canonical medical keys: Sodium, Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Sodium",
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 116,
+   "category": "multiple_metrics",
+   "text": "After the seizure they sent glucose, sodium, total calcium and magnesium.",
+   "expected": [
+    "Glucose",
+    "Sodium",
+    "Calcium, Total",
+    "Magnesium"
+   ],
+   "raw": "{ \"query\": [ \"Glucose\", \"Sodium\", \"Total Calcium\", \"Magnesium\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Glucose",
+    "Sodium",
+    "Total Calcium",
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 117,
+   "category": "multiple_metrics",
+   "text": "His blood count shows WBC 6.2, Hgb 13.9, platelets 240 and MCV 88.",
+   "expected": [
+    "White Blood Cells",
+    "Hemoglobin",
+    "Platelet Count",
+    "MCV"
+   ],
+   "raw": "{ \"query\": [ \"White Blood Cells\", \"Hemoglobin\", \"Platelet Count\", \"MCV\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "White Blood Cells",
+    "Hemoglobin",
+    "Platelet Count",
+    "MCV"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 118,
+   "category": "multiple_metrics",
+   "text": "Bicarbonate low, chloride high, anion gap normal.",
+   "expected": [
+    "Bicarbonate",
+    "Chloride",
+    "Anion Gap"
+   ],
+   "raw": "{ \"query\": [ \"Bicarbonate\", \"Chloride\", \"Anion Gap\"], \"thought\": \"The clinical input mentions Bicarbonate, Chloride, Anion Gap. Mapped to standardized canonical medical keys: Bicarbonate, Chloride, Anion Gap. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Bicarbonate",
+    "Chloride",
+    "Anion Gap"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 119,
+   "category": "multiple_metrics",
+   "text": "Leukocytes and thrombocyte count dipped after the third cycle.",
+   "expected": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [ \"White Blood Cells\", \"Platelet Count\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 120,
+   "category": "multiple_metrics",
+   "text": "Is the rising creatinine real, or does the BUN suggest she is simply dry?",
+   "expected": [
+    "Creatinine",
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 121,
+   "category": "long_note",
+   "text": "Mrs. A is an 81-year-old who lives alone and was found on the kitchen floor by a neighbour. She could not say how long she had been there. She was cold and drowsy with bruising over the left hip. The first blood gave a sodium of 152 and a creatinine of 2.8. A hip film showed no break. She was warmed, given fluids slowly and moved to the acute medical ward.",
+   "expected": [
+    "Sodium",
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [ \"Sodium\", \"Creatinine\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Sodium",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 122,
+   "category": "long_note",
+   "text": "This teenager has lost nine kilograms since the summer and says he is always thirsty. His mother has noticed that he gets up four times a night. He was breathing fast and deeply when he reached us. Blood glucose measured 611, potassium 5.4 and bicarbonate 7. An insulin infusion was set up and he went to the high dependency unit with his mother beside him.",
+   "expected": [
+    "Glucose",
+    "Potassium",
+    "Bicarbonate"
+   ],
+   "raw": "{ \"query\": [ \"Glucose\", \"Potassium\", \"Bicarbonate\"], \"thought\": \"The clinical input mentions Glucose, Potassium, Bicarbonate. Mapped to standardized canonical medical keys: Bicarbonate, Potassium, Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Glucose",
+    "Potassium",
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 123,
+   "category": "long_note",
+   "text": "The patient returned three weeks after her gastric bypass complaining of tingling around the mouth and in both hands. She had stopped her supplements because they upset her stomach. Examination was otherwise unremarkable and the wounds were clean. Her serum calcium was 7.2 with a magnesium of 1.1. We restarted the supplements and booked an early review with the dietitian.",
+   "expected": [
+    "Calcium, Total",
+    "Magnesium"
+   ],
+   "raw": "{ \"query\": [ \"Calcium, Total\", \"Magnesium\"], \"thought\": \"The clinical input mentions Calcium, Total, Magnesium. Mapped to standardized canonical medical keys: Magnesium, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Calcium, Total",
+    "Magnesium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 124,
+   "category": "long_note",
+   "text": "A 67-year-old retired welder came with six months of tiredness and a change in bowel habit. He takes a water tablet and a statin. He looked pale but was comfortable at rest. We found a hemoglobin of 8.4, an MCV of 71 and an RDW of 19. He has been referred urgently for a colonoscopy and was given written information about the test.",
+   "expected": [
+    "Hemoglobin",
+    "MCV",
+    "RDW"
+   ],
+   "raw": "{ \"query\": [ \"Hemoglobin\", \"MCV\", \"RDW\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Hemoglobin",
+    "MCV",
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 125,
+   "category": "long_note",
+   "text": "She was readmitted on the ninth day after chemotherapy with a sore mouth and shivering. Her line site was clean and the chest was clear. The white blood cells were 0.3 and platelets 17. Broad cover was begun within the hour and she was nursed in a side room. Her sister was updated by telephone in the evening.",
+   "expected": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 126,
+   "category": "long_note",
+   "text": "Dialysis was cut short on Friday because of cramps, and on Monday he arrived three kilograms above his dry weight. He admitted to eating crisps and several bananas over the weekend. The pre-session potassium was 6.7 and phosphate 8.8. He was dialysed for four hours without trouble and the importance of the diet was gone over again.",
+   "expected": [
+    "Potassium",
+    "Phosphate"
+   ],
+   "raw": "{ \"query\": [ \"Potassium\", \"Phosphate\"], \"thought\": \"The clinical input mentions Potassium, Phosphate. Mapped to standardized canonical medical keys: Phosphate, Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Potassium",
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 127,
+   "category": "long_note",
+   "text": "An ultrasound for vague abdominal discomfort showed gallstones and nothing else. She has no fever and is eating well. Her blood pressure was 128 over 76. She prefers to wait rather than have an operation, and we think that is reasonable. She knows to come back if the pain becomes severe or if her skin turns yellow.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 128,
+   "category": "long_note",
+   "text": "He was seen for a review of his asthma. He is using the blue inhaler about once a week and sleeps through the night. His technique was good. The chest was clear and he could finish long sentences. No change was made to his treatment, a flu vaccine was given, and he will be seen again in a year.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 129,
+   "category": "long_note",
+   "text": "The family meeting lasted forty minutes. His wife, two sons and the ward sister were present. We talked about how frail he has become, the falls, and his wish to be at home. Everyone agreed that further admissions would not help him. A hospital bed and carers will be arranged before he leaves, and the general practitioner has been told.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 130,
+   "category": "long_note",
+   "text": "The ambulance brought in a 45-year-old man who had been pulled from a smoky flat. He was coughing but talking. There was soot around the nostrils and a small burn to the right forearm. Carboxyhemoglobin was 14 percent and lactate 3.1. He was given high-flow oxygen, the burn was dressed, and he was watched overnight.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"MCHC\", \"Lactate\", \"Hemoglobin\"], \"thought\": \"The clinical input mentions MCHC, Lactate, Hemoglobin. Mapped to standardized canonical medical keys: MCH, MCHC, Hemoglobin, Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "MCHC",
+    "Lactate",
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 131,
+   "category": "long_note",
+   "text": "Two years after her thyroid was removed she feels well and has put on a little weight. The scar has healed neatly and there are no lumps in the neck. TSH was 0.2 and thyroglobulin was undetectable. The tablet dose was reduced slightly. She will have the same tests in six months, before her next appointment.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"TSH\", \"Thyroglobulin\"], \"thought\": \"The clinical input mentions TSH, Thyroglobulin. Mapped to standardized canonical medical keys: Thyroid Hormone, M, MCH, M, M. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "TSH",
+    "Thyroglobulin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 132,
+   "category": "long_note",
+   "text": "He has lived with cirrhosis for five years and came because his belly had swollen again. He was alert, with no flap. Albumin was 24, bilirubin 61 and sodium 127. Six litres were drained without difficulty and he felt better at once. The water tablets were stopped for now and he goes home tomorrow if he remains steady.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [ \"Bilirubin\", \"Sodium\", \"Albumin\"], \"thought\": \"The clinical input mentions Bicarbonate, Sodium, Albumin. Mapped to standardized canonical medical keys: Sodium, Bicarbonate, White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "Bilirubin",
+    "Sodium",
+    "Albumin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 133,
+   "category": "no_lab",
+   "text": "Slept poorly because of the noise on the ward.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 134,
+   "category": "no_lab",
+   "text": "The cast comes off in two weeks.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 135,
+   "category": "no_lab",
+   "text": "She walked the length of the corridor with one person helping.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 136,
+   "category": "no_lab",
+   "text": "Blood pressure 142/88, pulse 76, oxygen saturation 97% on air.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"Blood Pressure\", \"Red Blood Cells\", \"Oxygen Saturation\", \"Pulse\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Blood Pressure",
+    "Red Blood Cells",
+    "Oxygen Saturation",
+    "Pulse"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 137,
+   "category": "no_lab",
+   "text": "Hearing aids reviewed and new batteries supplied.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 138,
+   "category": "no_lab",
+   "text": "Denies chest pain, palpitations or ankle swelling.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 139,
+   "category": "no_lab",
+   "text": "CT head shows no bleed.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 140,
+   "category": "no_lab",
+   "text": "He would like a sick note for his employer.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 141,
+   "category": "no_lab",
+   "text": "Knee swollen after football; ice and elevation suggested.",
+   "expected": [],
+   "raw": "{ \"query\": []}",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 142,
+   "category": "no_lab",
+   "text": "The interpreter was booked for Thursday's appointment.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 143,
+   "category": "no_lab",
+   "text": "ECG: sinus rhythm, rate 64.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 144,
+   "category": "no_lab",
+   "text": "Second dose of the shingles vaccine given in the left arm.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 145,
+   "category": "trap_no_lab",
+   "text": "Two units of packed red cells ran in without a reaction.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 146,
+   "category": "trap_no_lab",
+   "text": "Switch the drip to potassium chloride 20 mmol per litre.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"Potassium\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 147,
+   "category": "trap_no_lab",
+   "text": "Magnesium sulfate infusion started for pre-eclampsia.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 148,
+   "category": "trap_no_lab",
+   "text": "She takes calcium carbonate with her evening meal.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 149,
+   "category": "trap_no_lab",
+   "text": "Two ampoules of sodium bicarbonate were pushed during the arrest.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 150,
+   "category": "trap_no_lab",
+   "text": "Advised to cut down on salt and avoid sodium-rich ready meals.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 151,
+   "category": "trap_no_lab",
+   "text": "One pool of platelets transfused before the line was inserted.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 152,
+   "category": "trap_no_lab",
+   "text": "Glucose gel rubbed inside the cheek by the paramedic.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 153,
+   "category": "trap_no_lab",
+   "text": "Bananas and other foods full of potassium are off the menu for now.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 154,
+   "category": "trap_no_lab",
+   "text": "Started an iron tablet and folic acid once daily.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 155,
+   "category": "trap_no_lab",
+   "text": "Phosphate enema given with good effect.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 156,
+   "category": "trap_no_lab",
+   "text": "Leave the calcium channel blocker at its present dose.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 157,
+   "category": "trap_no_lab",
+   "text": "He drinks a glass of calcium-fortified orange juice at breakfast.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 158,
+   "category": "trap_no_lab",
+   "text": "Dressing changed using sodium chloride solution to clean the wound.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 159,
+   "category": "trap_no_lab",
+   "text": "Ringer's lactate at 125 an hour until he is drinking.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 160,
+   "category": "other_lab_only",
+   "text": "Troponin negative twice, three hours apart.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 161,
+   "category": "other_lab_only",
+   "text": "HbA1c 9.1%, so the metformin was doubled.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"Hemoglobin A1c\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Hemoglobin A1c"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 162,
+   "category": "other_lab_only",
+   "text": "INR 3.8; hold tonight's warfarin.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"Inr\", \"Warfarin\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Inr",
+    "Warfarin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 163,
+   "category": "other_lab_only",
+   "text": "Ferritin 6 with a transferrin saturation of 5 percent.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"Transferrin Saturation\", \"Ferritin\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Transferrin Saturation",
+    "Ferritin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 164,
+   "category": "other_lab_only",
+   "text": "Lipase over a thousand, amylase nearly as bad.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"Amylase\", \"Lipase\"], \"thought\": \"The clinical input mentions Amylase, Lipase. Mapped to standardized canonical medical keys: Lipase, Amylase. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Amylase",
+    "Lipase"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 165,
+   "category": "other_lab_only",
+   "text": "Her vitamin D was 14 on the winter sample.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"Vitamin D\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Vitamin D"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 166,
+   "category": "other_lab_only",
+   "text": "The CRP has halved since Monday.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 167,
+   "category": "other_lab_only",
+   "text": "Blood cultures grew nothing after five days.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 168,
+   "category": "other_lab_only",
+   "text": "ALT 212 and AST 187 after the paracetamol overdose.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"ALT\", \"AST\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "ALT",
+    "AST"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 169,
+   "category": "other_lab_only",
+   "text": "PSA rising slowly, now 7.4.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"PSA\"], \"thought\": \"The clinical input mentions PSA. Mapped to standardized canonical medical keys: Prostate-Specific Antigen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\"}",
+   "finish_reason": "stop",
+   "output": [
+    "PSA"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 170,
+   "category": "other_lab_only",
+   "text": "Urine dip positive for nitrites.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 171,
+   "category": "other_lab_only",
+   "text": "Vancomycin trough was 22, so the next dose is delayed.",
+   "expected": [],
+   "raw": "{ \"query\": [] }",
+   "finish_reason": "stop",
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 172,
+   "category": "other_lab_only",
+   "text": "Reticulocytes 9 percent with a haptoglobin below detection.",
+   "expected": [],
+   "raw": "{ \"query\": [ \"Reticulocytes\", \"Haptoglobin\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Reticulocytes",
+    "Haptoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 173,
+   "category": "mixed_with_other_lab",
+   "text": "Sodium 139, albumin 41, nothing else of note.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [ \"Sodium\", \"Albumin\"], \"thought\": \"The clinical input mentions Sodium, Albumin. Mapped to standardized canonical medical keys: Sodium, Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Sodium",
+    "Albumin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 174,
+   "category": "mixed_with_other_lab",
+   "text": "Troponin was flat but the potassium was 6.1.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{ \"query\": [ \"Troponin\", \"Potassium\"], \"thought\": \"The clinical input mentions Troponin, Potassium. Mapped to standardized canonical medical keys: Potassium, Troponin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "Troponin",
+    "Potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 175,
+   "category": "mixed_with_other_lab",
+   "text": "Low hemoglobin with a ferritin of 4.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{ \"query\": [ \"Hemoglobin\", \"Ferritin\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Hemoglobin",
+    "Ferritin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 176,
+   "category": "mixed_with_other_lab",
+   "text": "INR 1.1 and platelets 188, safe for the biopsy.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{ \"query\": [ \"Platelet Count\", \"Inr\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Platelet Count",
+    "Inr"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 177,
+   "category": "mixed_with_other_lab",
+   "text": "HbA1c 8.4% even though this morning's glucose was 101.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{ \"query\": [ \"Glucose\", \"Hemoglobin A1c\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Glucose",
+    "Hemoglobin A1c"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 178,
+   "category": "mixed_with_other_lab",
+   "text": "TSH normal, serum sodium 124.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{ \"query\": [ \"TSH\", \"Sodium\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "TSH",
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 179,
+   "category": "mixed_with_other_lab",
+   "text": "CRP 212 with leukocytes of 19.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{ \"query\": [ \"White Blood Cells\", \"Creatinine\", \"Red Blood Cells\", \"CRP\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "White Blood Cells",
+    "Creatinine",
+    "Red Blood Cells",
+    "CRP"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 180,
+   "category": "mixed_with_other_lab",
+   "text": "Bilirubin and ALT unremarkable; creatinine 1.0.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{ \"query\": [ \"Bilirubin\", \"ALT\", \"Creatinine\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "Bilirubin",
+    "ALT",
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 181,
+   "category": "mixed_with_other_lab",
+   "text": "PTH is raised and so is the total calcium.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{ \"query\": [ \"Calcium, Total\", \"Parathyroid Hormone\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Calcium, Total",
+    "Parathyroid Hormone"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 182,
+   "category": "mixed_with_other_lab",
+   "text": "Lactate 6, anion gap 24, blood cultures taken.",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{ \"query\": [ \"Anion Gap\", \"Lactate\", \"Anion Gap\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Anion Gap",
+    "Lactate",
+    "Anion Gap"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 183,
+   "category": "mixed_with_other_lab",
+   "text": "MCV 118 with a B12 of 90.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{ \"query\": [ \"MCV\", \"B12\"], \"thought\": \"The clinical input mentions MCV, B12. Mapped to standardized canonical medical keys: B12, MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\" }",
+   "finish_reason": "stop",
+   "output": [
+    "MCV",
+    "B12"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 184,
+   "category": "mixed_with_other_lab",
+   "text": "CK 48,000 and phosphate 7.7 after the crush injury.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{ \"query\": [ \"Creatinine\", \"Phosphate\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Creatinine",
+    "Phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 185,
+   "category": "mixed_with_other_lab",
+   "text": "Lipase settled while BUN rose to 38.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{ \"query\": [ \"BUN\", \"Lipase\" ] }",
+   "finish_reason": "stop",
+   "output": [
+    "BUN",
+    "Lipase"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 186,
+   "category": "mixed_with_other_lab",
+   "text": "BNP 2,300, magnesium 1.5, digoxin level awaited.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{ \"query\": [ \"Magnesium\", \"BNP\", \"Digoxin\"] }",
+   "finish_reason": "stop",
+   "output": [
+    "Magnesium",
+    "BNP",
+    "Digoxin"
+   ],
+   "valid_json": true
+  }
+ ]
+}

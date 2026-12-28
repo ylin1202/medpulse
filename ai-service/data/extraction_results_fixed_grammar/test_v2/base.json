@@ -1,0 +1,2848 @@
+{
+ "name": "base",
+ "model_sha256": "04a43a22e8d2003deda5acc262f68ec1005fa76c735a9962a8c77042a74a7d19",
+ "eval_sha256": "028fb5db67197c2c774061a01a1c0b5e2702eff8d564314b439466d18c3d1087",
+ "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "thought": {
+    "type": "string",
+    "description": "Short reasoning steps for medical entity identification."
+   },
+   "query": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "List of standardized medical metrics extracted from input."
+   }
+  },
+  "required": [
+   "thought",
+   "query"
+  ]
+ },
+ "max_tokens": 256,
+ "complete": true,
+ "seconds": 249.7,
+ "cases": [
+  {
+   "id": 1,
+   "category": "short_note",
+   "text": "Repeat potassium, please.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{\"thought\": \"The text mentions potassium, which is a medical metric.\",\"query\": [\"potassium\",\"medical metric\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "potassium",
+    "medical metric"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 2,
+   "category": "short_note",
+   "text": "Chloride a touch high again.",
+   "expected": [
+    "Chloride"
+   ],
+   "raw": "{\"thought\": \"Chloride\", \"query\": [\"chloride\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [
+    "chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 3,
+   "category": "short_note",
+   "text": "Creatinine back to normal!",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{\"thought\": \"The text indicates a positive change in creatinine levels, suggesting it has returned to normal.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 4,
+   "category": "short_note",
+   "text": "Magnesium still pending from the lab.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{\"thought\": \"No medical metrics found\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 18,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 5,
+   "category": "short_note",
+   "text": "Anion gap closed overnight.",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'anion gap', which is a medical metric. The text also mentions 'closed overnight', which is a time frame. Therefore, the output should include both of these metrics.\", \"query\": [\"anion gap\", \"closed overnight\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 60,
+   "output": [
+    "anion gap",
+    "closed overnight"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 6,
+   "category": "short_note",
+   "text": "Sodium drifting down since Tuesday.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"Sodium is a medical metric.\", \"query\": [\"Sodium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 7,
+   "category": "short_note",
+   "text": "Hemoglobin held steady.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{\"thought\":\"Hemoglobin is a medical metric\",\"query\": [\"Hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 8,
+   "category": "short_note",
+   "text": "Phosphate low; recheck at six.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{\"thought\": \"phosphate\", \"query\": [\"phosphate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [
+    "phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 9,
+   "category": "short_note",
+   "text": "Hematocrit lower than on admission.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'Hematocrit lower than on admission'. This is a medical metric.\", \"query\": [\"Hematocrit\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 33,
+   "output": [
+    "Hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 10,
+   "category": "short_note",
+   "text": "Glucose fine before lunch.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"The text mentions glucose, which is a medical metric. The phrase 'fine before lunch' likely refers to the value of the metric at that time.\", \"query\": [\"glucose\", \"value\", \"time\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    "glucose",
+    "value",
+    "time"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 11,
+   "category": "short_note",
+   "text": "Bicarbonate finally improving.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{\"thought\": \"Bicarbonate is a medical metric.\", \"query\": [\"Bicarbonate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 23,
+   "output": [
+    "Bicarbonate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 12,
+   "category": "short_note",
+   "text": "MCV unusually large for her.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{\"thought\": \"MCV\", \"query\": [\"large\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "large"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 13,
+   "category": "short_note",
+   "text": "RDW is wide.",
+   "expected": [
+    "RDW"
+   ],
+   "raw": "{\"thought\":\"RDW\",\"query\": [\"RDW\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 16,
+   "output": [
+    "RDW"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 14,
+   "category": "short_note",
+   "text": "Nurse phoned: critical potassium.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'critical potassium'. This is a medical metric.\", \"query\": [\"potassium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 29,
+   "output": [
+    "potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 15,
+   "category": "short_note",
+   "text": "Platelets recovering nicely.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\":\"Platelets are a medical metric\",\"query\": [\"Platelets\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "Platelets"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 16,
+   "category": "value_shorthand",
+   "text": "Na=128",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The input is a numerical value, which is a medical metric.\", \"query\": [\"Na\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 27,
+   "output": [
+    "Na"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 17,
+   "category": "value_shorthand",
+   "text": "K+ -> 5.9 (not hemolysed)",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{\"thought\":\"The value of potassium is 5.9\",\"query\": [\"potassium\",\"K+\",\"5.9\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 29,
+   "output": [
+    "potassium",
+    "K+",
+    "5.9"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 18,
+   "category": "value_shorthand",
+   "text": "Hgb = 7.1 g/dL !!",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{\"thought\":\"Hgb is a valid medical metric.\", \"query\": [\"Hgb\", \"7.1 g/dL\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 30,
+   "output": [
+    "Hgb",
+    "7.1 g/dL"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 19,
+   "category": "value_shorthand",
+   "text": "WBC -> 18.3",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{\"thought\":\"WBC is a medical metric\",\"query\": [\"WBC\",\"18.3\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 25,
+   "output": [
+    "WBC",
+    "18.3"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 20,
+   "category": "value_shorthand",
+   "text": "BUN=44 ; Cr=2.3",
+   "expected": [
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "raw": "{\"thought\":\"Medical metrics extracted from the text.\\nBUN: 44\\nCr: 2.3\" , \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 35,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 21,
+   "category": "value_shorthand",
+   "text": "Mg=1.4 ; PO4=1.9",
+   "expected": [
+    "Magnesium",
+    "Phosphate"
+   ],
+   "raw": "{\"thought\":\"The clinical text contains two medical metrics: Mg (Magnesium) with a value of 1.4 and PO4 (Phosphate) with a value of 1.9.\" , \"query\": [\"Mg\", \"PO4\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 55,
+   "output": [
+    "Mg",
+    "PO4"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 22,
+   "category": "value_shorthand",
+   "text": "PLT -> 61K",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\": \"PLT\", \"query\": [\"61K\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 22,
+   "output": [
+    "61K"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 23,
+   "category": "value_shorthand",
+   "text": "[Na 134] [K 4.4] [Cl 101] [HCO3- 22]",
+   "expected": [
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Bicarbonate"
+   ],
+   "raw": "{\"thought\": \"The input contains several medical metrics, including sodium, potassium, chloride, and bicarbonate. These are represented as numerical values and units.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 37,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 24,
+   "category": "value_shorthand",
+   "text": "Hb=10.2 ; HCT=31 ; MCV=74",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit",
+    "MCV"
+   ],
+   "raw": "{\"thought\": \"The input contains valid medical metrics. I will extract them and output them in JSON format.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 30,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 25,
+   "category": "value_shorthand",
+   "text": "AG=19",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{\"thought\": \"The input is a single value, which is a patient's age.\", \"query\": [\"age\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 29,
+   "output": [
+    "age"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 26,
+   "category": "value_shorthand",
+   "text": "GLU -> 402 @ 0315h",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"The text contains a value for glucose (GLU) and its value (402) along with a time (0315h).\", \"query\": [\"glucose\", \"402\", \"0315h\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 57,
+   "output": [
+    "glucose",
+    "402",
+    "0315h"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 27,
+   "category": "value_shorthand",
+   "text": "Ca2+=11.6 mg/dL (H)",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{\"thought\": \"The input contains a medical metric, Ca2+, and its value. I will extract this information and output it in JSON format.\", \"query\": [\"Ca2+\", \"11.6 mg/dL\", \"H\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 54,
+   "output": [
+    "Ca2+",
+    "11.6 mg/dL",
+    "H"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 28,
+   "category": "value_shorthand",
+   "text": "RDW=17.8% ; MCH=24",
+   "expected": [
+    "RDW",
+    "MCH"
+   ],
+   "raw": "{\"thought\":\"Extracted medical metrics from the clinical text.\\n\", \"query\": [\"RDW\", \"MCH\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 30,
+   "output": [
+    "RDW",
+    "MCH"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 29,
+   "category": "value_shorthand",
+   "text": "RBC=3.2 ; MCHC=31",
+   "expected": [
+    "Red Blood Cells",
+    "MCHC"
+   ],
+   "raw": "{\"thought\": \"The clinical text contains valid medical metrics.\", \"query\": [\"RBC=3.2\", \"MCHC=31\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 33,
+   "output": [
+    "RBC=3.2",
+    "MCHC=31"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 30,
+   "category": "value_shorthand",
+   "text": "{Cr 0.9} {BUN 13} {GLU 96}",
+   "expected": [
+    "Creatinine",
+    "Urea Nitrogen",
+    "Glucose"
+   ],
+   "raw": "{ \"thought\": \"The input contains medical metrics. I will extract them and output them in JSON format.\", \"query\": [\"Cr\", \"BUN\", \"GLU\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 40,
+   "output": [
+    "Cr",
+    "BUN",
+    "GLU"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 31,
+   "category": "canonical_name",
+   "text": "The red blood cells looked low on yesterday's count, so we are repeating it.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{\"thought\": \"red blood cells\", \"query\": [\"red blood cells\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 24,
+   "output": [
+    "red blood cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 32,
+   "category": "canonical_name",
+   "text": "Her MCHC fell outside the laboratory's range for the second month running.",
+   "expected": [
+    "MCHC"
+   ],
+   "raw": "{\"thought\": \"The metric is MCHC.\", \"query\": [\"MCHC\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 22,
+   "output": [
+    "MCHC"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 33,
+   "category": "canonical_name",
+   "text": "Could someone chase the urea nitrogen that was sent at noon?",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{\"thought\": \"urea nitrogen\", \"query\": [\"urea nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [
+    "urea nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 34,
+   "category": "canonical_name",
+   "text": "Calcium, total: 8.1 mg/dL, flagged by the analyzer.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{\"thought\": \"The input text contains a medical metric, 'Calcium, total', and its value, '8.1 mg/dL'.\", \"query\": [\"Calcium\", \"total\", \"8.1\", \"mg/dL\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 53,
+   "output": [
+    "Calcium",
+    "total",
+    "8.1",
+    "mg/dL"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 35,
+   "category": "canonical_name",
+   "text": "He wants to know why his platelet count keeps being checked.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\": \"platelet count\", \"query\": [\"platelet count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 21,
+   "output": [
+    "platelet count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 36,
+   "category": "canonical_name",
+   "text": "Overnight the bicarbonate slid to 17, prompting a call to the registrar.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{\"thought\": \"Bicarbonate\", \"query\": [\"17\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 22,
+   "output": [
+    "17"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 37,
+   "category": "canonical_name",
+   "text": "We agreed that magnesium would be measured twice weekly while she is on the diuretic.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{\"thought\": \"The instruction is to extract valid medical metrics from the clinical text and output JSON only. The clinical text is 'We agreed that magnesium would be measured twice weekly while she is on the diuretic'. The medical metric is magnesium. The frequency of measurement is twice weekly.\", \"query\": [\"magnesium\", \"twice weekly\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 69,
+   "output": [
+    "magnesium",
+    "twice weekly"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 38,
+   "category": "canonical_name",
+   "text": "His MCH came back at 34 pg.",
+   "expected": [
+    "MCH"
+   ],
+   "raw": "{\"thought\":\"MCH\", \"query\": [\"MCH\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "MCH"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 39,
+   "category": "canonical_name",
+   "text": "A chloride of 114 was reported after three litres of fluid.",
+   "expected": [
+    "Chloride"
+   ],
+   "raw": "{\"thought\": \"The text mentions a chloride level of 114 and the administration of three litres of fluid. These are both medical metrics.\", \"query\": [\"chloride\", \"fluid volume\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 45,
+   "output": [
+    "chloride",
+    "fluid volume"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 40,
+   "category": "canonical_name",
+   "text": "White blood cells numbered 2.1 on the oncology clinic sample.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'White blood cells numbered 2.1'. This is a medical metric.\", \"query\": [\"White blood cells\", \"2.1\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 42,
+   "output": [
+    "White blood cells",
+    "2.1"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 41,
+   "category": "canonical_name",
+   "text": "Phosphate was the only value out of range this morning.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{\"thought\": \"The text mentions phosphate being out of range, which is a medical metric.\", \"query\": [\"phosphate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 42,
+   "category": "canonical_name",
+   "text": "An RDW near 20 percent caught the haematologist's eye.",
+   "expected": [
+    "RDW"
+   ],
+   "raw": "{\"thought\": \"RDW\", \"query\": [\"20 percent\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 22,
+   "output": [
+    "20 percent"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 43,
+   "category": "canonical_name",
+   "text": "Tremor and sweating eased once the glucose climbed above 70.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"Glucose\", \"query\": [\"70\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "70"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 44,
+   "category": "canonical_name",
+   "text": "With hematocrit at 52, the dehydration story fits.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\": \"The hematocrit value is 52.\", \"query\": [\"hematocrit\", \"52\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "hematocrit",
+    "52"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 45,
+   "category": "canonical_name",
+   "text": "Ask the renal team whether a creatinine of 1.9 changes the contrast plan.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{\"thought\":\"The clinical text mentions a creatinine level of 1.9.\",\"query\": [\"creatinine\",\"1.9\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 31,
+   "output": [
+    "creatinine",
+    "1.9"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 46,
+   "category": "canonical_name",
+   "text": "The daughter asked what an anion gap of 21 means.",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{\"thought\": \"Anion gap is a medical metric.\", \"query\": [\"anion gap\", \"21\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 29,
+   "output": [
+    "anion gap",
+    "21"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 47,
+   "category": "canonical_name",
+   "text": "Sodium has been corrected by six points in twenty-four hours, which is within target.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\":\"Sodium\",\"query\": [\"Sodium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 16,
+   "output": [
+    "Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 48,
+   "category": "canonical_name",
+   "text": "Hemoglobin of 6.8 explains the breathlessness on the stairs.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{\"thought\":\"The text mentions Hemoglobin level of 6.8\",\"query\": [\"Hemoglobin\",\"6.8\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "Hemoglobin",
+    "6.8"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 49,
+   "category": "canonical_name",
+   "text": "Fingerstick glucose was 58 at bedtime.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"The text mentions fingerstick glucose, and provides a value.\", \"query\": [\"glucose\", \"fingerstick\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 31,
+   "output": [
+    "glucose",
+    "fingerstick"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 50,
+   "category": "canonical_name",
+   "text": "Creatinine level doubled on the new antibiotic.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{\"thought\": \"The text mentions a creatinine level and a doubling, indicating a change in a medical metric.\",\"query\": [\"Creatinine level\",\"doubled\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 36,
+   "output": [
+    "Creatinine level",
+    "doubled"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 51,
+   "category": "canonical_name",
+   "text": "Random glucose of 287 noted during the eye clinic visit.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"The text mentions a random glucose level of 287. This is a medical metric.\", \"query\": [\"glucose\", \"random glucose\", \"287\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 43,
+   "output": [
+    "glucose",
+    "random glucose",
+    "287"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 52,
+   "category": "alias_in_table",
+   "text": "Her erythrocytes were counted again because the first tube clotted.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{\"thought\":\"Erythrocytes\",\"query\": [\"erythrocytes\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 21,
+   "output": [
+    "erythrocytes"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 53,
+   "category": "alias_in_table",
+   "text": "Leukocytes climbing despite two days of antibiotics.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'Leukocytes climbing', which is a medical metric.\",\"query\": [\"Leukocytes\",\"climbing\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 35,
+   "output": [
+    "Leukocytes",
+    "climbing"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 54,
+   "category": "alias_in_table",
+   "text": "A packed cell volume of 24 was read out over the phone.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\":\"Packed cell volume\",\"query\": [\"24\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "24"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 55,
+   "category": "alias_in_table",
+   "text": "Haemoglobin recovering slowly since the iron was started.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{\"thought\":\"Hemoglobin\",\"query\": [\"Hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 16,
+   "output": [
+    "Hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 56,
+   "category": "alias_in_table",
+   "text": "The thrombocyte count halved within five days of starting heparin.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\": \"thrombocyte count\", \"query\": [\"halved\", \"five days\", \"heparin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 32,
+   "output": [
+    "halved",
+    "five days",
+    "heparin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 57,
+   "category": "alias_in_table",
+   "text": "Mean corpuscular volume of 109 in a man who drinks heavily.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{\"thought\": \"Mean corpuscular volume\", \"query\": [\"109\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 24,
+   "output": [
+    "109"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 58,
+   "category": "alias_in_table",
+   "text": "The mean corpuscular hemoglobin was reported as low.",
+   "expected": [
+    "MCH"
+   ],
+   "raw": "{\"thought\":\"low\",\"query\": [\"mean corpuscular hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 17,
+   "output": [
+    "mean corpuscular hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 59,
+   "category": "alias_in_table",
+   "text": "Mean corpuscular hemoglobin concentration unchanged from spring.",
+   "expected": [
+    "MCHC"
+   ],
+   "raw": "{\"thought\":\"Mean corpuscular hemoglobin concentration\",\"query\": [\"Mean corpuscular hemoglobin concentration\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 22,
+   "output": [
+    "Mean corpuscular hemoglobin concentration"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 60,
+   "category": "alias_in_table",
+   "text": "Red cell distribution width remains elevated after treatment.",
+   "expected": [
+    "RDW"
+   ],
+   "raw": "{\"thought\":\"Red cell distribution width\",\"query\": [\"red cell distribution width\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "red cell distribution width"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 61,
+   "category": "alias_in_table",
+   "text": "Serum chloride sits just under the lower limit.",
+   "expected": [
+    "Chloride"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'Serum chloride'.\", \"query\": [\"Serum chloride\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 23,
+   "output": [
+    "Serum chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 62,
+   "category": "alias_in_table",
+   "text": "Total CO2 of 34 in this patient with chronic lung disease.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'Total CO2 of 34'. This is a medical metric.\", \"query\": [\"CO2\", \"34\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [
+    "CO2",
+    "34"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 63,
+   "category": "alias_in_table",
+   "text": "The bicarb was better on the evening sample.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{\"thought\": \"bicarb\", \"query\": [\"bicarb\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 23,
+   "output": [
+    "bicarb"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 64,
+   "category": "alias_in_table",
+   "text": "Mg2+ has been hard to keep up during cisplatin.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{\"thought\": \"Mg2+ levels are likely affected by cisplatin treatment.\" , \"query\": [\"Mg2+\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "Mg2+"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 65,
+   "category": "alias_in_table",
+   "text": "Blood urea nitrogen doubled after the bleed.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{\"thought\":\"Blood urea nitrogen\", \"query\": [\"Blood urea nitrogen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 22,
+   "output": [
+    "Blood urea nitrogen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 66,
+   "category": "alias_in_table",
+   "text": "Total calcium was 12.9 when he arrived confused.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{\"thought\": \"Calcium\", \"query\": [\"Total calcium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "Total calcium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 67,
+   "category": "alias_in_table",
+   "text": "The serum calcium is what worries the endocrinologist.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{\"thought\": \"The text mentions serum calcium, which is a medical metric.\", \"query\": [\"serum calcium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 27,
+   "output": [
+    "serum calcium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 68,
+   "category": "alias_in_table",
+   "text": "Na+ of 119 found in a marathon runner who collapsed.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The text mentions Na+ level of 119. This is a medical metric.\", \"query\": [\"Na+\", \"119\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [
+    "Na+",
+    "119"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 69,
+   "category": "alias_in_table",
+   "text": "What was the last K+ before dialysis?",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{\"thought\": \"The question asks for the last potassium level before dialysis. I need to extract the potassium value from the text.\", \"query\": [\"K+\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [
+    "K+"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 70,
+   "category": "alias_in_table",
+   "text": "Serum anion gap widened alongside the vomiting.",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{\"thought\":\"Serum anion gap\",\"query\": [\"Serum anion gap\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 18,
+   "output": [
+    "Serum anion gap"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 71,
+   "category": "alias_in_table",
+   "text": "SCr 3.4, up from 1.1 last month.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{\"thought\":\"The medical metric is Serum Creatinine (SCr).\",\"query\": [\">\", \"3.4\", \"<\", \"1.1\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 36,
+   "output": [
+    ">",
+    "3.4",
+    "<",
+    "1.1"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 72,
+   "category": "alias_in_table",
+   "text": "His creat will be looked at again after the weekend.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{\"thought\": \"creat\", \"query\": [\"Creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 16,
+   "output": [
+    "Creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 73,
+   "category": "alias_in_table",
+   "text": "Fasting blood sugar was 131 at the pharmacy screening.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"The text mentions fasting blood sugar and its value.\",\"query\": [\"fasting blood sugar\",\"131\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 31,
+   "output": [
+    "fasting blood sugar",
+    "131"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 74,
+   "category": "alias_in_table",
+   "text": "Mum says his blood sugar was in the forties when he passed out.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"blood sugar\", \"query\": [\"forties\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "forties"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 75,
+   "category": "alias_in_table",
+   "text": "Phosphorus creeping up as the kidney disease advances.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{\"thought\": \"Phosphorus\", \"query\": [\"kidney disease\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 21,
+   "output": [
+    "kidney disease"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 76,
+   "category": "alias_in_table",
+   "text": "Serum phosphate dropped once feeding began.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{\"thought\": \"The text mentions a drop in serum phosphate.\", \"query\": [\"Serum phosphate\", \"phosphate level\", \"phosphate concentration\", \"phosphate\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 35,
+   "output": [
+    "Serum phosphate",
+    "phosphate level",
+    "phosphate concentration",
+    "phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 77,
+   "category": "alias_in_table",
+   "text": "White count normalised by day five.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{\"thought\":\"White count\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 16,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 78,
+   "category": "alias_in_table",
+   "text": "A crit of 19 was found in the trauma bay.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\":\"Crit 19\",\"query\": [\"crit\",\"triage\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "crit",
+    "triage"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 79,
+   "category": "alias_in_table",
+   "text": "Potassium level creeping towards six on spironolactone.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{\"thought\": \"Potassium level\", \"query\": [\"Potassium\", \"six\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 25,
+   "output": [
+    "Potassium",
+    "six"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 80,
+   "category": "alias_in_table",
+   "text": "The K was 2.7 with flattened T waves.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{\"thought\": \"The K was 2.7 with flattened T waves.\", \"query\": [\"K\", \"T waves\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 31,
+   "output": [
+    "K",
+    "T waves"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 81,
+   "category": "alias_not_in_table",
+   "text": "The thrombocytes are only 22 today.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\": \"22\", \"query\": [\"thrombocytes\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [
+    "thrombocytes"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 82,
+   "category": "alias_not_in_table",
+   "text": "Phos came back at 1.1 after refeeding.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{\"thought\": \"Phos 1.1\", \"query\": [\"Phos\", \"1.1\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "Phos",
+    "1.1"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 83,
+   "category": "alias_not_in_table",
+   "text": "Lab called about a mag of 0.9.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{\"thought\": \"The text mentions a 'mag of 0.9'. This likely refers to a magnesium level, which is a medical metric.\",\"query\": [\"magnesium\",\"mag\",\"mg\",\"level\",\"Mg\",\"level\",\"Mg\",\"blood\",\"Mg\",\"blood\",\"Mg\",\"serum\",\"Mg\",\"serum\",\"Mg\",\"urine\",\"Mg\",\"urine\",\"Mg\",\"muscle\",\"Mg\",\"muscle\",\"Mg\",\"tissue\",\"Mg\",\"tissue\",\"Mg\",\"electrolyte\",\"electrolyte\",\"Mg\",\"electrolyte\",\"electrolyte\",\"Mg\",\"electrolyte\",\"electrolyte\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg\",\"Mg",
+   "finish_reason": "length",
+   "completion_tokens": 256,
+   "output": [],
+   "valid_json": false
+  },
+  {
+   "id": 84,
+   "category": "alias_not_in_table",
+   "text": "The red cell count has crept above six million.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{\"thought\":\"red cell count\", \"query\": [\"red cell count\", \"six million\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 26,
+   "output": [
+    "red cell count",
+    "six million"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 85,
+   "category": "alias_not_in_table",
+   "text": "White cell count was 0.4 on day ten of chemotherapy.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'White cell count' and '0.4'. These are both medical metrics.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 32,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 86,
+   "category": "alias_not_in_table",
+   "text": "H&H stable since the scope.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'scope', which is a medical term referring to the range of a measurement. I will extract this as a medical metric.\", \"query\": [\"scope\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 41,
+   "output": [
+    "scope"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 87,
+   "category": "alias_not_in_table",
+   "text": "Serum HCO3 of 12 in the ketoacidosis bay.",
+   "expected": [
+    "Bicarbonate"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'Serum HCO3' and a value of '12'. This is a valid medical metric.\", \"query\": [\"HCO3\", \"Serum bicarbonate\", \"Serum bicarb\", \"12\", \"12 mEq/L\", \"12 mmol/L\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 67,
+   "output": [
+    "HCO3",
+    "Serum bicarbonate",
+    "Serum bicarb",
+    "12",
+    "12 mEq/L",
+    "12 mmol/L"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 88,
+   "category": "alias_not_in_table",
+   "text": "Plts dropped under fifty so the epidural was cancelled.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\": \"fifty\", \"query\": [\"epidural\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "epidural"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 89,
+   "category": "alias_not_in_table",
+   "text": "Haematocrit of 28 after the birth.",
+   "expected": [
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\":\"The hematocrit value is 28.\", \"query\": [\"hematocrit\", \"28\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 29,
+   "output": [
+    "hematocrit",
+    "28"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 90,
+   "category": "alias_not_in_table",
+   "text": "Mean cell volume of 101 on the insurance medical.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{\"thought\":\"The metric is mean cell volume.\",\"query\": [\"mean cell volume\",\"cell volume\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 25,
+   "output": [
+    "mean cell volume",
+    "cell volume"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 91,
+   "category": "alias_not_in_table",
+   "text": "Mean cell haemoglobin was 25.",
+   "expected": [
+    "MCH"
+   ],
+   "raw": "{\"thought\": \"The text contains a medical metric, 'Mean cell haemoglobin'.\", \"query\": [\"Mean cell haemoglobin\", \"25\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 37,
+   "output": [
+    "Mean cell haemoglobin",
+    "25"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 92,
+   "category": "alias_not_in_table",
+   "text": "Natrium 133 according to the letter from the hospital in Berlin.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'Natrium 133'. This is a medical metric, specifically sodium level. The 'according to the letter from the hospital in Berlin' part provides context but doesn't change the metric itself.\", \"query\": [\"sodium\", \"Natrium\", \"133\", \"Na\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 71,
+   "output": [
+    "sodium",
+    "Natrium",
+    "133",
+    "Na"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 93,
+   "category": "alias_not_in_table",
+   "text": "Serum K was 3.3 when she left the unit.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{\"thought\": \"Serum K\", \"query\": [\"3.3\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 22,
+   "output": [
+    "3.3"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 94,
+   "category": "alias_not_in_table",
+   "text": "Sugars have been running in the two hundreds all week.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'sugars' and 'two hundreds', which are likely referring to blood glucose levels. 'Two hundreds' is a common way to express high blood sugar.\", \"query\": [\"blood glucose\", \"blood sugar\", \"glucose level\", \"sugar level\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 62,
+   "output": [
+    "blood glucose",
+    "blood sugar",
+    "glucose level",
+    "sugar level"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 95,
+   "category": "alias_not_in_table",
+   "text": "Serum Na of 148 after two days without water.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The text mentions 'Serum Na' and a value of '148'. This is a valid medical metric.\", \"query\": [\"Serum Na\", \"148\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 44,
+   "output": [
+    "Serum Na",
+    "148"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 96,
+   "category": "alias_not_in_table",
+   "text": "Red cells numbered 3.1 million per microlitre.",
+   "expected": [
+    "Red Blood Cells"
+   ],
+   "raw": "{\"thought\":\"The metric is red cells\",\"query\": [\"red cells\",\"cell count\",\"hematocrit\",\"hemoglobin\",\"white blood cells\",\"platelets\",\"blood count\",\"complete blood count\",\"CBC\",\"differential\",\"blood smear\",\"blood test\",\"blood analysis\",\"blood panel\",\"blood work\",\"red blood cell count\",\"red cell count\",\"rbc\",\"rbcs\",\"erythrocytes\",\"erythrocyte count\",\"erythrocyte count\",\"erythrocyte\",\"erythrocyte count\",\"red blood cell count\",\"red cell count\",\"rbc\",\"rbcs\",\"erythrocyte count\",\"erythrocyte count\",\"erythrocyte\",\"erythrocyte count\",\"red blood cell count\",\"red cell count\",\"rbc\",\"rbcs\",\"erythrocyte count\",\"erythrocyte count\",\"erythrocyte\",\"erythrocyte count\",\"red blood cell count\",\"red cell count\",\"rbc\",\"rbcs\",\"erythrocyte count\",\"erythrocyte count\",\"erythrocyte\",\"erythrocyte count\",\"red blood cell count\",\"red cell count\",\"rbc\",\"rbcs\",\"erythrocyte count\",\"erythrocyte count\",\"erythrocyte\",\"erythrocyte count\",\"red blood cell count\",\"red cell count\",\"rbc\",\"rbcs\",\"erythrocyte count\",\"erythro",
+   "finish_reason": "length",
+   "completion_tokens": 256,
+   "output": [],
+   "valid_json": false
+  },
+  {
+   "id": 97,
+   "category": "multiple_metrics",
+   "text": "Hgb and crit have both slipped since surgery.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\": \"Hgb and crit\", \"query\": [\"Hgb\", \"crit\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 23,
+   "output": [
+    "Hgb",
+    "crit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 98,
+   "category": "multiple_metrics",
+   "text": "Lytes were sent: sodium level 141, chloride level 99.",
+   "expected": [
+    "Sodium",
+    "Chloride"
+   ],
+   "raw": "{\"thought\": \"The text contains two medical metrics: sodium level and chloride level. The values are extracted and formatted into a JSON object.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 35,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 99,
+   "category": "multiple_metrics",
+   "text": "Sodium and chloride rose together while creatinine stayed put.",
+   "expected": [
+    "Sodium",
+    "Chloride",
+    "Creatinine"
+   ],
+   "raw": "{\"thought\": \"Sodium and chloride rose\", \"query\": [\"Sodium\", \"Chloride\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 25,
+   "output": [
+    "Sodium",
+    "Chloride"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 100,
+   "category": "multiple_metrics",
+   "text": "On arrival her glucose was 540, her bicarbonate 9 and her anion gap 28.",
+   "expected": [
+    "Glucose",
+    "Bicarbonate",
+    "Anion Gap"
+   ],
+   "raw": "{\"thought\":\"Glucose: 540, Bicarbonate: 9, Anion gap: 28\",\"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 32,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 101,
+   "category": "multiple_metrics",
+   "text": "He bled overnight; hemoglobin went from 11 to 8 and hematocrit followed.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\": \"Hemoglobin: 11, 8\", \"query\": [\"hemoglobin\", \"hematocrit\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 30,
+   "output": [
+    "hemoglobin",
+    "hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 102,
+   "category": "multiple_metrics",
+   "text": "The transplant team wants magnesium, phosphate and potassium by seven.",
+   "expected": [
+    "Magnesium",
+    "Phosphate",
+    "Potassium"
+   ],
+   "raw": "{\"thought\": \"The instruction is to extract valid medical metrics from the clinical text and output JSON only. The input text mentions magnesium, phosphate, and potassium. These are all medical metrics.\", \"query\": [\"magnesium\", \"phosphate\", \"potassium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 55,
+   "output": [
+    "magnesium",
+    "phosphate",
+    "potassium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 103,
+   "category": "multiple_metrics",
+   "text": "While platelets were adequate, the white blood cells were not.",
+   "expected": [
+    "Platelet Count",
+    "White Blood Cells"
+   ],
+   "raw": "{\"thought\": \"The text mentions platelets and white blood cells.\", \"query\": [\"platelets\", \"white blood cells\", \"WBC\", \"platelet count\", \"white cell count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 42,
+   "output": [
+    "platelets",
+    "white blood cells",
+    "WBC",
+    "platelet count",
+    "white cell count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 104,
+   "category": "multiple_metrics",
+   "text": "Her small red cells show in the MCV of 69 as well as the MCH of 21.",
+   "expected": [
+    "MCV",
+    "MCH"
+   ],
+   "raw": "{\"thought\":\"The clinical text mentions MCV and MCH values.\",\"query\": [\"MCV\",\"MCH\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "MCV",
+    "MCH"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 105,
+   "category": "multiple_metrics",
+   "text": "Urea nitrogen and creatinine are both falling, so the drain can come out.",
+   "expected": [
+    "Urea Nitrogen",
+    "Creatinine"
+   ],
+   "raw": "{\"thought\":\"Urea nitrogen and creatinine\",\"query\": [\"Urea nitrogen\", \"creatinine\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 24,
+   "output": [
+    "Urea nitrogen",
+    "creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 106,
+   "category": "multiple_metrics",
+   "text": "Cramping after the race: calcium, total 8.0, magnesium 1.3, sodium 130.",
+   "expected": [
+    "Calcium, Total",
+    "Magnesium",
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The text contains several medical metrics, including calcium, magnesium, and sodium. The values are provided in the text.\", \"query\": [\"calcium\", \"magnesium\", \"sodium\", \"8.0\", \"1.3\", \"130\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 60,
+   "output": [
+    "calcium",
+    "magnesium",
+    "sodium",
+    "8.0",
+    "1.3",
+    "130"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 107,
+   "category": "multiple_metrics",
+   "text": "It was the leukocytes, not the hemoglobin, that the surgeon asked about.",
+   "expected": [
+    "White Blood Cells",
+    "Hemoglobin"
+   ],
+   "raw": "{\"thought\": \"The text mentions leukocytes and hemoglobin. Leukocytes are a medical metric.\", \"query\": [\"leukocytes\", \"hemoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 33,
+   "output": [
+    "leukocytes",
+    "hemoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 108,
+   "category": "multiple_metrics",
+   "text": "Both the RDW and the MCHC were commented on by the pathologist.",
+   "expected": [
+    "RDW",
+    "MCHC"
+   ],
+   "raw": "{\"thought\":\"The text mentions RDW and MCHC, which are medical metrics.\",\"query\": [\"RDW\",\"MCHC\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 30,
+   "output": [
+    "RDW",
+    "MCHC"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 109,
+   "category": "multiple_metrics",
+   "text": "Potassium 3.0 with bicarb 36 after a week of vomiting.",
+   "expected": [
+    "Potassium",
+    "Bicarbonate"
+   ],
+   "raw": "{\"thought\":\"Extracted potassium and bicarb values from the text.\",\"query\": [\">{\\\"lab_value\\\": \\\"potassium\\\", \\\"value\\\": \\\"3.0\\\"},{\\\"lab_value\\\": \\\"bicarb\\\", \\\"value\\\": \\\"36\\\"}\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 60,
+   "output": [
+    ">{\"lab_value\": \"potassium\", \"value\": \"3.0\"},{\"lab_value\": \"bicarb\", \"value\": \"36\"}"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 110,
+   "category": "multiple_metrics",
+   "text": "Compare today's BUN, SCr and K+ with the discharge values from March.",
+   "expected": [
+    "Urea Nitrogen",
+    "Creatinine",
+    "Potassium"
+   ],
+   "raw": "{\"thought\":\"The clinical text mentions BUN, SCr, and K+ as medical metrics.\",\"query\": [\"BUN\", \"SCr\", \"K+\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 37,
+   "output": [
+    "BUN",
+    "SCr",
+    "K+"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 111,
+   "category": "multiple_metrics",
+   "text": "Phosphorus high, serum calcium low: the usual dialysis picture.",
+   "expected": [
+    "Phosphate",
+    "Calcium, Total"
+   ],
+   "raw": "{\"thought\":\"Phosphorus high, serum calcium low\",\"query\": [\"Phosphorus\",\"Calcium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 23,
+   "output": [
+    "Phosphorus",
+    "Calcium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 112,
+   "category": "multiple_metrics",
+   "text": "A child with pallor: Hb 6.0, PCV 19, RBC count 2.4.",
+   "expected": [
+    "Hemoglobin",
+    "Hematocrit",
+    "Red Blood Cells"
+   ],
+   "raw": "{\"thought\": \"The clinical text contains several medical metrics. I will extract them and output them in JSON format.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 32,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 113,
+   "category": "multiple_metrics",
+   "text": "We will not discharge until sodium exceeds 130 and glucose settles below 200.",
+   "expected": [
+    "Sodium",
+    "Glucose"
+   ],
+   "raw": "{\"thought\": \"The text mentions two medical metrics: sodium and glucose. The text also specifies the target values for each metric. Sodium should exceed 130, and glucose should be below 200.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 114,
+   "category": "multiple_metrics",
+   "text": "Red blood cells, hemoglobin and hematocrit all sit above the upper limit in this smoker.",
+   "expected": [
+    "Red Blood Cells",
+    "Hemoglobin",
+    "Hematocrit"
+   ],
+   "raw": "{\"thought\":\"The text mentions red blood cells, hemoglobin, and hematocrit, all of which are medical metrics. The values are described as being above the upper limit.\",\"query\": [\"red blood cells\",\"hemoglobin\",\"hematocrit\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 52,
+   "output": [
+    "red blood cells",
+    "hemoglobin",
+    "hematocrit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 115,
+   "category": "multiple_metrics",
+   "text": "Chloride 88 and Na 126 in a patient taking a thiazide.",
+   "expected": [
+    "Chloride",
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The text mentions two medical metrics: Chloride and Sodium. The values are provided for both.\", \"query\": [\"Chloride\", \"Sodium\", \"value\", \"unit\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 41,
+   "output": [
+    "Chloride",
+    "Sodium",
+    "value",
+    "unit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 116,
+   "category": "multiple_metrics",
+   "text": "After the seizure they sent glucose, sodium, total calcium and magnesium.",
+   "expected": [
+    "Glucose",
+    "Sodium",
+    "Calcium, Total",
+    "Magnesium"
+   ],
+   "raw": "{\"thought\": \"The text mentions several medical metrics: glucose, sodium, total calcium, and magnesium. These are extracted and returned in a JSON format.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 117,
+   "category": "multiple_metrics",
+   "text": "His blood count shows WBC 6.2, Hgb 13.9, platelets 240 and MCV 88.",
+   "expected": [
+    "White Blood Cells",
+    "Hemoglobin",
+    "Platelet Count",
+    "MCV"
+   ],
+   "raw": "{\"thought\": \"The text contains several medical metrics. I will extract them and format them as a JSON object.\", \"query\": [\"WBC\", \"Hgb\", \"platelets\", \"MCV\", \"88\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "WBC",
+    "Hgb",
+    "platelets",
+    "MCV",
+    "88"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 118,
+   "category": "multiple_metrics",
+   "text": "Bicarbonate low, chloride high, anion gap normal.",
+   "expected": [
+    "Bicarbonate",
+    "Chloride",
+    "Anion Gap"
+   ],
+   "raw": "{\"thought\":\"The clinical text contains several medical metrics. The values are bicarbonate low, chloride high, and anion gap normal.\",\"query\": [\"Bicarbonate\",\"Chloride\",\"Anion Gap\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 44,
+   "output": [
+    "Bicarbonate",
+    "Chloride",
+    "Anion Gap"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 119,
+   "category": "multiple_metrics",
+   "text": "Leukocytes and thrombocyte count dipped after the third cycle.",
+   "expected": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\": \"The text mentions leukocytes and thrombocyte count, which are medical metrics.\", \"query\": [\"Leukocytes\", \"Thrombocyte count\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 36,
+   "output": [
+    "Leukocytes",
+    "Thrombocyte count"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 120,
+   "category": "multiple_metrics",
+   "text": "Is the rising creatinine real, or does the BUN suggest she is simply dry?",
+   "expected": [
+    "Creatinine",
+    "Urea Nitrogen"
+   ],
+   "raw": "{\"thought\": \"The question asks to extract medical metrics from the clinical text. The text mentions creatinine and BUN. These are both medical metrics.\", \"query\": [\"creatinine\", \"BUN\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 44,
+   "output": [
+    "creatinine",
+    "BUN"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 121,
+   "category": "long_note",
+   "text": "Mrs. A is an 81-year-old who lives alone and was found on the kitchen floor by a neighbour. She could not say how long she had been there. She was cold and drowsy with bruising over the left hip. The first blood gave a sodium of 152 and a creatinine of 2.8. A hip film showed no break. She was warmed, given fluids slowly and moved to the acute medical ward.",
+   "expected": [
+    "Sodium",
+    "Creatinine"
+   ],
+   "raw": "{\"thought\": \"The text contains two medical metrics: sodium and creatinine. The values are 152 and 2.8, respectively.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 38,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 122,
+   "category": "long_note",
+   "text": "This teenager has lost nine kilograms since the summer and says he is always thirsty. His mother has noticed that he gets up four times a night. He was breathing fast and deeply when he reached us. Blood glucose measured 611, potassium 5.4 and bicarbonate 7. An insulin infusion was set up and he went to the high dependency unit with his mother beside him.",
+   "expected": [
+    "Glucose",
+    "Potassium",
+    "Bicarbonate"
+   ],
+   "raw": "{\"thought\": \"The following medical metrics were extracted from the text: Blood glucose: 611, Potassium: 5.4, Bicarbonate: 7\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 44,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 123,
+   "category": "long_note",
+   "text": "The patient returned three weeks after her gastric bypass complaining of tingling around the mouth and in both hands. She had stopped her supplements because they upset her stomach. Examination was otherwise unremarkable and the wounds were clean. Her serum calcium was 7.2 with a magnesium of 1.1. We restarted the supplements and booked an early review with the dietitian.",
+   "expected": [
+    "Calcium, Total",
+    "Magnesium"
+   ],
+   "raw": "{\"thought\": \"The following medical metrics were extracted from the text: serum calcium 7.2 and magnesium 1.1\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 35,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 124,
+   "category": "long_note",
+   "text": "A 67-year-old retired welder came with six months of tiredness and a change in bowel habit. He takes a water tablet and a statin. He looked pale but was comfortable at rest. We found a hemoglobin of 8.4, an MCV of 71 and an RDW of 19. He has been referred urgently for a colonoscopy and was given written information about the test.",
+   "expected": [
+    "Hemoglobin",
+    "MCV",
+    "RDW"
+   ],
+   "raw": "{\"thought\": \"The text contains several medical metrics. I will extract them and format them as a JSON object.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 32,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 125,
+   "category": "long_note",
+   "text": "She was readmitted on the ninth day after chemotherapy with a sore mouth and shivering. Her line site was clean and the chest was clear. The white blood cells were 0.3 and platelets 17. Broad cover was begun within the hour and she was nursed in a side room. Her sister was updated by telephone in the evening.",
+   "expected": [
+    "White Blood Cells",
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\": \"The text contains several medical metrics. I will extract them and format them as a JSON object.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 32,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 126,
+   "category": "long_note",
+   "text": "Dialysis was cut short on Friday because of cramps, and on Monday he arrived three kilograms above his dry weight. He admitted to eating crisps and several bananas over the weekend. The pre-session potassium was 6.7 and phosphate 8.8. He was dialysed for four hours without trouble and the importance of the diet was gone over again.",
+   "expected": [
+    "Potassium",
+    "Phosphate"
+   ],
+   "raw": "{\"thought\": \"The task is to extract medical metrics from the clinical text and output the result in JSON format. The clinical text contains several medical metrics such as dry weight, potassium, and phosphate. The dry weight is 3 kilograms above the patient's dry weight. The potassium level is 6.7. The phosphate level is 8.8.\", \"query\": [ \"dry weight\", \"potassium\", \"phosphate\" ]}",
+   "finish_reason": "stop",
+   "completion_tokens": 93,
+   "output": [
+    "dry weight",
+    "potassium",
+    "phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 127,
+   "category": "long_note",
+   "text": "An ultrasound for vague abdominal discomfort showed gallstones and nothing else. She has no fever and is eating well. Her blood pressure was 128 over 76. She prefers to wait rather than have an operation, and we think that is reasonable. She knows to come back if the pain becomes severe or if her skin turns yellow.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text contains blood pressure readings and mentions gallstones. The other information is not a medical metric.\", \"query\": [\"blood pressure\", \"gallstones\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 39,
+   "output": [
+    "blood pressure",
+    "gallstones"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 128,
+   "category": "long_note",
+   "text": "He was seen for a review of his asthma. He is using the blue inhaler about once a week and sleeps through the night. His technique was good. The chest was clear and he could finish long sentences. No change was made to his treatment, a flu vaccine was given, and he will be seen again in a year.",
+   "expected": [],
+   "raw": "{ \"thought\": \"Asthma review\", \"query\": [ ] }",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 129,
+   "category": "long_note",
+   "text": "The family meeting lasted forty minutes. His wife, two sons and the ward sister were present. We talked about how frail he has become, the falls, and his wish to be at home. Everyone agreed that further admissions would not help him. A hospital bed and carers will be arranged before he leaves, and the general practitioner has been told.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The text mentions the duration of the meeting (forty minutes) and the presence of several individuals. However, it does not contain any specific medical metrics such as blood pressure, heart rate, temperature, or lab results. The text describes the patient's condition (frail), recent events (falls), and desired outcome (being at home).\", \"query\": [ \"duration\", \"patient_condition\", \"recent_events\", \"desired_outcome\" ] }",
+   "finish_reason": "stop",
+   "completion_tokens": 103,
+   "output": [
+    "duration",
+    "patient_condition",
+    "recent_events",
+    "desired_outcome"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 130,
+   "category": "long_note",
+   "text": "The ambulance brought in a 45-year-old man who had been pulled from a smoky flat. He was coughing but talking. There was soot around the nostrils and a small burn to the right forearm. Carboxyhemoglobin was 14 percent and lactate 3.1. He was given high-flow oxygen, the burn was dressed, and he was watched overnight.",
+   "expected": [],
+   "raw": "{\"thought\": \"The following medical metrics were extracted from the text: carboxyhemoglobin 14 percent and lactate 3.1.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 37,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 131,
+   "category": "long_note",
+   "text": "Two years after her thyroid was removed she feels well and has put on a little weight. The scar has healed neatly and there are no lumps in the neck. TSH was 0.2 and thyroglobulin was undetectable. The tablet dose was reduced slightly. She will have the same tests in six months, before her next appointment.",
+   "expected": [],
+   "raw": "{\"thought\": \"The following medical metrics were extracted from the text: TSH: 0.2, thyroglobulin: undetectable\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 36,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 132,
+   "category": "long_note",
+   "text": "He has lived with cirrhosis for five years and came because his belly had swollen again. He was alert, with no flap. Albumin was 24, bilirubin 61 and sodium 127. Six litres were drained without difficulty and he felt better at once. The water tablets were stopped for now and he goes home tomorrow if he remains steady.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The following medical metrics were extracted from the text: Albumin 24, bilirubin 61, sodium 127\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 39,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 133,
+   "category": "no_lab",
+   "text": "Slept poorly because of the noise on the ward.",
+   "expected": [],
+   "raw": "{ \"thought\": \"Slept poorly\" , \"query\": [] }",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 134,
+   "category": "no_lab",
+   "text": "The cast comes off in two weeks.",
+   "expected": [],
+   "raw": "{\"thought\": \"The cast comes off in two weeks.\" , \"query\": [\"two weeks\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 24,
+   "output": [
+    "two weeks"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 135,
+   "category": "no_lab",
+   "text": "She walked the length of the corridor with one person helping.",
+   "expected": [],
+   "raw": "{ \"thought\": \"No medical metrics found\", \"query\": [] }",
+   "finish_reason": "stop",
+   "completion_tokens": 18,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 136,
+   "category": "no_lab",
+   "text": "Blood pressure 142/88, pulse 76, oxygen saturation 97% on air.",
+   "expected": [],
+   "raw": "{\"thought\": \"The input text contains several medical metrics. I will extract them and format them into a JSON object.\", \"query\": [\"blood pressure\", \"pulse\", \"oxygen saturation\", \"unit\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 45,
+   "output": [
+    "blood pressure",
+    "pulse",
+    "oxygen saturation",
+    "unit"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 137,
+   "category": "no_lab",
+   "text": "Hearing aids reviewed and new batteries supplied.",
+   "expected": [],
+   "raw": "{ \"thought\": \"The text does not contain any medical metrics.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 22,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 138,
+   "category": "no_lab",
+   "text": "Denies chest pain, palpitations or ankle swelling.",
+   "expected": [],
+   "raw": "{\"thought\": \"The input text describes the denial of certain symptoms. No specific medical metrics are present.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 139,
+   "category": "no_lab",
+   "text": "CT head shows no bleed.",
+   "expected": [],
+   "raw": "{\"thought\":\"No bleed\",\"query\":[]}",
+   "finish_reason": "stop",
+   "completion_tokens": 14,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 140,
+   "category": "no_lab",
+   "text": "He would like a sick note for his employer.",
+   "expected": [],
+   "raw": "{\"thought\": \"The user is requesting a sick note, but no medical metrics are present in the text.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 30,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 141,
+   "category": "no_lab",
+   "text": "Knee swollen after football; ice and elevation suggested.",
+   "expected": [],
+   "raw": "{\"thought\": \"swollen knee\", \"query\": [\"swollen\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [
+    "swollen"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 142,
+   "category": "no_lab",
+   "text": "The interpreter was booked for Thursday's appointment.",
+   "expected": [],
+   "raw": "{ \"thought\": \"No medical metrics found.\" , \"query\": [] }",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 143,
+   "category": "no_lab",
+   "text": "ECG: sinus rhythm, rate 64.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions ECG findings and heart rate. I will extract these values.\", \"query\": [\"heart rate\", \"ECG\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 33,
+   "output": [
+    "heart rate",
+    "ECG"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 144,
+   "category": "no_lab",
+   "text": "Second dose of the shingles vaccine given in the left arm.",
+   "expected": [],
+   "raw": "{\"thought\": \"Shingles vaccine\", \"query\": [\"left arm\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 21,
+   "output": [
+    "left arm"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 145,
+   "category": "trap_no_lab",
+   "text": "Two units of packed red cells ran in without a reaction.",
+   "expected": [],
+   "raw": "{\"thought\":\"packed red cells\",\"query\": [\"packed red cells\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [
+    "packed red cells"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 146,
+   "category": "trap_no_lab",
+   "text": "Switch the drip to potassium chloride 20 mmol per litre.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions a potassium chloride drip with a concentration of 20 mmol per litre. This is a valid medical metric.\", \"query\": [\"potassium chloride\", \"20 mmol per litre\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 49,
+   "output": [
+    "potassium chloride",
+    "20 mmol per litre"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 147,
+   "category": "trap_no_lab",
+   "text": "Magnesium sulfate infusion started for pre-eclampsia.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions magnesium sulfate infusion, which is a medical metric.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 24,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 148,
+   "category": "trap_no_lab",
+   "text": "She takes calcium carbonate with her evening meal.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text does not contain any medical metrics.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 149,
+   "category": "trap_no_lab",
+   "text": "Two ampoules of sodium bicarbonate were pushed during the arrest.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions sodium bicarbonate and ampoules, which are medical metrics.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 25,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 150,
+   "category": "trap_no_lab",
+   "text": "Advised to cut down on salt and avoid sodium-rich ready meals.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text does not contain any medical metrics.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 21,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 151,
+   "category": "trap_no_lab",
+   "text": "One pool of platelets transfused before the line was inserted.",
+   "expected": [],
+   "raw": "{\"thought\":\"Platelets\",\"query\": [\"platelets\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 15,
+   "output": [
+    "platelets"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 152,
+   "category": "trap_no_lab",
+   "text": "Glucose gel rubbed inside the cheek by the paramedic.",
+   "expected": [],
+   "raw": "{\"thought\": \"Glucose gel\", \"query\": [\"glucose\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 19,
+   "output": [
+    "glucose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 153,
+   "category": "trap_no_lab",
+   "text": "Bananas and other foods full of potassium are off the menu for now.",
+   "expected": [],
+   "raw": "{\"thought\": \"This text does not contain any medical metrics.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 20,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 154,
+   "category": "trap_no_lab",
+   "text": "Started an iron tablet and folic acid once daily.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions iron tablet and folic acid, which are both medical metrics.\", \"query\": [\"iron tablet\", \"folic acid\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 34,
+   "output": [
+    "iron tablet",
+    "folic acid"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 155,
+   "category": "trap_no_lab",
+   "text": "Phosphate enema given with good effect.",
+   "expected": [],
+   "raw": "{\"thought\":\"phosphate enema\",\"query\": [\"phosphate enema\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 18,
+   "output": [
+    "phosphate enema"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 156,
+   "category": "trap_no_lab",
+   "text": "Leave the calcium channel blocker at its present dose.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions a medication dosage, which is a medical metric.\", \"query\": [\"dose\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 26,
+   "output": [
+    "dose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 157,
+   "category": "trap_no_lab",
+   "text": "He drinks a glass of calcium-fortified orange juice at breakfast.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions calcium-fortified orange juice, which is a source of calcium.\", \"query\": [\"calcium\", \"orange juice\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 35,
+   "output": [
+    "calcium",
+    "orange juice"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 158,
+   "category": "trap_no_lab",
+   "text": "Dressing changed using sodium chloride solution to clean the wound.",
+   "expected": [],
+   "raw": "{\"thought\":\"The text mentions sodium chloride solution, which is a common cleaning agent used in wound care.\",\"query\": [\"sodium chloride solution\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 33,
+   "output": [
+    "sodium chloride solution"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 159,
+   "category": "trap_no_lab",
+   "text": "Ringer's lactate at 125 an hour until he is drinking.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions Ringer's lactate and a rate of 125 an hour. These are likely medical metrics.\", \"query\": [\"Ringer's lactate\", \"rate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 45,
+   "output": [
+    "Ringer's lactate",
+    "rate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 160,
+   "category": "other_lab_only",
+   "text": "Troponin negative twice, three hours apart.",
+   "expected": [],
+   "raw": "{\"thought\": \"Troponin negative\", \"query\": [\"Troponin\", \"negative\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 25,
+   "output": [
+    "Troponin",
+    "negative"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 161,
+   "category": "other_lab_only",
+   "text": "HbA1c 9.1%, so the metformin was doubled.",
+   "expected": [],
+   "raw": "{\"thought\":\"HbA1c\", \"query\": [\"HbA1c\", \"9.1\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 30,
+   "output": [
+    "HbA1c",
+    "9.1"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 162,
+   "category": "other_lab_only",
+   "text": "INR 3.8; hold tonight's warfarin.",
+   "expected": [],
+   "raw": "{\"thought\": \"INR 3.8\", \"query\": [\"INR 3.8\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 27,
+   "output": [
+    "INR 3.8"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 163,
+   "category": "other_lab_only",
+   "text": "Ferritin 6 with a transferrin saturation of 5 percent.",
+   "expected": [],
+   "raw": "{\"thought\":\"The clinical text contains two medical metrics: Ferritin and Transferrin saturation.\",\"query\": [\"Ferritin\",\"Transferrin saturation\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 33,
+   "output": [
+    "Ferritin",
+    "Transferrin saturation"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 164,
+   "category": "other_lab_only",
+   "text": "Lipase over a thousand, amylase nearly as bad.",
+   "expected": [],
+   "raw": "{\"thought\": \"Lipase\", \"query\": [\"Lipase\", \"amylase\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 25,
+   "output": [
+    "Lipase",
+    "amylase"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 165,
+   "category": "other_lab_only",
+   "text": "Her vitamin D was 14 on the winter sample.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions a vitamin D level of 14.\", \"query\": [\"vitamin D\", \"14\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 29,
+   "output": [
+    "vitamin D",
+    "14"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 166,
+   "category": "other_lab_only",
+   "text": "The CRP has halved since Monday.",
+   "expected": [],
+   "raw": "{\"thought\":\"CRP\", \"query\": [\"CRP\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 18,
+   "output": [
+    "CRP"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 167,
+   "category": "other_lab_only",
+   "text": "Blood cultures grew nothing after five days.",
+   "expected": [],
+   "raw": "{\"thought\":\"No medical metrics found\",\"query\":[]}",
+   "finish_reason": "stop",
+   "completion_tokens": 16,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 168,
+   "category": "other_lab_only",
+   "text": "ALT 212 and AST 187 after the paracetamol overdose.",
+   "expected": [],
+   "raw": "{\"thought\":\"The clinical text contains two medical metrics: ALT (212) and AST (187).\", \"query\": [\"ALT\", \"AST\", \"212\", \"187\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "ALT",
+    "AST",
+    "212",
+    "187"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 169,
+   "category": "other_lab_only",
+   "text": "PSA rising slowly, now 7.4.",
+   "expected": [],
+   "raw": "{\"thought\": \"PSA\", \"query\": [\"PSA\", \"7.4\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 24,
+   "output": [
+    "PSA",
+    "7.4"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 170,
+   "category": "other_lab_only",
+   "text": "Urine dip positive for nitrites.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions a urine dip test that is positive for nitrites. Nitrites are a common indicator of a urinary tract infection.\", \"query\": [\"nitrites\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 41,
+   "output": [
+    "nitrites"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 171,
+   "category": "other_lab_only",
+   "text": "Vancomycin trough was 22, so the next dose is delayed.",
+   "expected": [],
+   "raw": "{\"thought\": \"The text mentions Vancomycin trough level and a delay in the next dose. This indicates a medical metric and a related action.\", \"query\": [\"Vancomycin\", \"trough\", \"level\", \"dose\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 51,
+   "output": [
+    "Vancomycin",
+    "trough",
+    "level",
+    "dose"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 172,
+   "category": "other_lab_only",
+   "text": "Reticulocytes 9 percent with a haptoglobin below detection.",
+   "expected": [],
+   "raw": "{\"thought\":\"Reticulocytes 9 percent\",\"query\": [\"Reticulocytes\", \"haptoglobin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "Reticulocytes",
+    "haptoglobin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 173,
+   "category": "mixed_with_other_lab",
+   "text": "Sodium 139, albumin 41, nothing else of note.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The text contains sodium and albumin values.\", \"query\": [\"sodium\", \"albumin\", \"139\", \"41\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 36,
+   "output": [
+    "sodium",
+    "albumin",
+    "139",
+    "41"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 174,
+   "category": "mixed_with_other_lab",
+   "text": "Troponin was flat but the potassium was 6.1.",
+   "expected": [
+    "Potassium"
+   ],
+   "raw": "{\"thought\": \"Troponin\", \"query\": [\"potassium\", \"6.1\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 26,
+   "output": [
+    "potassium",
+    "6.1"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 175,
+   "category": "mixed_with_other_lab",
+   "text": "Low hemoglobin with a ferritin of 4.",
+   "expected": [
+    "Hemoglobin"
+   ],
+   "raw": "{\"thought\":\"Hemoglobin and ferritin levels were extracted from the text.\", \"query\": [\"hemoglobin\", \"ferritin\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 30,
+   "output": [
+    "hemoglobin",
+    "ferritin"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 176,
+   "category": "mixed_with_other_lab",
+   "text": "INR 1.1 and platelets 188, safe for the biopsy.",
+   "expected": [
+    "Platelet Count"
+   ],
+   "raw": "{\"thought\":\"The text contains two medical metrics: INR and platelets. The values are 1.1 and 188, respectively. The text also indicates that the values are safe for the biopsy.\",\"query\": [\"INR\",\"platelets\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 55,
+   "output": [
+    "INR",
+    "platelets"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 177,
+   "category": "mixed_with_other_lab",
+   "text": "HbA1c 8.4% even though this morning's glucose was 101.",
+   "expected": [
+    "Glucose"
+   ],
+   "raw": "{\"thought\":\"HbA1c\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 18,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 178,
+   "category": "mixed_with_other_lab",
+   "text": "TSH normal, serum sodium 124.",
+   "expected": [
+    "Sodium"
+   ],
+   "raw": "{\"thought\": \"The text contains two medical metrics: TSH and serum sodium. TSH is normal, and serum sodium is 124.\", \"query\": [\"TSH\", \"Serum Sodium\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 47,
+   "output": [
+    "TSH",
+    "Serum Sodium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 179,
+   "category": "mixed_with_other_lab",
+   "text": "CRP 212 with leukocytes of 19.",
+   "expected": [
+    "White Blood Cells"
+   ],
+   "raw": "{\"thought\": \"The text contains two medical metrics: CRP and leukocytes. The values are 212 and 19, respectively.\", \"query\": []}",
+   "finish_reason": "stop",
+   "completion_tokens": 37,
+   "output": [],
+   "valid_json": true
+  },
+  {
+   "id": 180,
+   "category": "mixed_with_other_lab",
+   "text": "Bilirubin and ALT unremarkable; creatinine 1.0.",
+   "expected": [
+    "Creatinine"
+   ],
+   "raw": "{\"thought\": \"The text mentions Bilirubin, ALT, and creatinine. Bilirubin and ALT are unremarkable, and creatinine is 1.0.\", \"query\": [ \"Bilirubin\", \"ALT\", \"creatinine\" ]}",
+   "finish_reason": "stop",
+   "completion_tokens": 54,
+   "output": [
+    "Bilirubin",
+    "ALT",
+    "creatinine"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 181,
+   "category": "mixed_with_other_lab",
+   "text": "PTH is raised and so is the total calcium.",
+   "expected": [
+    "Calcium, Total"
+   ],
+   "raw": "{\"thought\": \"PTH\", \"query\": [\"total calcium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 17,
+   "output": [
+    "total calcium"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 182,
+   "category": "mixed_with_other_lab",
+   "text": "Lactate 6, anion gap 24, blood cultures taken.",
+   "expected": [
+    "Anion Gap"
+   ],
+   "raw": "{\"thought\": \"The text contains lactate and anion gap values. These are valid medical metrics.\", \"query\": [\"lactate\", \"anion gap\"] }",
+   "finish_reason": "stop",
+   "completion_tokens": 37,
+   "output": [
+    "lactate",
+    "anion gap"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 183,
+   "category": "mixed_with_other_lab",
+   "text": "MCV 118 with a B12 of 90.",
+   "expected": [
+    "MCV"
+   ],
+   "raw": "{\"thought\":\"The clinical text contains the medical metrics MCV and B12.\",\"query\": [\">{\\\"metric\\\":\\\"MCV\\\",\\\"value\\\":118},{\\\"metric\\\":\\\"B12\\\",\\\"value\\\":90}\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 50,
+   "output": [
+    ">{\"metric\":\"MCV\",\"value\":118},{\"metric\":\"B12\",\"value\":90}"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 184,
+   "category": "mixed_with_other_lab",
+   "text": "CK 48,000 and phosphate 7.7 after the crush injury.",
+   "expected": [
+    "Phosphate"
+   ],
+   "raw": "{\"thought\":\"CK 48,000 and phosphate 7.7\",\"query\": [\"CK\",\"phosphate\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 29,
+   "output": [
+    "CK",
+    "phosphate"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 185,
+   "category": "mixed_with_other_lab",
+   "text": "Lipase settled while BUN rose to 38.",
+   "expected": [
+    "Urea Nitrogen"
+   ],
+   "raw": "{\"thought\":\"Lipase settled, BUN rose to 38\",\"query\": [\"Lipase\", \"BUN\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 28,
+   "output": [
+    "Lipase",
+    "BUN"
+   ],
+   "valid_json": true
+  },
+  {
+   "id": 186,
+   "category": "mixed_with_other_lab",
+   "text": "BNP 2,300, magnesium 1.5, digoxin level awaited.",
+   "expected": [
+    "Magnesium"
+   ],
+   "raw": "{\"thought\":\"Extracted the following medical metrics from the text: BNP 2,300 and magnesium 1.5.\",\"query\": [\"BNP\", \"magnesium\"]}",
+   "finish_reason": "stop",
+   "completion_tokens": 41,
+   "output": [
+    "BNP",
+    "magnesium"
+   ],
+   "valid_json": true
+  }
+ ]
+}
