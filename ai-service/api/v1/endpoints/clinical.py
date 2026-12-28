@@ -1,4 +1,5 @@
 import logging
+import time
 import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
@@ -9,6 +10,9 @@ from app.services.cache_service import RedisCacheService
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
+
+# Raise the version when the prompt, model, or response fields change, so old entries are not served
+CACHE_PREFIX = "medical_rag:v2"
 
 
 @router.post("/analyze", response_model=AnalysisResponse, status_code=status.HTTP_200_OK)
@@ -22,6 +26,7 @@ async def analyze_clinical_text(
     Analyze unstructured clinical text using fine-tuned Gemma extraction and Dual-RAG retrieval.
     Includes distributed Redis rate limiting, deterministic query caching, and LangGraph workflow orchestration.
     """
+    started_at = time.monotonic()
     text = payload.clinical_text.strip()
     if not text:
         raise HTTPException(
@@ -41,7 +46,7 @@ async def analyze_clinical_text(
             detail="Too many requests. You are allowed to submit 5 requests per minute."
         )
 
-    cache_key = cache_service.generate_cache_key("medical_rag", text)
+    cache_key = cache_service.generate_cache_key(CACHE_PREFIX, text)
 
     # 1. Query Redis Cache
     cached_result = await cache_service.get_json(cache_key)
@@ -57,15 +62,17 @@ async def analyze_clinical_text(
         "retry_count": 0,
         "json_valid": False,
         "is_correction": False,
-        "db_pool": db_pool
+        "db_pool": db_pool,
+        "started_at": started_at,
+        "correlation_id": correlation_id
     }
 
     result = await agent_app.ainvoke(inputs)
     final_analysis = result["final_analysis"]
     final_analysis["cached"] = False
 
-    # 3. Populate cache on successful metric detection (1-hour TTL)
-    if final_analysis.get("detected_metrics_count", 0) > 0:
+    # 3. Cache complete results only (1-hour TTL), so a missing summary is retried next time
+    if final_analysis.get("summary_available"):
         await cache_service.set_json(cache_key, final_analysis, ttl=3600)
 
     return final_analysis

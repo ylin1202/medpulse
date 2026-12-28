@@ -18,9 +18,11 @@ class FactCheckItem(BaseModel):
     source: str = "PUBHEALTH Dataset"              # Default evidence source repository
     claim_url: Optional[str] = None
     score: Optional[float] = None
+    summary_available: bool = False                # False: explanation is the database text, not an AI summary
 
 
 class FactCheckResponse(BaseModel):
     """Response payload schema for fact-check search results."""
     status: str
     data: List[FactCheckItem]
+    cached: bool = False

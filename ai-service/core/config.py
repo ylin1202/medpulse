@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     LLM_MODEL_FILE: str = Field(default="gemma-3-4b-it.Q4_K_M.gguf", alias="LLM_MODEL_FILE")
     EMBEDDING_MODEL_NAME: str = "all-MiniLM-L6-v2"
 
+    # Gemini models for summaries. The fallback should have its own quota; empty disables it.
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_FALLBACK_MODEL: str = "gemini-3.6-flash"
+
     # PostgreSQL Database Configuration
     DB_USER: str = Field(default="postgres", alias="DB_USER")
     DB_PASSWORD: str = Field(default="", alias="DB_PASSWORD")

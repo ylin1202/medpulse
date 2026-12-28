@@ -23,6 +23,7 @@ class AnalysisResponse(BaseModel):
     status: str
     detected_metrics_count: int
     clinical_synthesis: Optional[str] = ""
+    summary_available: bool = False   # False: clinical_synthesis is empty or explains why there is no summary
     metrics_reference: Dict[str, MetricReference]
     total_attempts_used: int
     cached: Optional[bool] = False

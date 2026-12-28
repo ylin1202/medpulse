@@ -2,11 +2,14 @@ import asyncio
 import inspect
 import logging
 import os
+from typing import Optional
+
 import asyncpg
 from google import genai
 from sentence_transformers import SentenceTransformer
 
 from app.core.config import settings
+from app.services.gemini_service import SUMMARY_UNAVAILABLE, generate_summary
 
 logger = logging.getLogger(__name__)
 
@@ -74,11 +77,8 @@ class FactCheckRAGService:
             self.gemini_client = None
             logger.warning("[Startup] GEMINI_API_KEY is empty or not configured!")
 
-    async def _generate_rag_summary(self, user_query: str, matched_data: dict, correlation_id: str) -> str:
-        """Generation Stage: Synthesize fact-check context using Gemini with automated retries."""
-        if not self.gemini_client:
-            return matched_data.get("explanation", "")
-
+    async def _generate_rag_summary(self, user_query: str, matched_data: dict, correlation_id: str) -> Optional[str]:
+        """Generation Stage: Synthesize fact-check context using Gemini. Returns None if unavailable."""
         prompt = inspect.cleandoc(f"""
         You are a professional medical fact-checking assistant. Answer the user query clearly and accurately based strictly on the retrieved medical fact-check data.
 
@@ -97,27 +97,7 @@ class FactCheckRAGService:
         3. Keep the response concise and objective (around 100-150 words).
         """)
 
-        candidate_models = ["gemini-3.6-flash", "gemini-3.5-flash"]
-
-        for model_name in candidate_models:
-            for attempt in range(2):
-                try:
-                    response = await asyncio.to_thread(
-                        lambda m=model_name: self.gemini_client.models.generate_content(
-                            model=m,
-                            contents=prompt
-                        )
-                    )
-                    if response.text:
-                        logger.info(f"[{correlation_id}] Successfully generated summary using {model_name}.")
-                        return response.text.strip()
-                except Exception as e:
-                    logger.warning(f"[{correlation_id}] Model {model_name} attempt {attempt + 1} failed: {e}")
-                    if "503" in str(e):
-                        await asyncio.sleep(0.5 * (attempt + 1))
-
-        logger.error(f"[{correlation_id}] All Gemini models failed. Falling back to DB explanation.")
-        return matched_data.get("explanation", "")
+        return await generate_summary(self.gemini_client, prompt, correlation_id)
 
     async def search(
         self, user_query: str, db_pool: asyncpg.Pool, top_k: int = 1, correlation_id: str = "UNKNOWN"
@@ -152,11 +132,13 @@ class FactCheckRAGService:
             row_dict = dict(row)
 
             # 2. Generation (Grounded Synthesis)
-            rag_explanation = await self._generate_rag_summary(user_query, row_dict, correlation_id)
+            ai_summary = await self._generate_rag_summary(user_query, row_dict, correlation_id)
 
             # 3. Extract ground-truth literature context from database
             raw_db_text = (row_dict.get("explanation") or row_dict.get("main_text") or "").strip()
-            
+            rag_explanation = ai_summary or f"{SUMMARY_UNAVAILABLE}\n\n{raw_db_text}"
+            summary_source = ai_summary or raw_db_text
+
             # Prioritize sources metadata column
             raw_sources = (row_dict.get("sources") or row_dict.get("claim_url") or "").strip()
 
@@ -168,13 +150,14 @@ class FactCheckRAGService:
                     "matched_claim": row_dict.get("claim", ""),
                     "claim": row_dict.get("claim", ""),
                     "verdict": str(row_dict.get("label", "UNVERIFIED")).upper(),
-                    "explanation": rag_explanation,                    # AI-synthesized explanation for modal preview
+                    "explanation": rag_explanation,                    # AI summary, or the database text with a notice
                     "original_explanation": raw_db_text,               # PUBHEALTH literature source text for details view
-                    "summary": rag_explanation[:150] + "..." if len(rag_explanation) > 150 else rag_explanation,
+                    "summary": summary_source[:150] + "..." if len(summary_source) > 150 else summary_source,
                     "claim_url": raw_sources,                          # Full source reference URL
                     "source": raw_sources,                             # Evidence source
                     "sources": raw_sources,
                     "score": score,
+                    "summary_available": ai_summary is not None,
                 }]
             }
         

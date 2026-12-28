@@ -1,5 +1,4 @@
 import asyncio
-import inspect
 import json
 import os
 import re
@@ -8,7 +7,6 @@ from typing import Any, Dict, List, Optional, TypedDict
 
 import asyncpg
 from google import genai
-from google.genai.errors import APIError, ClientError
 from langgraph.graph import END, START, StateGraph
 from llama_cpp import Llama, LlamaGrammar
 from sentence_transformers import SentenceTransformer
@@ -21,9 +19,15 @@ from app.agent.database import (
 from app.agent.grammar import JSON_GRAMMAR
 from app.agent.guardrail import is_potential_injection
 from app.agent.metric_aliases import canonical_metric
-from app.agent.prompts import build_extraction_prompt
+from app.agent.prompts import build_extraction_prompt, build_synthesis_prompt
 from app.core.config import settings
 from app.core.logging import logger
+from app.services.gemini_service import (
+    GEMINI_BUDGET_SECONDS,
+    REQUEST_DEADLINE_SECONDS,
+    SUMMARY_UNAVAILABLE,
+    generate_summary,
+)
 
 
 # 1. Model Loading and Gemini Client Initialization
@@ -62,7 +66,10 @@ class AgentState(TypedDict, total=False):
     retry_count: int               # Number of self-correction attempts
     json_valid: bool               # Flag indicating whether output conforms to JSON schema
     is_correction: bool            # Flag indicating whether state machine is in self-correction loop
+    summary_available: bool        # False when Gemini produced no summary
     db_pool: Optional[Any]         # AsyncPG connection pool instance
+    started_at: float              # time.monotonic() at the start of the request
+    correlation_id: str            # Request ID for log tracing
 
 
 async def guardrail_node(state: AgentState) -> Dict[str, Any]:
@@ -232,66 +239,36 @@ async def query_database_node(state: AgentState) -> Dict[str, Any]:
 
 async def clinical_synthesis_node(state: AgentState) -> Dict[str, Any]:
     """
-    Perform Context Augmentation and LLM Generation via Gemini
-    with automated model fallback on rate limits (HTTP 429).
+    Perform Context Augmentation and LLM Generation via Gemini.
+    If no summary can be generated, the retrieved metrics are still returned.
     """
     logger.info("[Node 3] Performing RAG Augmentation & Generation (Gemini Clinical Synthesis)...")
     clinical_text = state.get("clinical_text", "").strip()
     rag_data = state.get("rag_data", {})
     
-    if not rag_data or not gemini_client:
-        logger.info("[Node 3] No retrieved metrics or Gemini client not ready. Skipping clinical generation.")
-        return {"clinical_synthesis": ""}
+    if not rag_data:
+        logger.info("[Node 3] No retrieved metrics. Skipping clinical generation.")
+        return {"clinical_synthesis": "", "summary_available": False}
 
     # 1. Augmentation (assemble grounded reference context)
     metrics_benchmarks = []
     for name, info in rag_data.items():
         ref_range = f"{info.get('lower', 'N/A')} - {info.get('upper', 'N/A')} {info.get('unit', '')}"
-        desc = info.get('definition', '')[:120]
-        metrics_benchmarks.append(f"- {name}: Normal Range ({ref_range}), Clinical Role: {desc}")
-    
-    context_str = "\n".join(metrics_benchmarks)
+        desc = (info.get('definition') or '')[:120]
+        metrics_benchmarks.append(f"- {name}: Reference Range ({ref_range}), Role: {desc}")
 
-    prompt = inspect.cleandoc(f"""
-    You are an expert clinical decision support assistant. Explain why the following lab tests were ordered for this specific clinical case and provide concise diagnostic insights.
-
-    ### CLINICAL CASE / NOTE:
-    "{clinical_text}"
-
-    ### RETRIEVED LAB BENCHMARKS & CONTEXT:
-    {context_str}
-
-    ### REQUIREMENTS:
-    1. Explain the clinical correlation between the patient's symptoms (e.g. fever, acute presentation) and these specific lab metrics.
-    2. Briefly mention key risks or what abnormal findings would indicate in this context.
-    3. Keep the tone concise, objective, and professional (around 80-120 words).
-    4. Strictly provide educational and physiological context only. Do NOT provide a personal diagnosis, clinical prescription, or definitive medical conclusion.
-    """)
-
-    # 2. Generation (call Gemini API with fallback cascade on quota limits)
-    candidate_models = ["gemini-3.6-flash", "gemini-3.5-flash"]
-    synthesis_result = ""
-
-    for model_name in candidate_models:
-        try:
-            response = await asyncio.to_thread(
-                lambda m=model_name: gemini_client.models.generate_content(
-                    model=m,
-                    contents=prompt
-                )
-            )
-            if response and response.text:
-                synthesis_result = response.text.strip()
-                logger.info("[Node 3] Successfully generated synthesis with %s.", model_name)
-                break
-        except (ClientError, APIError) as e:
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                logger.warning("[Node 3] Model %s quota exhausted (429). Retrying next model...", model_name)
-                continue
-        except Exception as e:
-            logger.error("[Node 3] Synthesis failed on %s: %s", model_name, e, exc_info=True)
-
-    return {"clinical_synthesis": synthesis_result}
+    # 2. Generation, limited to what is left of the request deadline
+    elapsed = time.monotonic() - state.get("started_at", time.monotonic())
+    synthesis = await generate_summary(
+        gemini_client,
+        build_synthesis_prompt(clinical_text, "\n".join(metrics_benchmarks)),
+        correlation_id=state.get("correlation_id", "UNKNOWN"),
+        budget=min(GEMINI_BUDGET_SECONDS, REQUEST_DEADLINE_SECONDS - elapsed),
+    )
+    return {
+        "clinical_synthesis": synthesis or SUMMARY_UNAVAILABLE,
+        "summary_available": synthesis is not None,
+    }
 
 
 def analyze_and_compare_node(state: AgentState) -> Dict[str, Any]:
@@ -307,6 +284,7 @@ def analyze_and_compare_node(state: AgentState) -> Dict[str, Any]:
         "status": status_str,
         "detected_metrics_count": len(rag_data),
         "clinical_synthesis": synthesis,  # Grounded clinical interpretation
+        "summary_available": state.get("summary_available", False),
         "metrics_reference": rag_data,
         "total_attempts_used": 0 if retry_count == 99 else retry_count
     }

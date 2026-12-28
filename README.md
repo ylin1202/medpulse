@@ -8,8 +8,8 @@ MedPulse is a full-stack educational prototype for lab-metric lookup and health 
 * **Constrained Decoding with Gemma-3**: Gemma-3-4b-it is fine-tuned with LoRA, quantized to GGUF (Q4_K_M), and constrained by a llama.cpp JSON grammar. Output that reaches the token limit can still be incomplete, so it is parsed defensively.
 * **Two-Tier Lab Metric Retrieval**: Known aliases (e.g., WBC, K+) are mapped to 20 canonical metrics and matched exactly in SQL. Anything left goes to hybrid search: pgvector and PostgreSQL full-text results are ranked with Reciprocal Rank Fusion (RRF) and accepted only at a cosine similarity of at least 0.50.
 * **Hybrid Fact-Checking**: Searches 12,278 PUBHEALTH claims with all-MiniLM-L6-v2 embeddings (pgvector, IVFFlat index) and full-text search, fused with RRF and filtered at a cosine similarity of at least 0.45. Gemini then summarizes the matched record.
-* **Educational-Use Prompting**: The clinical synthesis prompt tells Gemini not to give diagnoses, prescriptions, or definitive conclusions. This is an instruction to the model, not a guarantee about its output.
-* **Redis Caching**: FastAPI caches successful analyses for 1 hour under a SHA-256 key of the exact input text; Flask uses a 10-minute cache-aside layer for drugs, pharmacies, and fact-checks. A cache failure falls through to the database. Verification codes still require Redis.
+* **Educational-Use Prompting**: The synthesis prompt asks Gemini to describe values against the reference range in general terms and not to attribute a disease to the patient. This is an instruction to the model, not a guarantee about its output.
+* **Redis Caching**: FastAPI caches `/analyze` results for 1 hour and `/factcheck` results for 24 hours, keyed by a SHA-256 hash of the input. Results without an AI summary are never cached. Flask uses a 10-minute cache-aside layer for drugs, pharmacies, and fact-checks. A cache failure falls through to the database. Verification codes still require Redis.
 * **Rate Limiting & JWT Revocation**: Per-IP limits backed by Redis cover verification codes (3 req/min), login and registration (5 req/min), and AI analysis (5 req/min). Logout stores the token ID (JTI) in a Redis blacklist.
 * **OpenFDA Drug Monographs & User Bookmarks**: Integrates the OpenFDA drug database, modularly rendering clinical monograph cards, and maintains a personal bookmark list via PostgreSQL foreign keys and an `ON CONFLICT` idempotency mechanism.
 * **Pharmacy Map**: Shows pharmacies in Google Maps with native marker clustering, a county/city selector, and NHI-contract status on each marker.
@@ -57,9 +57,10 @@ MedPulse is a full-stack educational prototype for lab-metric lookup and health 
                  |     +----------------------+                        |                |
                  |     |    Redis 7 Cache     |<-----------------------+                |
                  |     |----------------------|                                         |
-                 |     | • medical_rag:<hash> | • verify:<email> (OTP)                  |
+                 |     | • medical_rag:v2:*   | • verify:<email> (OTP)                  |
                  |     | • rate_limit:analyze | • blacklist:<jti> (Revoke)              |
-                 |     | • cache:drugs:*      | • cache:pharmacies:*                    |
+                 |     | • factcheck:v1:*     | • cache:pharmacies:*                    |
+                 |     | • cache:drugs:*      | • cache:fact_checks:*                   |
                  |     +----------------------+                                         |
                  |                                                                      |
                  v                                                                      v
@@ -116,14 +117,26 @@ A result missing from one list gets no score from that list. RRF is used only fo
 
 Each PUBHEALTH claim is one row, embedded from the claim text only. A query runs against the IVFFlat index (`<=>` cosine distance, `probes = 10`) and a weighted full-text column covering the claim and explanation. The top 20 of each are fused with RRF, and only claims with a cosine similarity of at least 0.45 are returned.
 
-The match is passed to Gemini with a two-model fallback (gemini-3.6-flash → gemini-3.5-flash) that moves on when a call fails. The prompt asks for about 100–150 words. If both models fail, the original PUBHEALTH explanation is returned.
+The match is passed to Gemini, which is asked for about 100–150 words. If no summary can be generated, the original PUBHEALTH explanation is returned with a notice.
+
+### Gemini Models, Timeouts & Free-Tier Limits
+
+The primary model is `gemini-3.5-flash-lite` and the fallback is `gemini-3.6-flash`, set by `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL`. Each is called at most once per request, with minimal thinking. The primary gets up to 15 seconds and both together up to 40, or less if a 50-second request deadline is closer. This keeps responses under the app's 60-second timeout unless the local Gemma model itself is backed up.
+
+If both fail (timeout, 429, 503), the response still contains the retrieved metrics or fact-check, `summary_available` is `false`, and the text says that the summary is temporarily unavailable.
+
+* **Daily quota**: On the free tier, the API reported a limit of 20 requests per day for `gemini-3.6-flash` (December 2026). Google does not publish the number for `gemini-3.5-flash-lite`; check your project in [AI Studio](https://aistudio.google.com/rate-limit). Quotas are per project and model, and reset at midnight Pacific time.
+* **Latency**: Measured in December 2026 with a few requests each, `gemini-3.6-flash` took 15–59 seconds, nearly all of it waiting for the first token, even with thinking off. `gemini-3.5-flash-lite` usually took 1–2 seconds (slowest: 9.8), and one of 10 requests failed with a 503.
+* **Privacy**: Google states that free-tier content is used to improve its products. Do not submit real patient data.
 
 ### Safety Prompting & Injection Check
 
-The clinical synthesis prompt contains this constraint:
+The clinical synthesis prompt contains these constraints:
 
 ```
-4. Strictly provide educational and physiological context only. Do NOT provide a personal diagnosis, clinical prescription, or definitive medical conclusion.
+2. Describe what such values can mean in general, for example "Values below the reference range can be associated with ...". [...]
+3. Never say or imply that this patient has, probably has, or is at risk of a disease or condition. [...]
+4. Do not recommend treatment, medication, or further tests.
 ```
 
 This reduces the risk of diagnostic or prescriptive answers but does not rule them out.
@@ -179,9 +192,12 @@ This reduces the risk of diagnostic or prescriptive answers but does not rule th
 │   ├── services/                         # Domain services
 │   │   ├── __init__.py
 │   │   ├── cache_service.py              # Redis SHA-256 caching & fixed-window rate limiting
-│   │   └── factcheck_service.py          # Hybrid retrieval & Gemini fact-check generation
+│   │   ├── factcheck_service.py          # Hybrid retrieval & fact-check prompt
+│   │   └── gemini_service.py             # Gemini calls: time budget & fallback model
 │   ├── test/                             # Service test modules
 │   │   ├── test_api.py                   # Manual API walkthrough against a running service
+│   │   ├── test_endpoints.py             # API tests with fake Gemini, Redis & PostgreSQL
+│   │   ├── test_gemini_service.py        # Timeout, quota & fallback tests (no real API calls)
 │   │   ├── test_guardrail.py             # Prompt-injection unit tests
 │   │   └── test_metric_aliases.py        # Alias table unit tests
 │   ├── .dockerignore
@@ -336,6 +352,13 @@ docker compose up -d --build
 
 ```
 cd ai-service && python -m pytest test/test_guardrail.py test/test_metric_aliases.py
+```
+
+The API and Gemini tests need the service image. They use fakes, so no database, Redis, or API key is required:
+
+```
+docker compose run --rm --no-deps -e GEMINI_API_KEY= -v "$PWD/ai-service:/app" ai-service \
+  sh -c "pip install -q pytest && python -m pytest test/test_gemini_service.py test/test_endpoints.py"
 ```
 
 ## Protocols & API Reference

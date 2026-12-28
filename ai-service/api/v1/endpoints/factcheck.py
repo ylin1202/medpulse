@@ -2,18 +2,25 @@ import logging
 import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
-from app.api.deps import get_db_pool
+from app.api.deps import get_cache_service, get_db_pool
 from app.schemas.factcheck import FactCheckItem, FactCheckRequest, FactCheckResponse
+from app.services.cache_service import RedisCacheService
 from app.services.factcheck_service import factcheck_service
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
+
+# Verdicts are static, so summaries stay valid until the data, model, or prompt changes
+FACTCHECK_CACHE_TTL = 86400
+# Raise the version when the prompt, model, or response fields change, so old entries are not served
+CACHE_PREFIX = "factcheck:v1"
 
 
 @router.post("/factcheck", response_model=FactCheckResponse, status_code=status.HTTP_200_OK)
 async def factcheck_endpoint(
     payload: FactCheckRequest, 
     request: Request,
+    cache_service: RedisCacheService = Depends(get_cache_service),
     db_pool: asyncpg.Pool = Depends(get_db_pool)
 ):
     """
@@ -28,6 +35,13 @@ async def factcheck_endpoint(
         )
 
     correlation_id = getattr(request.state, "correlation_id", "UNKNOWN")
+    # Same question with different case or spacing shares one cache entry
+    cache_key = cache_service.generate_cache_key(CACHE_PREFIX, " ".join(user_query.lower().split()))
+    cached_item = await cache_service.get_json(cache_key)
+    if cached_item:
+        logger.info(f"[{correlation_id}] [Redis Cache HIT] Fact-check resolved via cache.")
+        return FactCheckResponse(status="success", data=[cached_item], cached=True)
+
     logger.info(f"[{correlation_id}] Executing pgvector factcheck for query: '{user_query}'")
     
     result = await factcheck_service.search(user_query, db_pool, correlation_id=correlation_id)
@@ -52,8 +66,13 @@ async def factcheck_endpoint(
         original_explanation=item_dict.get("original_explanation"),    # Ground-truth database source text
         source=item_dict.get("source") or "PUBHEALTH Dataset",
         claim_url=item_dict.get("claim_url", ""),
-        score=item_dict.get("score")
+        score=item_dict.get("score"),
+        summary_available=item_dict.get("summary_available", False)
     )
+
+    # Never cache a result without a summary, so the next request tries again
+    if formatted_item.summary_available:
+        await cache_service.set_json(cache_key, formatted_item.model_dump(), ttl=FACTCHECK_CACHE_TTL)
 
     # Output resolved claim payload to container stdout / logging stream
     logger.info(
