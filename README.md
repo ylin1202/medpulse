@@ -317,7 +317,7 @@ cp medpulse-flask/.env.example medpulse-flask/.env
 cp medpulse_flutter/.env.example medpulse_flutter/.env
 ```
 
-Fill in the database user, `SECRET_KEY`, `JWT_SECRET_KEY`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `GEMINI_API_KEY`. The Flutter map also needs a Google Maps SDK key in the native iOS or Android project; it is not read from `.env`.
+Fill in the database user, `SECRET_KEY`, `JWT_SECRET_KEY`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `GEMINI_API_KEY`. For the iOS map, copy `medpulse_flutter/ios/Flutter/Secrets.xcconfig.example` to `Secrets.xcconfig` in the same folder and set `GOOGLE_MAPS_API_KEY`. The Android project has no Maps key configured.
 
 **2. Create the database and import data**
 
