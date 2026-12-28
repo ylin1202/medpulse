@@ -411,7 +411,7 @@ These are small offline tests, not clinical validation. **All test items were wr
 
 ### Gemma lab-metric extraction
 
-186 short notes, fixed before the v2 training data was written. All runs use the same Q4_K_M quantization, prompt, JSON grammar, and 256-token limit at temperature 0. "Base + names" lists the 20 metric names in the prompt. v1 and v2 are the two fine-tuned models.
+186 short notes, fixed before the v2 training data was written. All runs use the same Q4_K_M quantization, prompt, JSON grammar, and 256-token limit at temperature 0. "Base + names" lists the 20 metric names in the prompt. v1 and v2 are the two fine-tuned models. The service uses v2.
 
 | Scoring | Model | Precision | Recall | F1 | Exact match |
 |---|---|---|---|---|---|

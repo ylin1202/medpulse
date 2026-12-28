@@ -12,7 +12,7 @@ class Settings(BaseSettings):
 
     # LLM & Embedding Model Configuration
     MODEL_PATH: str | None = None
-    LLM_MODEL_FILE: str = Field(default="gemma-3-4b-it.Q4_K_M.gguf", alias="LLM_MODEL_FILE")
+    LLM_MODEL_FILE: str = Field(default="medpulse-gemma3-lab-extractor-v2.Q4_K_M.gguf", alias="LLM_MODEL_FILE")
     EMBEDDING_MODEL_NAME: str = "all-MiniLM-L6-v2"
 
     # Gemini models for summaries. The fallback should have its own quota; empty disables it.
