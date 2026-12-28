@@ -1,30 +1,30 @@
 # MedPulse
 
-This project is a full-stack Clinical Decision Support System and multi-modal medical health information retrieval platform. The system uses a modern distributed microservices architecture: a Flutter frontend, and a dual-core backend consisting of FastAPI (a LangGraph + Gemma-3 + Gemini dual-RAG inference engine) and Flask (core business logic, JWT authentication, and the drug/pharmacy data gateway), combined with PostgreSQL (pgvector vector database) and Redis for distributed caching and state management. It natively implements constrained JSON decoding on a locally fine-tuned Gemma model, dense + sparse dual-path retrieval with Reciprocal Rank Fusion (RRF Hybrid Search), semantic fact-checking retrieval over the PUBHEALTH dataset, card-based rendering of OpenFDA drug monographs, native marker clustering for Taiwan-wide NHI-contracted pharmacies, and strict medical-education and physiological safety guardrails (negative constraints) at the generation layer.
+MedPulse is a full-stack educational prototype for lab-metric lookup and health fact-checking. A Flutter app talks to two backends: FastAPI (a LangGraph pipeline with a locally fine-tuned Gemma-3 model, PostgreSQL retrieval, and Gemini summaries) and Flask (authentication, drug and pharmacy data, bookmarks). PostgreSQL with pgvector stores the data, and Redis handles caching, rate limits, and token revocation. It is not a medical device and has not been clinically validated.
 
 ## Highlights
 
-* **LangGraph Agentic State Machine**: Orchestrates a multi-node state machine with LangGraph, featuring built-in adversarial prompt-injection regex filtering, fine-tuned entity extraction, an automatic retry self-correction reflection loop, and RAG summary generation.
-* **Constrained Decoding with Gemma-3**: Fine-tunes Gemma-3 and produces a GGUF-quantized model, using llama_cpp's JSON Grammar (LlamaGrammar) to force structured JSON output, eliminating structural parsing failures and format hallucination.
-* **Two-Tier Lab Benchmark Retrieval & RRF Fusion**: The first tier performs exact SQL batch matching against standard reference values; unmatched items automatically trigger a second tier of dense cosine similarity + sparse full-text search, with semantic completion and non-medical noise filtering via Reciprocal Rank Fusion (RRF, threshold 0.0163).
-* **Semantic Fact-Checking via pgvector**: Based on the all-MiniLM-L6-v2 embedding model and PostgreSQL pgvector (IVFFlat / HNSW indexes), performs vector similarity retrieval over the PUBHEALTH medical fact-checking database, with Gemini generating objective fact-check summaries.
-* **Strict CDSS Compliance & Safety Guardrails**: Injects negative constraints into prompt engineering, strictly limiting the system to discussing theoretical/physiological context only, avoiding any illegal diagnosis or prescription-related disputes.
-* **Multi-Tier Redis Caching & Resilience**: FastAPI uses SHA-256 deterministic hash inference caching (TTL: 1hr); Flask uses a 10-minute pass-through cache; all cache operations implement a safe fallback mechanism to prevent cache failures from blocking the main flow.
-* **Distributed IP Rate Limiting & JWT Revocation**: Combines Flask-Limiter with atomic Redis counters to implement email verification code anti-abuse (3 req/min), login brute-force protection (5 req/min), and AI analysis rate limiting (5 req/min), with real-time token revocation via a Redis JTI blacklist.
+* **LangGraph State Machine**: Orchestrates a regex-based prompt-injection check, entity extraction with the fine-tuned model, one retry when the output is invalid, retrieval, and Gemini summary generation.
+* **Constrained Decoding with Gemma-3**: Gemma-3-4b-it is fine-tuned with LoRA, quantized to GGUF (Q4_K_M), and constrained by a llama.cpp JSON grammar. Output that reaches the token limit can still be incomplete, so it is parsed defensively.
+* **Two-Tier Lab Metric Retrieval**: Known aliases (e.g., WBC, K+) are mapped to 20 canonical metrics and matched exactly in SQL. Anything left goes to hybrid search: pgvector and PostgreSQL full-text results are ranked with Reciprocal Rank Fusion (RRF) and accepted only at a cosine similarity of at least 0.50.
+* **Hybrid Fact-Checking**: Searches 12,278 PUBHEALTH claims with all-MiniLM-L6-v2 embeddings (pgvector, IVFFlat index) and full-text search, fused with RRF and filtered at a cosine similarity of at least 0.45. Gemini then summarizes the matched record.
+* **Educational-Use Prompting**: The clinical synthesis prompt tells Gemini not to give diagnoses, prescriptions, or definitive conclusions. This is an instruction to the model, not a guarantee about its output.
+* **Redis Caching**: FastAPI caches successful analyses for 1 hour under a SHA-256 key of the exact input text; Flask uses a 10-minute cache-aside layer for drugs, pharmacies, and fact-checks. A cache failure falls through to the database. Verification codes still require Redis.
+* **Rate Limiting & JWT Revocation**: Per-IP limits backed by Redis cover verification codes (3 req/min), login and registration (5 req/min), and AI analysis (5 req/min). Logout stores the token ID (JTI) in a Redis blacklist.
 * **OpenFDA Drug Monographs & User Bookmarks**: Integrates the OpenFDA drug database, modularly rendering clinical monograph cards, and maintains a personal bookmark list via PostgreSQL foreign keys and an `ON CONFLICT` idempotency mechanism.
-* **Geospatial Pharmacy Locator & Marker Clustering**: Integrates native Google Maps marker clustering, supporting fast switching across Taiwan's counties/cities and real-time visual filtering of NHI-contracted pharmacies.
-* **Dockerized Microservices**: A fully containerized architecture orchestrating the FastAPI AI inference service, the Flask business API, PostgreSQL (pgvector/PostGIS), and Redis.
+* **Pharmacy Map**: Shows pharmacies in Google Maps with native marker clustering, a county/city selector, and NHI-contract status on each marker.
+* **Docker Compose**: Runs the FastAPI service, the Flask API, and Redis. PostgreSQL runs separately.
 
 ## Tech Stack
 
 | Layer | Technology | Purpose |
 |-------|------------|---------|
 | **Frontend** | Flutter (Dart) · google_maps_flutter | Cross-platform client app, map marker clustering, and Markdown medical content rendering |
-| **AI & RAG Engine** | FastAPI (Python) · LangGraph · llama.cpp | Clinical state machine orchestration, Gemma fine-tuned inference, and dual-RAG pipeline |
-| **LLM & Embeddings** | Gemma 3 · all-MiniLM-L6-v2 · Google Gemini | Clinical entity extraction, semantic vectorization, and CDSS medical summary generation |
+| **AI & RAG Engine** | FastAPI (Python) · LangGraph · llama.cpp | State machine orchestration, fine-tuned Gemma inference, and retrieval |
+| **LLM & Embeddings** | Gemma 3 · all-MiniLM-L6-v2 · Google Gemini | Lab-metric extraction, embeddings, and summary generation |
 | **Core API Gateway** | Flask · Flask-JWT-Extended · Flask-Mail | User authentication (Email OTP / JWT), drug search, and bookmark management |
-| **Database & Vector** | PostgreSQL (pgvector / PostGIS) | Lab metric benchmark database, PUBHEALTH vector table, and pharmacy spatial data |
-| **Cache & Limiter** | Redis | Semantic inference caching, verification code storage, JWT revocation blacklist, and IP rate limiting |
+| **Database & Vector** | PostgreSQL (pgvector, pg_trgm) | Lab metric reference data, PUBHEALTH claims with vectors, and pharmacy coordinates |
+| **Cache & Limiter** | Redis | Exact-match response caching, verification code storage, JWT revocation blacklist, and IP rate limiting |
 | **Deployment** | Docker · Docker Compose | Multi-container microservice orchestration and environment isolation |
 
 ## System Architecture
@@ -48,7 +48,7 @@ This project is a full-stack Clinical Decision Support System and multi-modal me
         |----------------------------------|                  |----------------------------------|
         | • POST /api/v1/analyze           |                  | • /api/v1/auth (OTP, JWT, JTI)   |
         | • POST /api/v1/factcheck         |                  | • /api/v1/drugs (OpenFDA & Mono) |
-        | • Middleware (Correlation ID)    |                  | • /api/v1/pharmacies (GeoSpatial)|
+        | • Middleware (Correlation ID)    |                  | • /api/v1/pharmacies (By City)   |
         | • LangGraph State Machine        |                  | • /api/v1/favorites (Bookmarks)  |
         +--------+----------------+--------+                  +--------+----------------+--------+
                  |                |                                    |                |
@@ -67,7 +67,7 @@ This project is a full-stack Clinical Decision Support System and multi-modal me
         |                  PostgreSQL Database (asyncpg [AI] / psycopg2 Pool [Flask])           |
         |---------------------------------------------------------------------------------------|
         | • medical_metrics (MIMIC-IV Reference Ranges, Units & Definitions)                    |
-        | • factcheck_vectors (PUBHEALTH Claims, Embeddings, IVFFlat / HNSW Index)              |
+        | • factcheck_vectors (PUBHEALTH Claims, Embeddings, IVFFlat + Full-Text Index)         |
         | • drugs & user_favorites (OpenFDA Package Inserts, User Bookmarks with FK Cascades)   |
         | • pharmacies & users (Spatial Coordinates, Password Hashes & Verification Status)     |
         +---------------------------------------------------------------------------------------+
@@ -96,37 +96,39 @@ POST /api/v1/auth/register                       Calculate Remaining Token Lifes
 
 ## Core Engineering Highlights
 
-### LangGraph Adaptive State Machine & Constrained Decoding
+### LangGraph State Machine & Constrained Decoding
 
-**Grammar-constrained decoding**: Pre-compiles a JSON Schema via `llama_cpp.LlamaGrammar`, and uses Gemma-3 — fine-tuned on 1,200 samples — to constrain token generation so it can only produce output matching the compiled grammar tree, completely eliminating JSON parsing failures.
+**Grammar-constrained decoding**: A JSON Schema is compiled once with `llama_cpp.LlamaGrammar`, so Gemma-3 (fine-tuned on 1,200 synthetic samples) can only emit tokens that fit it. In the evaluation below, 1 of 190 outputs was still unparseable because it hit the token limit.
 
-**Self-correction reflection loop**: If the extracted output format is abnormal, a LangGraph conditional edge automatically routes the state back to Node 1 for a retry, adjusting the temperature (0.1 → 0.3) on retry to explore the correct decision boundary.
+**Retry loop**: If the output cannot be parsed, a LangGraph conditional edge routes the state back to the extraction node once, raising the temperature from 0.1 to 0.3.
 
-### Two-Tier RAG Retrieval & RRF Fusion
+### Two-Tier Lab Metric Retrieval
 
-**Tier 1 (Exact Batch Match)**: Uses normalization and stemming/de-pluralization for term matching, retrieving standard reference values and definitions in a single SQL batch query via `ANY($1::text[])`, avoiding N+1 query bottlenecks.
+**Tier 1 (Alias + Exact Match)**: Extracted names are mapped through a case-insensitive alias table (`agent/metric_synonyms.json`), then lowercased and stripped of a trailing "s". A single SQL query with `ANY($1::text[])` fetches all reference ranges, avoiding N+1 queries.
 
-**Tier 2 (Hybrid Search Fallback + RRF)**: For unmatched items, generates dense vectors via SentenceTransformer and combines them with PostgreSQL full-text search (`ts_rank_cd`) using Reciprocal Rank Fusion:
+**Tier 2 (Hybrid Search Fallback + RRF)**: For unmatched items, the service generates dense vectors with SentenceTransformer and combines them with PostgreSQL full-text search (`ts_rank_cd`) using Reciprocal Rank Fusion:
 
 $$\text{RRF Score} = \frac{1}{60 + \text{Dense Rank}} + \frac{1}{60 + \text{Sparse Rank}}$$
 
-A threshold of RRF ≥ 0.0163 is set to automatically filter out non-medical noise (e.g., vehicle voltage readings, unrelated terms).
+A result missing from one list gets no score from that list. RRF is used only for ranking: the dense top hit always scores at least 1/61, however irrelevant it is, so RRF cannot filter noise. A match is accepted only if its cosine similarity is at least 0.50, chosen to favor precision over recall.
 
-### PUBHEALTH Semantic Fact-Checking & Dual-Model Fallback
+### PUBHEALTH Hybrid Fact-Checking & Dual-Model Fallback
 
-Based on pgvector's `<=>` cosine distance operator and IVFFlat / HNSW indexes, supports real-time semantic fact-checking.
+Each PUBHEALTH claim is one row, embedded from the claim text only. A query runs against the IVFFlat index (`<=>` cosine distance, `probes = 10`) and a weighted full-text column covering the claim and explanation. The top 20 of each are fused with RRF, and only claims with a cosine similarity of at least 0.45 are returned.
 
-Retrieval results are passed into a Gemini dual-model fallback pipeline (gemini-3.6-flash → gemini-3.5-flash), which automatically switches and retries when quota limits (HTTP 429) are hit, dynamically generating a 100–150 word objective fact-check rationale.
+The match is passed to Gemini with a two-model fallback (gemini-3.6-flash → gemini-3.5-flash) that moves on when a call fails. The prompt asks for about 100–150 words. If both models fail, the original PUBHEALTH explanation is returned.
 
-### Strict CDSS Regulatory Safety Guardrails (Negative Constraints)
+### Safety Prompting & Injection Check
 
-A negative constraint is built into the prompt:
+The clinical synthesis prompt contains this constraint:
 
 ```
 4. Strictly provide educational and physiological context only. Do NOT provide a personal diagnosis, clinical prescription, or definitive medical conclusion.
 ```
 
-This ensures the AI only offers neutral commentary on physiological mechanisms and lab-metric abnormality risk, and never crosses the line into personal diagnosis or prescription.
+This reduces the risk of diagnostic or prescriptive answers but does not rule them out.
+
+`/analyze` also runs a regex check for common English prompt-injection phrasings before calling any model. It is a first line of defense: on 20 newly written attacks it caught 14, and paraphrases can get through. `/factcheck` does not have this check.
 
 ## Repository Structure
 
@@ -136,7 +138,11 @@ This ensures the AI only offers neutral commentary on physiological mechanisms a
 │   │   ├── __init__.py
 │   │   ├── database.py                   # Batch exact-match queries & hybrid RRF retrieval
 │   │   ├── grammar.py                    # LlamaGrammar JSON constraint compilation
-│   │   └── graph.py                      # LangGraph node definitions, safety checks & workflow compilation
+│   │   ├── graph.py                      # LangGraph node definitions & workflow compilation
+│   │   ├── guardrail.py                  # Prompt-injection rules
+│   │   ├── metric_aliases.py             # Alias → canonical metric lookup
+│   │   ├── metric_synonyms.json          # Synonyms shared with generate_dataset.py
+│   │   └── prompts.py                    # Extraction prompt
 │   ├── api/                              # FastAPI routing & dependency injection
 │   │   ├── __init__.py
 │   │   ├── deps.py                       # asyncpg pool & Redis dependency injection
@@ -151,30 +157,35 @@ This ensures the AI only offers neutral commentary on physiological mechanisms a
 │   │   ├── __init__.py
 │   │   ├── config.py                     # Environment variable binding
 │   │   └── logging.py                    # Formatted logger
-│   ├── data/                             # Dataset storage directory
-│   ├── model/                            # GGUF model storage directory
+│   ├── data/                             # Lab metric CSVs, evaluation sets & results (TSV / Parquet not in Git)
+│   ├── model/                            # GGUF model storage directory (not in Git)
 │   │   └── ...
 │   ├── schemas/                          # Request & response data structures
 │   │   ├── __init__.py
 │   │   ├── clinical.py                   # ClinicalTextRequest & AnalysisResponse
 │   │   └── factcheck.py                  # FactCheckRequest & FactCheckResponse
 │   ├── scripts/                          # Data processing & ETL scripts
+│   │   ├── calibrate_retrieval_threshold.py # Lab metric retrieval evaluation
 │   │   ├── clean_mimic.py                # MIMIC-IV raw data ETL & top-20 metric extraction
-│   │   ├── eval_pipeline.py              # Automated benchmark testing & evaluation script
+│   │   ├── eval_extraction.py            # Base vs. fine-tuned Gemma evaluation
+│   │   ├── eval_factcheck_retrieval.py   # Fact-check retrieval evaluation
+│   │   ├── eval_pipeline.py              # 5-case end-to-end smoke test
 │   │   ├── generate_dataset.py           # Clinical entity fine-tuning dataset synthesis script
 │   │   ├── generate_factcheck_parquet.py # PUBHEALTH vector serialization script
 │   │   ├── import_factcheck.py           # pgvector fact-check dataset batch import script
-│   │   ├── init_db.py                    # PostgreSQL schema & pgvector/HNSW initialization
-│   │   └── populate_embeddings.py        # Lab metric vector batch generation & write
+│   │   ├── init_db.py                    # PostgreSQL schema, indexes & lab metric loading
+│   │   ├── populate_embeddings.py        # Lab metric vector generation & write
+│   │   └── sql/                          # Full-text column & index for factcheck_vectors
 │   ├── services/                         # Domain services
 │   │   ├── __init__.py
-│   │   ├── cache_service.py              # Redis SHA-256 caching & sliding-window rate limiting
-│   │   └── factcheck_service.py          # pgvector semantic retrieval & Gemini fact-check generation
+│   │   ├── cache_service.py              # Redis SHA-256 caching & fixed-window rate limiting
+│   │   └── factcheck_service.py          # Hybrid retrieval & Gemini fact-check generation
 │   ├── test/                             # Service test modules
-│   │   ├── load_test.js                  # k6 / JS load stress test script
-│   │   └── test_api.py                   # FastAPI unit & integration tests
+│   │   ├── test_api.py                   # Manual API walkthrough against a running service
+│   │   ├── test_guardrail.py             # Prompt-injection unit tests
+│   │   └── test_metric_aliases.py        # Alias table unit tests
 │   ├── .dockerignore
-│   ├── .env                              # AI service environment variables
+│   ├── .env.example                      # AI service environment template
 │   ├── .gitignore
 │   ├── Dockerfile                        # AI service Docker build file
 │   ├── main.py                           # FastAPI app entry point, lifespan & middleware
@@ -185,7 +196,7 @@ This ensures the AI only offers neutral commentary on physiological mechanisms a
 │   │   │   ├── drug.py                   # OpenFDA drug data queries
 │   │   │   ├── fact_check.py             # PUBHEALTH related data queries
 │   │   │   ├── favorite.py               # User drug bookmarks & foreign key relations
-│   │   │   ├── pharmacy.py               # Pharmacy geospatial data queries
+│   │   │   ├── pharmacy.py               # Pharmacy data queries
 │   │   │   └── user.py                   # User accounts & password hashing
 │   │   ├── routes/                       # Flask route blueprints
 │   │   │   ├── auth.py                   # Registration, login, OTP & token revocation
@@ -203,17 +214,14 @@ This ensures the AI only offers neutral commentary on physiological mechanisms a
 │   │   ├── utils/                        # Core utility library
 │   │   │   ├── cache.py                  # Redis caching service with safe fallback
 │   │   │   ├── db.py                     # psycopg2 connection pool & safe executor
-│   │   │   ├── limiter.py                # Distributed IP rate limiter
-│   │   │   └── __init__.py
+│   │   │   └── limiter.py                # Redis-backed IP rate limiter
 │   │   ├── extensions.py                 # Flask-Mail extension instance
 │   │   └── __init__.py                   # Application factory function (create_app)
 │   ├── scripts/                          # Data initialization scripts
-│   │   ├── drug-label-0014.json          # Raw OpenFDA drug package insert data
 │   │   ├── import_drugs.py               # Drug data parsing & import script
-│   │   ├── import_pharmacies.py          # Taiwan-wide pharmacy geodata import script
-│   │   └── pharmacies.json               # Raw NHI pharmacy coordinate data
+│   │   └── import_pharmacies.py          # Pharmacy geocoding & import script
 │   ├── .dockerignore
-│   ├── .env                              # Flask service environment variables
+│   ├── .env.example                      # Flask service environment template
 │   ├── .gitignore
 │   ├── config.py                         # Flask global environment variable configuration
 │   ├── Dockerfile                        # Flask Docker build file
@@ -251,15 +259,17 @@ This ensures the AI only offers neutral commentary on physiological mechanisms a
 │   │   │   ├── map/                      # Pharmacy geolocation & marker clustering
 │   │   │   │   ├── data/pharmacy_model.dart
 │   │   │   │   └── presentation/pharmacy_map_screen.dart
+│   │   │   ├── main_navigation_screen.dart # Bottom navigation shell
 │   │   │   └── profile/presentation/     # Profile, auth modal & disclaimers
 │   │   │       ├── auth_modal.dart
-│   │   │       ├── main_navigation_screen.dart
 │   │   │       └── profile_screen.dart
 │   │   └── main.dart                     # App entry point
-│   ├── .env                              # Flutter frontend environment variables
+│   ├── .env.example                      # Flutter environment template
 │   ├── analysis_options.yaml
 │   ├── pubspec.yaml                      # Flutter dependencies
 │   └── README.md
+├── notebooks/                            # Gemma LoRA fine-tuning & fact-check embedding notebooks
+├── .env.example                          # Optional host port overrides
 ├── docker-compose.yml                    # Container microservice orchestration file
 ```
 
@@ -267,55 +277,66 @@ This ensures the AI only offers neutral commentary on physiological mechanisms a
 
 | Service | Container | Internal/External Port | Description |
 |---------|-----------|-------------------------|--------------|
-| **ai-service** | medpulse-ai-service | 8000:8000 | FastAPI clinical agent, dual-RAG & Gemini integration service |
+| **ai-service** | medpulse-ai-service | 8000:8000 | FastAPI lab-metric analysis and fact-checking service |
 | **flask-api** | medpulse-flask | 5001:5001 | Flask business API gateway, JWT auth & drug/pharmacy data service |
-| **redis** | medpulse-redis | 6379:6379 | Distributed inference cache, OTP storage, JWT blacklist & rate-limit storage |
+| **redis** | medpulse-redis | 6379 (internal only) | Response cache, OTP storage, JWT blacklist & rate-limit storage |
 
 The database runs as an external service and is not included in the Docker Compose orchestration above.
 
 ## Quickstart
 
-**Configure environment variables**
+You need Docker, Python 3, and a PostgreSQL server with the `pgvector` extension available. These large or licensed files are not in the repository:
+
+* `ai-service/model/<LLM_MODEL_FILE>`: the fine-tuned GGUF model, produced by `notebooks/finetune_gemma3_lora.ipynb`
+* `ai-service/data/train.tsv`, `dev.tsv`, `test.tsv`: the PUBHEALTH dataset
+* `medpulse-flask/scripts/drug-label-0014.json` and `pharmacies.json`: OpenFDA drug labels and the Taiwan pharmacy list
+
+**1. Configure environment variables**
 
 ```
-# Copy global and per-service environment variable templates
 cp .env.example .env
-cp medpulse-flask/.env.example medpulse-flask/.env
 cp ai-service/.env.example ai-service/.env
+cp medpulse-flask/.env.example medpulse-flask/.env
+cp medpulse_flutter/.env.example medpulse_flutter/.env
 ```
 
-Make sure to fill in a valid `GEMINI_API_KEY`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and database connection parameters in the config files.
+Fill in the database user, `SECRET_KEY`, `JWT_SECRET_KEY`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `GEMINI_API_KEY`. The Flutter map also needs a Google Maps SDK key in the native iOS or Android project; it is not read from `.env`.
 
-**Start all microservice containers**
+**2. Create the database and import data**
+
+Run these on the host. The images do not contain the datasets or the import dependencies.
+
+```
+python3 -m venv .venv && source .venv/bin/activate
+pip install pandas pyarrow psycopg2-binary asyncpg python-dotenv requests sentence-transformers
+createdb med_db
+export DB_NAME=med_db DB_USER=your_postgres_user DB_PASSWORD= DB_HOST=localhost DB_PORT=5432
+
+cd ai-service
+python scripts/init_db.py                     # refuses to rebuild existing lab metrics without --reset
+python scripts/populate_embeddings.py
+python scripts/generate_factcheck_parquet.py
+python scripts/import_factcheck.py            # refuses a non-empty table without --replace
+
+cd ../medpulse-flask
+python scripts/import_drugs.py
+python scripts/import_pharmacies.py           # calls the Google Geocoding API; imports a 100-record slice per run
+cd ..
+```
+
+A database created before full-text search was added needs `ai-service/scripts/sql/factcheck_search_vector.sql` first.
+
+**3. Start the services**
 
 ```
 docker compose up -d --build
 ```
 
-**Database initialization & data import**
+**Run the unit tests**
 
 ```
-# 1. Initialize MIMIC lab metrics & pgvector schema
-docker compose exec ai-service python scripts/init_db.py
-
-# 2. Generate and write 384-dimensional lab metric vector embeddings
-docker compose exec ai-service python scripts/populate_embeddings.py
-
-# 3. Batch import the PUBHEALTH fact-check vector dataset
-docker compose exec ai-service python scripts/import_factcheck.py
-
-# 4. Import OpenFDA drug package inserts and Taiwan-wide pharmacy geocoordinates
-docker compose exec flask-api python scripts/import_drugs.py
-docker compose exec flask-api python scripts/import_pharmacies.py
+cd ai-service && python -m pytest test/test_guardrail.py test/test_metric_aliases.py
 ```
-
-**Run automated evaluation & benchmarking**
-
-```
-docker compose exec ai-service python scripts/eval_pipeline.py
-```
-
-Runs an evaluation matrix covering exact matching, Hybrid RRF completion, noise filtering, prompt-injection protection, and cache acceleration.
 
 ## Protocols & API Reference
 
@@ -323,9 +344,9 @@ Runs an evaluation matrix covering exact matching, Hybrid RRF completion, noise 
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `POST` | `/api/v1/analyze` | Accepts a clinical note; performs LangGraph entity extraction, MIMIC benchmark retrieval, and Gemini CDSS summary generation. |
-| `POST` | `/api/v1/factcheck` | Accepts a health-concern statement; performs pgvector semantic similarity retrieval and fact-check summary generation. |
-| `GET` | `/health` | Checks the AI service's health status and running version. |
+| `POST` | `/api/v1/analyze` | Accepts a clinical note; extracts lab metrics, retrieves MIMIC reference ranges, and generates a Gemini summary. |
+| `POST` | `/api/v1/factcheck` | Accepts a health-concern statement; runs hybrid retrieval over PUBHEALTH and generates a fact-check summary. |
+| `GET` | `/health` | Confirms the process is running and returns its version. Does not check PostgreSQL or Redis. |
 
 ---
 
@@ -337,7 +358,7 @@ Runs an evaluation matrix covering exact matching, Hybrid RRF completion, noise 
 | `POST` | `/api/v1/auth/register` | Verifies the OTP, creates the account password hash, and issues a JWT. |
 | `POST` | `/api/v1/auth/login` | Verifies credentials and issues a JWT access token (rate-limited to 5/min). |
 | `POST` | `/api/v1/auth/logout` | Extracts the JTI and writes it to the Redis blacklist, enabling real-time token revocation. |
-| `GET` | `/api/v1/auth/me` | Gets the currently authenticated user's profile and status. |
+| `GET` | `/api/v1/auth/me` | Returns the authenticated user's ID and status. |
 
 ---
 
@@ -345,9 +366,9 @@ Runs an evaluation matrix covering exact matching, Hybrid RRF completion, noise 
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/api/v1/drugs` | Gets a paginated OpenFDA drug list (supports keyword/category filtering and a 10-minute cache). |
+| `GET` | `/api/v1/drugs` | Gets a paginated OpenFDA drug list (supports keyword search and a 10-minute cache). |
 | `GET` | `/api/v1/drugs/{id}` | Gets the full package insert and monograph for a specific drug. |
-| `GET` | `/api/v1/pharmacies` | Gets the list of NHI-contracted/non-contracted pharmacies across Taiwan (supports keyword and county/city filtering). |
+| `GET` | `/api/v1/pharmacies` | Gets pharmacies with their NHI-contract status (supports keyword and county/city filtering). |
 | `GET` | `/api/v1/fact-checks` | Gets a paginated list of PUBHEALTH fact-checks. |
 | `GET` | `/api/v1/fact-checks/{id}` | Gets the detailed record for a specific fact-check. |
 | `POST` | `/api/v1/favorites` | Adds a drug to personal bookmarks (supports `ON CONFLICT` idempotency protection). |
@@ -355,30 +376,89 @@ Runs an evaluation matrix covering exact matching, Hybrid RRF completion, noise 
 | `GET` | `/api/v1/favorites/check/{drug_id}` | Checks whether a specific drug already exists in the bookmark list. |
 | `GET` | `/api/v1/favorites` | Gets the currently logged-in user's full bookmarked drug list. |
 
+## Evaluation
+
+These are small offline tests, not clinical validation. **All test items were written with AI assistance and have not been reviewed by medical professionals.**
+
+### Gemma lab-metric extraction
+
+190 short notes, fixed before any model was run, with sentence patterns that do not occur in the training templates. All runs use the same Q4_K_M quantization, prompt, and JSON grammar at temperature 0. "Base + names" lists the 20 metric names in the prompt.
+
+| Scoring | Model | Precision | Recall | F1 | Exact match |
+|---|---|---|---|---|---|
+| Model only | Base | 0.258 | 0.393 | 0.311 | 0.132 |
+| | Base + names | 0.281 | 0.785 | 0.414 | 0.526 |
+| | Fine-tuned | 0.568 | 0.592 | 0.579 | 0.511 |
+| + alias table | Base | 0.462 | 0.702 | 0.557 | 0.268 |
+| | Base + names | 0.291 | 0.812 | 0.428 | 0.547 |
+| | Fine-tuned | 0.734 | 0.764 | 0.749 | 0.600 |
+| + alias table, names outside the 20 removed | Base | 0.957 | 0.702 | 0.810 | 0.737 |
+| | Base + names | 0.310 | 0.812 | 0.449 | 0.679 |
+| | Fine-tuned | 0.936 | 0.764 | 0.841 | 0.737 |
+
+* **Once names outside the 20 metrics are removed, the fine-tuned and base models are not clearly different.** The 95% bootstrap interval for the F1 difference is −0.04 to 0.11, and exact match is equal.
+* What fine-tuning did improve is output discipline: on the 30 notes without any lab test, exact match (with the alias table) is 0.967 against 0.133 for the base model, and unparseable outputs fall from 33 to 1.
+* The fine-tuned model often returns nothing for short sentences: 38 of the 43 notes with a missed metric had empty output. It scores below "Base + names" on aliases.
+* The prompt format is the one used for fine-tuning, not Gemma's chat format, which may put the base model at a disadvantage.
+* The expected answers for items 5, 8, and 69 are disputable: two mention a test that was not done, and one treats "blood urea" as urea nitrogen. They were left unchanged; without them, the fine-tuned F1 with the alias table is 0.751 instead of 0.749.
+
+### Fact-check retrieval
+
+120 queries (one question and one keyword query for each of 60 randomly sampled claims) count as correct only if the exact claim is returned first. 30 unrelated queries should return nothing. Gemini summaries were not evaluated.
+
+| Version | Questions (60) | Keywords (60) | Total (120) | Unrelated rejected (30) |
+|---|---|---|---|---|
+| Vector search, `probes` setting not applied | 33 | 41 | 74 (61.7%) | 30 |
+| Vector search, `probes = 10` | 51 | 56 | 107 (89.2%) | 30 |
+| Hybrid search with RRF (current) | 50 | 59 | 109 (90.8%) | 30 |
+
+* Most of the gain comes from fixing the index setting. Adding full-text search and RRF contributed only 2 more correct answers: 3 more keyword queries, 1 fewer question.
+* Half of the queries were used to choose the full-text variant. On the other half, the results were 35, 55, and 56 out of 60.
+* All three versions were measured on the same index. IVFFlat clusters can change when the index is rebuilt, so results shift by a few queries: an earlier build gave 77 and 106 for the first two versions. The script below reproduces only the current version.
+* The queries were written from the claims themselves, so real user questions may be harder. The unrelated queries are clearly off-topic; near-miss health questions were not tested.
+
+### Reproduce
+
+Run from `ai-service/`. Extraction needs the GGUF files; raw outputs are in `data/extraction_results/`.
+
+```
+python scripts/eval_extraction.py report data/extraction_results
+python scripts/eval_extraction.py run --model model/<file>.gguf --name <name> --out <dir>
+```
+
+The retrieval evaluations import the service package, so they run in its container with the source folder mounted (macOS/Linux):
+
+```
+docker compose run --rm -v "$PWD:/app" ai-service python scripts/eval_factcheck_retrieval.py
+docker compose run --rm -v "$PWD:/app" ai-service python scripts/calibrate_retrieval_threshold.py
+```
+
+`scripts/eval_pipeline.py` is a 5-case smoke test against a running service. It sends more than 5 requests, so the per-minute rate limit rejects the last cases and they can pass for the wrong reason.
+
 ## Datasets
 
-This system integrates and processes several authoritative medical and open datasets as its factual knowledge base for RAG retrieval augmentation, model fine-tuning, and geolocation:
+This system integrates and processes several medical and open datasets for retrieval and geolocation:
 
 ### External Datasets (Public Datasets & Source)
 
 **MIMIC-IV (Medical Information Mart for Intensive Care)**
-* Extracts the top 20 most clinically frequent lab metrics (e.g., Hemoglobin, WBC, Glucose, Potassium), used as the benchmark database for standard reference values and units.
+* Supplies the 20 lab metrics that occur most often in a 100-patient subset (e.g., Hemoglobin, WBC, Glucose, Potassium), with one reference range and unit each. Ranges are not adjusted for age or sex.
 
 **MedlinePlus Medical Encyclopedia**
-* Provides authoritative physiological definitions, clinical uses, and interpretation context for lab tests, used as fact grounding during RAG generation.
+* Provides short definitions of the 20 lab metrics, used as context for summary generation.
 
 **PUBHEALTH Dataset**
-* Covers a large body of professionally verified public health and medical fact-checking data, embedded with the all-MiniLM-L6-v2 model and stored in the pgvector vector store for semantic fact-checking.
+* 12,278 fact-checked claims from the train, dev, and test splits, after dropping records without a claim or explanation. It includes general news and political claims, not only medical ones.
 
 **OpenFDA Drug Product Labels**
-* Provides drug package inserts, including indications, dosage and administration, mechanism of action, and warnings.
+* Provides drug label fields: active ingredients, purpose, indications, warnings, "do not use" notes, and boxed warnings.
 
 **Taiwan NHI Contracted Pharmacies Dataset**
-* Contains the name, address, phone number, latitude/longitude coordinates, and NHI contract status of pharmacies across Taiwan, driving the frontend's Google Maps marker clustering and filter map.
+* Contains the name, address, phone number, and NHI contract status of pharmacies. Coordinates are added at import time with the Google Geocoding API.
 
 ### Self-Constructed Synthetic Dataset
 
 **MedPulse Clinical NER Instruction Dataset**
-* **Scope**: Not a medical diagnosis dataset — focused on extracting lab-test names from clinical notes and aligning them with JSON grammar constraints (a structural NER task).
-* **Knowledge grounding**: The metric list and synonym mappings are based on the MIMIC-IV laboratory dictionary and the authoritative MedlinePlus vocabulary, ensuring objective accuracy of medical terminology.
-* **Construction method**: Using a programmatic synthesis pipeline combining 12 clinical narrative templates, random synonym permutation mapping, and 15% negative samples (e.g., general symptom statements unrelated to lab tests), 1,200 instruction-tuning records were synthesized to train the Gemma model to reliably extract standard lab-test keys from unstructured text.
+* **Scope**: Not a medical diagnosis dataset — it teaches the model to extract lab-test names from clinical notes as JSON.
+* **Vocabulary**: The 20 metric names come from MIMIC-IV; their synonyms are listed in `ai-service/agent/metric_synonyms.json`.
+* **Construction method**: 1,200 samples generated from 11 sentence templates with random synonyms, plus 15% negative samples drawn from 8 sentences without lab tests. This narrow variety limits how well the model generalizes (see Evaluation).
