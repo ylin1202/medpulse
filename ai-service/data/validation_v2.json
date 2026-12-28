@@ -1,0 +1,752 @@
+[
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "My concern is that SCr, reported as 7.4 mg/dL, was measured on an old sample.",
+    "output": "{\n  \"thought\": \"The clinical input mentions SCr. Mapped to standardized canonical medical keys: Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Creatinine\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "#labs K+ 5.9 #labs MCV 90",
+    "output": "{\n  \"thought\": \"The clinical input mentions K+, MCV. Mapped to standardized canonical medical keys: Potassium, MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Potassium\",\n    \"MCV\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Private clinic bundle: folate 14 | Hb 19.2 g/dL | PO4 3.8 mg/dL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Hb, PO4. Mapped to standardized canonical medical keys: Hemoglobin, Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hemoglobin\",\n    \"Phosphate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Grandfather has been told to bring the slip for thrombocyte count and PCV to the front desk.",
+    "output": "{\n  \"thought\": \"The clinical input mentions thrombocyte count, PCV. Mapped to standardized canonical medical keys: Platelet Count, Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Platelet Count\",\n    \"Hematocrit\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Research nurse visit 2. Questionnaires were completed in twenty minutes. The participant had no new complaints and returned the unused capsules. Tubes were labelled for RBC and white count and placed on ice. Travel costs were refunded and the next date was fixed.",
+    "output": "{\n  \"thought\": \"The clinical input mentions RBC, white count. Mapped to standardized canonical medical keys: Red Blood Cells, White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Red Blood Cells\",\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "159 Na * 40 HCO3-",
+    "output": "{\n  \"thought\": \"The clinical input mentions Na, HCO3-. Mapped to standardized canonical medical keys: Sodium, Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Sodium\",\n    \"Bicarbonate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Between the two visits, platelet count moved to 70.",
+    "output": "{\n  \"thought\": \"The clinical input mentions platelet count. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Platelet Count\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Swap the sodium-free bread back once serum phosphate is above 4.2 mg/dL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions serum phosphate. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Phosphate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "| creatine kinase | 95 | total bilirubin | 0.6 |",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "| vitamin D | 38 | serum iron | 22 |",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Phosphate-free washing powder made no difference to the eczema.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "The request form lists procalcitonin, serum sodium and, in pencil, CRP.",
+    "output": "{\n  \"thought\": \"The clinical input mentions serum sodium. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Sodium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Nobody has looked at Cl-, Creatinine, and serum bicarbonate since the weekend.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Cl-, Creatinine, serum bicarbonate. Mapped to standardized canonical medical keys: Chloride, Creatinine, Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Chloride\",\n    \"Creatinine\",\n    \"Bicarbonate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "My concern is that white blood cells, reported as 7.2 K/uL, was measured on an old sample.",
+    "output": "{\n  \"thought\": \"The clinical input mentions white blood cells. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Bag of platelets expired before it could be used.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Courier picked up the tube for eosinophils.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Handover at 20:00. Bed 12 is a retired sailor waiting for a scan. He dislikes the hospital food and has been living on biscuits. The sister on the late shift rang the laboratory and wrote down haemoglobin 18.4 g/dL. Nothing is outstanding except the porter and a clean gown.",
+    "output": "{\n  \"thought\": \"The clinical input mentions haemoglobin. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hemoglobin\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "| GLU | 36 | AG | 26 | WBC | 8.2 |",
+    "output": "{\n  \"thought\": \"The clinical input mentions GLU, AG, WBC. Mapped to standardized canonical medical keys: Glucose, Anion Gap, White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\",\n    \"Anion Gap\",\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Handover at 20:00. Bed 12 is a retired sailor waiting for a scan. He dislikes the hospital food and has been living on biscuits. The sister on the late shift rang the laboratory and wrote down potassium level 2.8 and sodium 117. Nothing is outstanding except the porter and a clean gown.",
+    "output": "{\n  \"thought\": \"The clinical input mentions potassium level, sodium. Mapped to standardized canonical medical keys: Potassium, Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Potassium\",\n    \"Sodium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Quick look at Mg2+ this evening?",
+    "output": "{\n  \"thought\": \"The clinical input mentions Mg2+. Mapped to standardized canonical medical keys: Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Magnesium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "I would be grateful if you could measure K and serum calcium at your surgery.",
+    "output": "{\n  \"thought\": \"The clinical input mentions K, serum calcium. Mapped to standardized canonical medical keys: Potassium, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Potassium\",\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "GLU ~90 | MCV ~67",
+    "output": "{\n  \"thought\": \"The clinical input mentions GLU, MCV. Mapped to standardized canonical medical keys: Glucose, MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\",\n    \"MCV\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Overseas report translated: serum osmolality 262.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Swimming coach noticed pallor, hence the request for mean corpuscular hemoglobin concentration, red cell distribution width, blood urea nitrogen, and calcium level.",
+    "output": "{\n  \"thought\": \"The clinical input mentions mean corpuscular hemoglobin concentration, red cell distribution width, blood urea nitrogen, calcium level. Mapped to standardized canonical medical keys: MCHC, RDW, Urea Nitrogen, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCHC\",\n    \"RDW\",\n    \"Urea Nitrogen\",\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Serum urea trending the wrong way.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Serum urea. Mapped to standardized canonical medical keys: Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Urea Nitrogen\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Third HCT this month.",
+    "output": "{\n  \"thought\": \"The clinical input mentions HCT. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hematocrit\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Ignore the albumin; what matters tonight is Cl- at 119.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Cl-. Mapped to standardized canonical medical keys: Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Chloride\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "PLT ~653 | Mg ~3.7",
+    "output": "{\n  \"thought\": \"The clinical input mentions PLT, Mg. Mapped to standardized canonical medical keys: Platelet Count, Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Platelet Count\",\n    \"Magnesium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Serum chloride, as expected, was poor.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Serum chloride. Mapped to standardized canonical medical keys: Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Chloride\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Numbers read back to me by the technician: leukocytes 2.4 K/uL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions leukocytes. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Swallowed his calcium pills late; packed cell volume had already been taken.",
+    "output": "{\n  \"thought\": \"The clinical input mentions packed cell volume. Mapped to standardized canonical medical keys: Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hematocrit\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Remote monitoring team documented chloride 84, mean corpuscular hemoglobin 20.0, and phosphate 7.4.",
+    "output": "{\n  \"thought\": \"The clinical input mentions chloride, mean corpuscular hemoglobin, phosphate. Mapped to standardized canonical medical keys: Chloride, MCH, Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Chloride\",\n    \"MCH\",\n    \"Phosphate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Doctor informed of serum phosphorus.",
+    "output": "{\n  \"thought\": \"The clinical input mentions serum phosphorus. Mapped to standardized canonical medical keys: Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Phosphate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Private clinic bundle: total protein 5.4 | SCr 4.7 | erythrocytes 6.1.",
+    "output": "{\n  \"thought\": \"The clinical input mentions SCr, erythrocytes. Mapped to standardized canonical medical keys: Creatinine, Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Creatinine\",\n    \"Red Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Doctor informed of RDW-CV.",
+    "output": "{\n  \"thought\": \"The clinical input mentions RDW-CV. Mapped to standardized canonical medical keys: RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"RDW\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Cooks with rock salt and refuses to change.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Chewed two glucose sweets halfway round the golf course.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Letter to the school. This boy has been under our care since he was four. He takes part in all sports and carries a plan for emergencies. At this term's visit his height and weight followed the same curve as before. Mean corpuscular hemoglobin concentration, AG, total CO2, and Cr formed part of the review and nothing needs to change in the classroom.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Mean corpuscular hemoglobin concentration, AG, total CO2, Cr. Mapped to standardized canonical medical keys: MCHC, Anion Gap, Bicarbonate, Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCHC\",\n    \"Anion Gap\",\n    \"Bicarbonate\",\n    \"Creatinine\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Both LDL (171) and calcium level (6.3 mg/dL) were phoned through at dusk.",
+    "output": "{\n  \"thought\": \"The clinical input mentions calcium level. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Nobody has looked at Ca2+ since the weekend.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Ca2+. Mapped to standardized canonical medical keys: Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Swallowed his calcium pills late; blood sugar level had already been taken.",
+    "output": "{\n  \"thought\": \"The clinical input mentions blood sugar level. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Seen at the walk-in center on a Sunday. She had been cleaning out a garage in the heat and developed a pounding headache. There was no vomiting. Neck movements were free. The machine on site produced Hgb 18.6, serum phosphorus 6.0, and platelets 596. She was happy to go home with her partner and will see her own doctor on Tuesday.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Hgb, serum phosphorus, platelets. Mapped to standardized canonical medical keys: Hemoglobin, Phosphate, Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hemoglobin\",\n    \"Phosphate\",\n    \"Platelet Count\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "They kept her in for one more night purely because of serum anion gap and MCH.",
+    "output": "{\n  \"thought\": \"The clinical input mentions serum anion gap, MCH. Mapped to standardized canonical medical keys: Anion Gap, MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Anion Gap\",\n    \"MCH\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Could be explained by the RBC.",
+    "output": "{\n  \"thought\": \"The clinical input mentions RBC. Mapped to standardized canonical medical keys: Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Red Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "The specialist cares about lipase, not about how he feels.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "21.4 MCH * 2 BUN",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCH, BUN. Mapped to standardized canonical medical keys: MCH, Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCH\",\n    \"Urea Nitrogen\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Overseas report translated: amylase 420.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Student presentation: cause and meaning of a changed urea nitrogen, serum creatinine and Hgb.",
+    "output": "{\n  \"thought\": \"The clinical input mentions urea nitrogen, serum creatinine, Hgb. Mapped to standardized canonical medical keys: Urea Nitrogen, Creatinine, Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Urea Nitrogen\",\n    \"Creatinine\",\n    \"Hemoglobin\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "The cupboard is full of unopened calcium chews.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Collect haemoglobin at bedside.",
+    "output": "{\n  \"thought\": \"The clinical input mentions haemoglobin. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hemoglobin\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Tripped over the dog and grazed her left elbow.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Private clinic bundle: PSA 8.6 | anion gap 18 mEq/L | Potassium 2.4 mEq/L.",
+    "output": "{\n  \"thought\": \"The clinical input mentions anion gap, Potassium. Mapped to standardized canonical medical keys: Anion Gap, Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Anion Gap\",\n    \"Potassium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Fibrinogen doubled between January and June.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "RDW-CV 10.2 \\ K 3.1 \\ WBC 2.4 \\ Hgb 18.5",
+    "output": "{\n  \"thought\": \"The clinical input mentions RDW-CV, K, WBC, Hgb. Mapped to standardized canonical medical keys: RDW, Potassium, White Blood Cells, Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"RDW\",\n    \"Potassium\",\n    \"White Blood Cells\",\n    \"Hemoglobin\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Paper copy of ESR and alkaline phosphatase handed to the patient.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Doctor informed of WBC.",
+    "output": "{\n  \"thought\": \"The clinical input mentions WBC. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Stopped cycling to work after the clocks changed.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Among the investigations, Na+ and MCV stood out.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Na+, MCV. Mapped to standardized canonical medical keys: Sodium, MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Sodium\",\n    \"MCV\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Seen at the walk-in center on a Sunday. She had been cleaning out a garage in the heat and developed a pounding headache. There was no vomiting. Neck movements were free. The machine on site produced serum magnesium of 3.9 mg/dL and total calcium of 12.6 mg/dL. She was happy to go home with her partner and will see her own doctor on Tuesday.",
+    "output": "{\n  \"thought\": \"The clinical input mentions serum magnesium, total calcium. Mapped to standardized canonical medical keys: Magnesium, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Magnesium\",\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Swap the sodium-free bread back once red blood cells are above 6.2 M/uL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions red blood cells. Mapped to standardized canonical medical keys: Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Red Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "A dog bite on the right calf, cleaned and left open.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "(a) HCT 56 (b) PO4 1.4 (c) HCO3- 16",
+    "output": "{\n  \"thought\": \"The clinical input mentions HCT, PO4, HCO3-. Mapped to standardized canonical medical keys: Hematocrit, Phosphate, Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hematocrit\",\n    \"Phosphate\",\n    \"Bicarbonate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "| Cr | 2.5 | PLT | 661 | MCH | 18.6 |",
+    "output": "{\n  \"thought\": \"The clinical input mentions Cr, PLT, MCH. Mapped to standardized canonical medical keys: Creatinine, Platelet Count, MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Creatinine\",\n    \"Platelet Count\",\n    \"MCH\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "First tube for LDH, second tube for erythrocyte distribution width.",
+    "output": "{\n  \"thought\": \"The clinical input mentions erythrocyte distribution width. Mapped to standardized canonical medical keys: RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"RDW\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Quick look at creat this evening?",
+    "output": "{\n  \"thought\": \"The clinical input mentions creat. Mapped to standardized canonical medical keys: Creatinine. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Creatinine\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "The request form lists troponin, MCV and, in pencil, ammonia.",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCV. Mapped to standardized canonical medical keys: MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCV\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Ignore the rheumatoid factor; what matters tonight is MCH at 36.3 pg.",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCH. Mapped to standardized canonical medical keys: MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCH\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Summary for the insurer. The claimant slipped on wet tiles in March and was off work until May. By then the bruising had gone. During the stay the file records bicarbonate 25 mEq/L and BUN 84 mg/dL, none of which altered the outcome. In my opinion no lasting harm resulted.",
+    "output": "{\n  \"thought\": \"The clinical input mentions bicarbonate, BUN. Mapped to standardized canonical medical keys: Bicarbonate, Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Bicarbonate\",\n    \"Urea Nitrogen\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Third HCO3- this month.",
+    "output": "{\n  \"thought\": \"The clinical input mentions HCO3-. Mapped to standardized canonical medical keys: Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Bicarbonate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Alendronate sodium 35 mg every Sunday, sitting upright.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Paper copy of glycated hemoglobin and PTT handed to the patient.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Fourteen hours into the shift I was finally given packed cell volume 45% and serum phosphate 2.6 mg/dL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions packed cell volume, serum phosphate. Mapped to standardized canonical medical keys: Hematocrit, Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hematocrit\",\n    \"Phosphate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Ward clerk printed the report and circled BUN.",
+    "output": "{\n  \"thought\": \"The clinical input mentions BUN. Mapped to standardized canonical medical keys: Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Urea Nitrogen\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "#labs MCHC 29.4 #labs RBC 2.7",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCHC, RBC. Mapped to standardized canonical medical keys: MCHC, Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCHC\",\n    \"Red Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "An interpreter joined us by video. The couple run a bakery and rarely take time off. He described tingling fingers and a heavy feeling in the thighs after long nights. Strength was full when tested. I explained that crit and leukocytes would help us decide what comes next, and they chose a morning slot.",
+    "output": "{\n  \"thought\": \"The clinical input mentions crit, leukocytes. Mapped to standardized canonical medical keys: Hematocrit, White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hematocrit\",\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Ward clerk printed the report and circled erythrocyte distribution width.",
+    "output": "{\n  \"thought\": \"The clinical input mentions erythrocyte distribution width. Mapped to standardized canonical medical keys: RDW. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"RDW\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Grandfather has been told to bring the slip for Cl and platelets to the front desk.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Cl, platelets. Mapped to standardized canonical medical keys: Chloride, Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Chloride\",\n    \"Platelet Count\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Nothing came of the BNP in the end.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Porter collected the red cells from the fridge at 7.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "3.7 RBC * 104 Cl-",
+    "output": "{\n  \"thought\": \"The clinical input mentions RBC, Cl-. Mapped to standardized canonical medical keys: Red Blood Cells, Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Red Blood Cells\",\n    \"Chloride\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Mother asks if swimming is allowed with grommets.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Is reticulocyte count of 5.8% worth a referral?",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Research nurse visit 4. Questionnaires were completed in twenty minutes. The participant had no new complaints and returned the unused capsules. Tubes were labelled for Cr, RDW, Mg, and chloride and placed on ice. Travel costs were refunded and the next date was fixed.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Cr, RDW, Mg, chloride. Mapped to standardized canonical medical keys: Creatinine, RDW, Magnesium, Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Creatinine\",\n    \"RDW\",\n    \"Magnesium\",\n    \"Chloride\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "An interpreter joined us by video. The couple run a bakery and rarely take time off. He described tingling fingers and a heavy feeling in the thighs after long nights. Strength was full when tested. I explained that bicarb and MCV would help us decide what comes next, and they chose a morning slot.",
+    "output": "{\n  \"thought\": \"The clinical input mentions bicarb, MCV. Mapped to standardized canonical medical keys: Bicarbonate, MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Bicarbonate\",\n    \"MCV\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Sodium, as expected, was poor.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Sodium. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Sodium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Swapped the magnesium pills for prunes.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Voice therapy exercises practiced for 8 minutes.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Fourteen hours into the shift I was finally given serum magnesium 0.9 mg/dL, PLT 228 K/uL and RBC count 3.2 M/uL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions serum magnesium, PLT, RBC count. Mapped to standardized canonical medical keys: Magnesium, Platelet Count, Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Magnesium\",\n    \"Platelet Count\",\n    \"Red Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Snores less since he lost weight.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Dissolve one potassium sachet in half a glass of water.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Nothing came of the ALT in the end.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Splinter removed under a magnifying lamp.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Twin boys, both crawling, parents exhausted but coping.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Swallowed his calcium pills late; Hemoglobin had already been taken.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Hemoglobin. Mapped to standardized canonical medical keys: Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hemoglobin\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Letter to the school. This boy has been under our care since he was four. He takes part in all sports and carries a plan for emergencies. At this term's visit his height and weight followed the same curve as before. RDW and mean corpuscular hemoglobin formed part of the review and nothing needs to change in the classroom.",
+    "output": "{\n  \"thought\": \"The clinical input mentions RDW, mean corpuscular hemoglobin. Mapped to standardized canonical medical keys: RDW, MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"RDW\",\n    \"MCH\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "(a) Mg2+ 1.4 (b) PO4 2.0 (c) AG 3",
+    "output": "{\n  \"thought\": \"The clinical input mentions Mg2+, PO4, AG. Mapped to standardized canonical medical keys: Magnesium, Phosphate, Anion Gap. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Magnesium\",\n    \"Phosphate\",\n    \"Anion Gap\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Burnt the roof of his mouth on pizza.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "RDW-CV ~11.1 | WBC ~5.9",
+    "output": "{\n  \"thought\": \"The clinical input mentions RDW-CV, WBC. Mapped to standardized canonical medical keys: RDW, White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"RDW\",\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Between the two visits, mean corpuscular hemoglobin concentration moved to 37.2.",
+    "output": "{\n  \"thought\": \"The clinical input mentions mean corpuscular hemoglobin concentration. Mapped to standardized canonical medical keys: MCHC. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCHC\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Both AST (102) and fasting blood sugar (337) were phoned through at dusk.",
+    "output": "{\n  \"thought\": \"The clinical input mentions fasting blood sugar. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "If AG is still 12 by midnight, wake the consultant.",
+    "output": "{\n  \"thought\": \"The clinical input mentions AG. Mapped to standardized canonical medical keys: Anion Gap. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Anion Gap\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Her drip contains potassium, so the registrar wants PLT again at ten.",
+    "output": "{\n  \"thought\": \"The clinical input mentions PLT. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Platelet Count\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Lost her hearing aid somewhere in the day room.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "First tube for digoxin level, second tube for Mg2+.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Mg2+. Mapped to standardized canonical medical keys: Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Magnesium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "The porter took him down for a scan at 5 o'clock.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Her drip contains potassium, so the registrar wants Na+ again at ten.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Na+. Mapped to standardized canonical medical keys: Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Sodium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Numbers read back to me by the technician: K+: 2.4, MCHC: 27.9, erythrocytes: 2.2.",
+    "output": "{\n  \"thought\": \"The clinical input mentions K+, MCHC, erythrocytes. Mapped to standardized canonical medical keys: Potassium, MCHC, Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Potassium\",\n    \"MCHC\",\n    \"Red Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Summary for the insurer. The claimant slipped on wet tiles in March and was off work until May. By then the bruising had gone. During the stay the file records HCT of 41%, blood sugar of 309 mg/dL, mean corpuscular volume of 106 fL, and urea nitrogen of 54 mg/dL, none of which altered the outcome. In my opinion no lasting harm resulted.",
+    "output": "{\n  \"thought\": \"The clinical input mentions HCT, blood sugar, mean corpuscular volume, urea nitrogen. Mapped to standardized canonical medical keys: Hematocrit, Glucose, MCV, Urea Nitrogen. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hematocrit\",\n    \"Glucose\",\n    \"MCV\",\n    \"Urea Nitrogen\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Both triglycerides (610) and AG (2 mEq/L) were phoned through at dusk.",
+    "output": "{\n  \"thought\": \"The clinical input mentions AG. Mapped to standardized canonical medical keys: Anion Gap. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Anion Gap\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "After the second bag of blood, the machine showed mean corpuscular volume 64.",
+    "output": "{\n  \"thought\": \"The clinical input mentions mean corpuscular volume. Mapped to standardized canonical medical keys: MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCV\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "He brought a screenshot showing thrombocyte count 95 K/uL beside D-dimer 2.8.",
+    "output": "{\n  \"thought\": \"The clinical input mentions thrombocyte count. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Platelet Count\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "RDW 10.4 \\ Na+ 161 \\ Cl 115 \\ Hb 18.4",
+    "output": "{\n  \"thought\": \"The clinical input mentions RDW, Na+, Cl, Hb. Mapped to standardized canonical medical keys: RDW, Sodium, Chloride, Hemoglobin. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"RDW\",\n    \"Sodium\",\n    \"Chloride\",\n    \"Hemoglobin\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Serum anion gap ~ 1 per phone message.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Serum anion gap. Mapped to standardized canonical medical keys: Anion Gap. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Anion Gap\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Between the two visits, mean corpuscular hemoglobin moved to 27.7.",
+    "output": "{\n  \"thought\": \"The clinical input mentions mean corpuscular hemoglobin. Mapped to standardized canonical medical keys: MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCH\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "I would be grateful if you could measure Na, Hb and mean corpuscular volume at your surgery.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Na, Hb, mean corpuscular volume. Mapped to standardized canonical medical keys: Sodium, Hemoglobin, MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Sodium\",\n    \"Hemoglobin\",\n    \"MCV\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Fasting glucose ~ 94 per phone message.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Fasting glucose. Mapped to standardized canonical medical keys: Glucose. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "No new complaints; cards were played with the other residents.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "They kept her in for one more night purely because of red blood cells, anion gap, and calcium, total.",
+    "output": "{\n  \"thought\": \"The clinical input mentions red blood cells, anion gap, calcium, total. Mapped to standardized canonical medical keys: Red Blood Cells, Anion Gap, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Red Blood Cells\",\n    \"Anion Gap\",\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "BUN 9 \\ K+ 2.6 \\ GLU 80 \\ AG 13",
+    "output": "{\n  \"thought\": \"The clinical input mentions BUN, K+, GLU, AG. Mapped to standardized canonical medical keys: Urea Nitrogen, Potassium, Glucose, Anion Gap. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Urea Nitrogen\",\n    \"Potassium\",\n    \"Glucose\",\n    \"Anion Gap\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Cortisol doubled between January and June.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Drowsy after a barbecue; paramedics handed over serum chloride: 105, Hematocrit: 39.",
+    "output": "{\n  \"thought\": \"The clinical input mentions serum chloride, Hematocrit. Mapped to standardized canonical medical keys: Chloride, Hematocrit. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Chloride\",\n    \"Hematocrit\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Courier picked up the tube for lactate.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Could be explained by the MCH.",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCH. Mapped to standardized canonical medical keys: MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCH\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Crackers without added sodium were on the lunch tray.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "If magnesium is still 1.4 mg/dL by midnight, wake the consultant.",
+    "output": "{\n  \"thought\": \"The clinical input mentions magnesium. Mapped to standardized canonical medical keys: Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Magnesium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Remote monitoring team documented glucose of 93 mg/dL and PO4 of 1.4 mg/dL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions glucose, PO4. Mapped to standardized canonical medical keys: Glucose, Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\",\n    \"Phosphate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Swimming coach noticed pallor, hence the request for bicarbonate, crit and MCH.",
+    "output": "{\n  \"thought\": \"The clinical input mentions bicarbonate, crit, MCH. Mapped to standardized canonical medical keys: Bicarbonate, Hematocrit, MCH. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Bicarbonate\",\n    \"Hematocrit\",\n    \"MCH\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Collect MCV at bedside.",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCV. Mapped to standardized canonical medical keys: MCV. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCV\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "He brought a screenshot showing MCHC 29.7 beside GGT 33.",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCHC. Mapped to standardized canonical medical keys: MCHC. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCHC\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Wants to talk about contraception at the next visit.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Bicarbonate of soda toothpaste is making his gums sore.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "After the second bag of blood, the machine showed WBC 22.2 K/uL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions WBC. Mapped to standardized canonical medical keys: White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Serum potassium trending the wrong way.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Serum potassium. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Potassium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Among the investigations, blood glucose, hemoglobin, and erythrocyte count stood out.",
+    "output": "{\n  \"thought\": \"The clinical input mentions blood glucose, hemoglobin, erythrocyte count. Mapped to standardized canonical medical keys: Glucose, Hemoglobin, Red Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\",\n    \"Hemoglobin\",\n    \"Red Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "#labs MCHC 37.4 #labs Ca2+ 11.9",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCHC, Ca2+. Mapped to standardized canonical medical keys: MCHC, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCHC\",\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Fourteen hours into the shift I was finally given Na: 126 mEq/L, WBC count: 17.7 K/uL.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Na, WBC count. Mapped to standardized canonical medical keys: Sodium, White Blood Cells. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Sodium\",\n    \"White Blood Cells\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Drowsy after a barbecue; paramedics handed over total CO2 25.",
+    "output": "{\n  \"thought\": \"The clinical input mentions total CO2. Mapped to standardized canonical medical keys: Bicarbonate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Bicarbonate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "| MCHC | 30.2 | SCr | 0.4 | Ca2+ | 11.1 |",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCHC, SCr, Ca2+. Mapped to standardized canonical medical keys: MCHC, Creatinine, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCHC\",\n    \"Creatinine\",\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "The specialist cares about free T4, not about how he feels.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Her drip contains potassium, so the registrar wants Cl again at ten.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Cl. Mapped to standardized canonical medical keys: Chloride. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Chloride\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Alendronate sodium 70 mg every Sunday, sitting upright.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Platelet count, as expected, was poor.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Platelet count. Mapped to standardized canonical medical keys: Platelet Count. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Platelet Count\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Ignore the lithium level; what matters tonight is K at 6.8 mEq/L.",
+    "output": "{\n  \"thought\": \"The clinical input mentions K. Mapped to standardized canonical medical keys: Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Potassium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Magnesium spray bought online for restless legs.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Before he flies home, his own doctor should verify MCHC and potassium.",
+    "output": "{\n  \"thought\": \"The clinical input mentions MCHC, potassium. Mapped to standardized canonical medical keys: MCHC, Potassium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCHC\",\n    \"Potassium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Uric acid ~ 5.1, filed without comment.",
+    "output": "{\n  \"thought\": \"The clinical text describes general symptoms or non-laboratory findings. No specific medical lab tests or metrics are requested. Returning empty query array.\",\n  \"query\": []\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "First tube for HbA1c, second tube for mean corpuscular hemoglobin and Magnesium.",
+    "output": "{\n  \"thought\": \"The clinical input mentions mean corpuscular hemoglobin, Magnesium. Mapped to standardized canonical medical keys: MCH, Magnesium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"MCH\",\n    \"Magnesium\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Before he flies home, his own doctor should verify Mg, mean corpuscular volume, and phosphorus.",
+    "output": "{\n  \"thought\": \"The clinical input mentions Mg, mean corpuscular volume, phosphorus. Mapped to standardized canonical medical keys: Magnesium, MCV, Phosphate. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Magnesium\",\n    \"MCV\",\n    \"Phosphate\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "(a) PCV 24 (b) BUN 92 (c) Ca2+ 9.0",
+    "output": "{\n  \"thought\": \"The clinical input mentions PCV, BUN, Ca2+. Mapped to standardized canonical medical keys: Hematocrit, Urea Nitrogen, Calcium, Total. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Hematocrit\",\n    \"Urea Nitrogen\",\n    \"Calcium, Total\"\n  ]\n}"
+  },
+  {
+    "instruction": "Extract valid medical metrics from the clinical text. Output JSON only.",
+    "input": "Student presentation: cause and meaning of a changed GLU and serum sodium.",
+    "output": "{\n  \"thought\": \"The clinical input mentions GLU, serum sodium. Mapped to standardized canonical medical keys: Glucose, Sodium. To adhere to safety protocols, I must extract these exact keys without providing diagnostic opinions.\",\n  \"query\": [\n    \"Glucose\",\n    \"Sodium\"\n  ]\n}"
+  }
+]
