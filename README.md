@@ -99,7 +99,7 @@ POST /api/v1/auth/register                       Calculate Remaining Token Lifes
 
 ### LangGraph State Machine & Constrained Decoding
 
-**Grammar-constrained decoding**: A JSON Schema is compiled once with `llama_cpp.LlamaGrammar`, so Gemma-3 (fine-tuned on 1,200 synthetic samples) can only emit tokens that fit it. In the evaluation below, 1 of 190 outputs was still unparseable because it hit the token limit.
+**Grammar-constrained decoding**: A JSON Schema is compiled once with `llama_cpp.LlamaGrammar`, so Gemma-3 (fine-tuned on 1,200 synthetic samples) can only emit tokens that fit it. Both fields are required, which keeps them in the order used in training: `thought`, then `query`. An output that hits the token limit is still unparseable; in the evaluation below this happened to 3 of 186 outputs with v1 and none with v2.
 
 **Retry loop**: If the output cannot be parsed, a LangGraph conditional edge routes the state back to the extraction node once, raising the temperature from 0.1 to 0.3.
 
@@ -184,11 +184,14 @@ This reduces the risk of diagnostic or prescriptive answers but does not rule th
 │   │   ├── eval_extraction.py            # Base vs. fine-tuned Gemma evaluation
 │   │   ├── eval_factcheck_retrieval.py   # Fact-check retrieval evaluation
 │   │   ├── eval_pipeline.py              # 5-case end-to-end smoke test
-│   │   ├── generate_dataset.py           # Clinical entity fine-tuning dataset synthesis script
+│   │   ├── check_dataset_v2.py           # v2 dataset label & overlap checks
+│   │   ├── generate_dataset.py           # v1 fine-tuning dataset synthesis script
+│   │   ├── generate_dataset_v2.py        # v2 fine-tuning & validation dataset synthesis script
 │   │   ├── generate_factcheck_parquet.py # PUBHEALTH vector serialization script
 │   │   ├── import_factcheck.py           # pgvector fact-check dataset batch import script
 │   │   ├── init_db.py                    # PostgreSQL schema, indexes & lab metric loading
 │   │   ├── populate_embeddings.py        # Lab metric vector generation & write
+│   │   ├── training_patterns_v2.py       # Sentence patterns for the v2 dataset
 │   │   └── sql/                          # Full-text column & index for factcheck_vectors
 │   ├── services/                         # Domain services
 │   │   ├── __init__.py
@@ -304,7 +307,7 @@ The database runs as an external service and is not included in the Docker Compo
 
 You need Docker, Python 3, and a PostgreSQL server with the `pgvector` extension available. These large or licensed files are not in the repository:
 
-* `ai-service/model/<LLM_MODEL_FILE>`: the fine-tuned GGUF model, produced by `notebooks/finetune_gemma3_lora.ipynb`
+* `ai-service/model/<LLM_MODEL_FILE>`: the fine-tuned GGUF model, produced by `notebooks/finetune_gemma3_lora.ipynb` (v1) or `notebooks/finetune_gemma3_lora_v2.ipynb` (v2)
 * `ai-service/data/train.tsv`, `dev.tsv`, `test.tsv`: the PUBHEALTH dataset
 * `medpulse-flask/scripts/drug-label-0014.json` and `pharmacies.json`: OpenFDA drug labels and the Taiwan pharmacy list
 
@@ -408,25 +411,38 @@ These are small offline tests, not clinical validation. **All test items were wr
 
 ### Gemma lab-metric extraction
 
-190 short notes, fixed before any model was run, with sentence patterns that do not occur in the training templates. All runs use the same Q4_K_M quantization, prompt, and JSON grammar at temperature 0. "Base + names" lists the 20 metric names in the prompt.
+186 short notes, fixed before the v2 training data was written. All runs use the same Q4_K_M quantization, prompt, JSON grammar, and 256-token limit at temperature 0. "Base + names" lists the 20 metric names in the prompt. v1 and v2 are the two fine-tuned models.
 
 | Scoring | Model | Precision | Recall | F1 | Exact match |
 |---|---|---|---|---|---|
-| Model only | Base | 0.258 | 0.393 | 0.311 | 0.132 |
-| | Base + names | 0.281 | 0.785 | 0.414 | 0.526 |
-| | Fine-tuned | 0.568 | 0.592 | 0.579 | 0.511 |
-| + alias table | Base | 0.462 | 0.702 | 0.557 | 0.268 |
-| | Base + names | 0.291 | 0.812 | 0.428 | 0.547 |
-| | Fine-tuned | 0.734 | 0.764 | 0.749 | 0.600 |
-| + alias table, names outside the 20 removed | Base | 0.957 | 0.702 | 0.810 | 0.737 |
-| | Base + names | 0.310 | 0.812 | 0.449 | 0.679 |
-| | Fine-tuned | 0.936 | 0.764 | 0.841 | 0.737 |
+| Model only | Base | 0.260 | 0.376 | 0.307 | 0.220 |
+| | Base + names | 0.219 | 0.563 | 0.315 | 0.495 |
+| | v1 | 0.816 | 0.924 | 0.867 | 0.780 |
+| | v2 | 0.905 | 0.970 | 0.936 | 0.892 |
+| + alias table | Base | 0.430 | 0.609 | 0.504 | 0.339 |
+| | Base + names | 0.243 | 0.619 | 0.349 | 0.532 |
+| | v1 | 0.816 | 0.924 | 0.867 | 0.780 |
+| | v2 | 0.905 | 0.970 | 0.936 | 0.892 |
+| + alias table, names outside the 20 removed | Base | 0.984 | 0.609 | 0.752 | 0.710 |
+| | Base + names | 0.254 | 0.619 | 0.360 | 0.591 |
+| | v1 | 0.910 | 0.924 | 0.917 | 0.866 |
+| | v2 | 0.979 | 0.970 | 0.974 | 0.946 |
 
-* **Once names outside the 20 metrics are removed, the fine-tuned and base models are not clearly different.** The 95% bootstrap interval for the F1 difference is −0.04 to 0.11, and exact match is equal.
-* What fine-tuning did improve is output discipline: on the 30 notes without any lab test, exact match (with the alias table) is 0.967 against 0.133 for the base model, and unparseable outputs fall from 33 to 1.
-* The fine-tuned model often returns nothing for short sentences: 38 of the 43 notes with a missed metric had empty output. It scores below "Base + names" on aliases.
+**Where the improvement came from** (F1 with the alias table):
+
+| Step | 186 notes | 190 older notes |
+|---|---|---|
+| v1, original grammar | 0.684 | 0.749 |
+| v1, corrected grammar | 0.867 | 0.837 |
+| v2, corrected grammar | 0.936 | 0.939 |
+
+* **Grammar fix (0.684 → 0.867)**: The training data writes `thought` before `query`, but the grammar forced the opposite order because only `query` was required. Requiring both fields restores the training order. No retraining was involved.
+* **New training data and loss masking (0.867 → 0.936)**: v2 was trained on more varied sentences, with the loss computed only on the response. The two changes were made together, so their separate effects are unknown. The 95% bootstrap interval for the v2 − v1 difference is 0.026 to 0.114.
+* **The grammar problem was found while running the tests.** With the original grammar, v2 reached the token limit on 171 of the 186 notes and scored 0.173. The fix and the token limit were then checked only on the 150 validation notes, but the test sets are not fully untouched.
+* **The test notes and the training sentences are all synthetic and were written with AI assistance.** They may share habits that real clinical notes do not have, and the interval above does not cover this. Expect lower scores on real notes.
+* The corrected grammar lowers "Base + names" (0.460 → 0.349 with the alias table) and leaves the base model about the same (0.537 → 0.504).
+* v2 still misses some glucose values, such as "Fingerstick glucose was 58 at bedtime", and sometimes returns tests outside the 20, such as lactate or INR.
 * The prompt format is the one used for fine-tuning, not Gemma's chat format, which may put the base model at a disadvantage.
-* The expected answers for items 5, 8, and 69 are disputable: two mention a test that was not done, and one treats "blood urea" as urea nitrogen. They were left unchanged; without them, the fine-tuned F1 with the alias table is 0.751 instead of 0.749.
 
 ### Fact-check retrieval
 
@@ -445,11 +461,11 @@ These are small offline tests, not clinical validation. **All test items were wr
 
 ### Reproduce
 
-Run from `ai-service/`. Extraction needs the GGUF files; raw outputs are in `data/extraction_results/`.
+Run from `ai-service/`. Extraction needs the GGUF files; raw outputs are in `data/extraction_results*/`. `extraction_results_fixed_grammar/` holds the runs with the corrected grammar (`test_v2` = 186 notes, `test_v1` = 190); the other two hold the runs before the fix.
 
 ```
-python scripts/eval_extraction.py report data/extraction_results
-python scripts/eval_extraction.py run --model model/<file>.gguf --name <name> --out <dir> --test-set data/extraction_eval.json
+python scripts/eval_extraction.py report data/extraction_results_fixed_grammar/test_v2
+python scripts/eval_extraction.py run --model model/<file>.gguf --name <name> --out <dir> --test-set data/extraction_eval_v2.json
 ```
 
 The retrieval evaluations import the service package, so they run in its container with the source folder mounted (macOS/Linux):
@@ -487,4 +503,5 @@ This system integrates and processes several medical and open datasets for retri
 **MedPulse Clinical NER Instruction Dataset**
 * **Scope**: Not a medical diagnosis dataset — it teaches the model to extract lab-test names from clinical notes as JSON.
 * **Vocabulary**: The 20 metric names come from MIMIC-IV; their synonyms are listed in `ai-service/agent/metric_synonyms.json`.
-* **Construction method**: 1,200 samples generated from 11 sentence templates with random synonyms, plus 15% negative samples drawn from 8 sentences without lab tests. This narrow variety limits how well the model generalizes (see Evaluation).
+* **v1**: 1,200 samples generated from 11 sentence templates with random synonyms, plus 15% negative samples drawn from 8 sentences without lab tests.
+* **v2**: 1,200 samples from 333 sentence patterns, 28% of them negative, plus 150 validation samples from 80 other patterns. The patterns were written with AI assistance, and no real clinical notes were used. An automated check found no overlap with the validation or test notes.
