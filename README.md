@@ -15,6 +15,10 @@ MedPulse is a full-stack educational prototype for lab-metric lookup and health 
 * **Pharmacy Map**: Shows pharmacies in Google Maps with native marker clustering, a county/city selector, and NHI-contract status on each marker.
 * **Docker Compose**: Runs the FastAPI service, the Flask API, and Redis. PostgreSQL runs separately.
 
+## Scope
+
+MedPulse supports 20 lab metrics: the 20 tests that occur most often in the MIMIC-IV Clinical Database Demo among those with a reference range. The scope is deliberately small. Known tests outside the 20, such as HbA1c, are skipped explicitly. A test that is not on that list but has a similar name can still be matched to the wrong metric (see [Two-Tier Lab Metric Retrieval](#two-tier-lab-metric-retrieval)).
+
 ## Tech Stack
 
 | Layer | Technology | Purpose |
@@ -185,7 +189,7 @@ This reduces the risk of diagnostic or prescriptive answers but does not rule th
 │   │   └── factcheck.py                  # FactCheckRequest & FactCheckResponse
 │   ├── scripts/                          # Data processing & ETL scripts
 │   │   ├── calibrate_retrieval_threshold.py # Lab metric retrieval evaluation
-│   │   ├── clean_mimic.py                # MIMIC-IV raw data ETL & top-20 metric extraction
+│   │   ├── clean_mimic.py                # MIMIC-IV Demo ETL & top-20 metric extraction
 │   │   ├── eval_extraction.py            # Base vs. fine-tuned Gemma evaluation
 │   │   ├── eval_factcheck_retrieval.py   # Fact-check retrieval evaluation
 │   │   ├── eval_pipeline.py              # 5-case end-to-end smoke test
@@ -488,8 +492,14 @@ This system integrates and processes several medical and open datasets for retri
 
 ### External Datasets (Public Datasets & Source)
 
-**MIMIC-IV (Medical Information Mart for Intensive Care)**
-* Supplies the 20 lab metrics that occur most often in a 100-patient subset (e.g., Hemoglobin, WBC, Glucose, Potassium), with one reference range and unit each. Ranges are not adjusted for age or sex.
+**MIMIC-IV Clinical Database Demo**
+* Supplies the 20 lab metrics (e.g., Hemoglobin, WBC, Glucose, Potassium), with one reference range and unit each. Ranges are not adjusted for age or sex.
+* **Source**: [PhysioNet](https://physionet.org/content/mimic-iv-demo/2.2/), version 2.2. This is the openly available demo with 100 patients, not the full MIMIC-IV.
+* **Files**: `labevents.csv`, `d_labitems.csv`, and `d_icd_diagnoses.csv` in `ai-service/data/` are unmodified copies. `cleaned_metrics_base.csv` and `cleaned_diseases_base.csv` are derived from them.
+* **License**: [Open Data Commons Open Database License v1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+* **Citation**:
+  * Johnson, A., Bulgarelli, L., Pollard, T., Horng, S., Celi, L. A., & Mark, R. (2023). MIMIC-IV Clinical Database Demo (version 2.2). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/dp1f-ex47
+  * Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z
 
 **MedlinePlus Medical Encyclopedia**
 * Provides short definitions of the 20 lab metrics, used as context for summary generation.
@@ -507,6 +517,6 @@ This system integrates and processes several medical and open datasets for retri
 
 **MedPulse Clinical NER Instruction Dataset**
 * **Scope**: Not a medical diagnosis dataset — it teaches the model to extract lab-test names from clinical notes as JSON.
-* **Vocabulary**: The 20 metric names come from MIMIC-IV; their synonyms are listed in `ai-service/agent/metric_synonyms.json`.
+* **Vocabulary**: The 20 metric names come from the MIMIC-IV Clinical Database Demo; their synonyms are listed in `ai-service/agent/metric_synonyms.json`.
 * **v1**: 1,200 samples generated from 11 sentence templates with random synonyms, plus 15% negative samples drawn from 8 sentences without lab tests.
 * **v2**: 1,200 samples from 333 sentence patterns, 28% of them negative, plus 150 validation samples from 80 other patterns. The patterns were written with AI assistance, and no real clinical notes were used. An automated check found no overlap with the validation or test notes.
